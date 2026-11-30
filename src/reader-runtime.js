@@ -37,6 +37,51 @@
     }
     fragment.append(document.createTextNode(text.slice(at)));
   }
+  function renderMarkerDrawer(spans) {
+    const drawer = $('readerMarkerDrawer');
+    const summary = $('readerMarkerSummary');
+    const chips = $('readerMarkerChips');
+    const conf = globalThis.LexiconConfusion;
+    if (!drawer || !summary || !chips || !conf || !globalThis.LexiconRuntime?.openConfusion) {
+      if (drawer) drawer.hidden = true;
+      return;
+    }
+    const seen = new Set();
+    const items = [];
+    for (const span of spans) {
+      const surface = draft.text.slice(span.start, span.end);
+      if (seen.has(surface)) continue;
+      const match = conf.findPrimaryMatch(surface);
+      if (!match) continue;
+      seen.add(surface);
+      items.push({ surface, setId: match.setId, word: match.word, exact: match.exact });
+    }
+    drawer.open = false;
+    drawer.hidden = items.length === 0;
+    if (!items.length) { chips.replaceChildren(); return; }
+    summary.textContent = `표지어 비교 (${items.length})`;
+    const frag = document.createDocumentFragment();
+    for (const item of items) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'readerMarkerChip';
+      btn.lang = 'zh-Hant';
+      btn.dataset.readerConfSet = item.setId;
+      btn.dataset.readerConfWord = item.word;
+      btn.textContent = item.exact ? item.surface : `${item.surface} · ${item.word}`;
+      btn.onclick = () => {
+        readingScroll = window.scrollY;
+        save();
+        LexiconRuntime.openConfusion({
+          setId: item.setId,
+          word: item.word,
+          returnContext: { viewId: 'readerView', scrollY: readingScroll }
+        });
+      };
+      frag.append(btn);
+    }
+    chips.replaceChildren(frag);
+  }
   function renderText() {
     const body = $('readerBody'), fragment = document.createDocumentFragment();
     let at = 0;
@@ -54,6 +99,7 @@
     body.classList.toggle('readerPunctuated',draft.showPunctuation);
     $('readerPunctuationToggle').checked = draft.showPunctuation;
     $('readerHeading').textContent = draft.title || '읽기 연습';
+    renderMarkerDrawer(spans);
   }
   function mode(next) {
     reading = next;

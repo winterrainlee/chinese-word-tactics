@@ -1,4 +1,5 @@
-/* Regional comparison-first word book. The tactical word sheet remains the fast in-stage reference. */
+/* Regional comparison-first word book + cross-cutting confusion comparison atlas.
+   The tactical word sheet remains the fast in-stage reference. */
 (() => {
   const C = globalThis.LexiconContent;
   if (!C || typeof WORDS === 'undefined' || typeof STAGES === 'undefined') return;
@@ -9,6 +10,21 @@
   const regionById = id => C.REGIONS.find(region => region.id === id) || null;
   const chapterById = id => C.CHAPTERS.find(chapter => chapter.id === id) || null;
   const groupById = id => C.GROUPS.find(group => group.id === id) || null;
+  const confusionApi = () => globalThis.LexiconConfusion || null;
+
+  const highlightTarget = (text, target) => {
+    const str = String(text ?? '');
+    const word = String(target ?? '');
+    if (!word) return esc(str);
+    let out = '', at = 0;
+    while (at < str.length) {
+      const idx = str.indexOf(word, at);
+      if (idx < 0) { out += esc(str.slice(at)); break; }
+      out += esc(str.slice(at, idx)) + '<mark>' + esc(word) + '</mark>';
+      at = idx + word.length;
+    }
+    return out;
+  };
 
   const buildAppearanceIndex = () => {
     const byWord = new Map(), orderedWords = [];
@@ -48,7 +64,7 @@
   let store = readStore();
   let discovered = new Set(store.discovered);
   let visitedStages = new Set(store.visitedStages);
-  let state = { view: 'home', chapterId: null, regionId: null, groupId: null, word: null, query: '' };
+  let state = { view: 'home', chapterId: null, regionId: null, groupId: null, word: null, query: '', confusionSetId: null, confusionWord: null };
   let history = [];
   let returnContext = null;
   let mounted = false;
@@ -56,7 +72,7 @@
   function focusToken(element = document.activeElement) {
     if (!element || !$('wordsView')?.contains(element)) return null;
     if (element.id) return { kind: 'id', value: element.id };
-    for (const key of ['lexiconWord', 'lexiconRegion', 'lexiconGroup', 'lexiconAll']) {
+    for (const key of ['lexiconWord', 'lexiconRegion', 'lexiconGroup', 'lexiconAll', 'lexiconConfSet', 'lexiconConfWord', 'lexiconMode']) {
       const owner = element.closest?.(`[data-${key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}]`);
       if (!owner) continue;
       const peers = [...document.querySelectorAll(`[data-${key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}]`)]
@@ -174,6 +190,15 @@
     $('wordsKicker').textContent = kicker || '';
     $('wordsSearchBtn').hidden = state.view === 'search';
     $('wordsChapterBar').hidden = state.view !== 'home';
+    const modeBar = $('wordsModeBar');
+    if (modeBar) {
+      const showMode = Boolean(confusionApi()) && (state.view === 'home' || state.view === 'confusion-home');
+      modeBar.hidden = !showMode;
+      modeBar.querySelectorAll('[data-lexicon-mode]').forEach(btn => {
+        const active = (btn.dataset.lexiconMode === 'confusion') === (state.view === 'confusion-home');
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
   }
 
   function renderChapterSelect() {
@@ -200,6 +225,107 @@
     $('wordsContent').innerHTML = `<section class="lexiconIntro"><p>${esc(chapter?.subtitleKo || '')}</p></section>
       <div class="lexiconRegionList">${cards}</div>
       <button class="lexiconAllButton" data-lexicon-all="chapter"${seen.length ? '' : ' disabled'}>이 구간에서 발견한 단어 전체 보기 <span>${seen.length}</span></button>`;
+  }
+
+  function renderConfusionHome() {
+    const conf = confusionApi();
+    if (!conf) { state.view = 'home'; return renderHome(); }
+    setHeader('단어장', '혼동 비교');
+    const setsHtml = conf.SETS.map(set => {
+      const glyph = globalThis.FlowSigns?.svg(set.glyphSign, { mini: true }) || '';
+      const words = set.items.map(item => item.word).join(' · ');
+      return `<button type="button" class="lexiconConfRow" data-lexicon-conf-set="${esc(set.id)}">
+        <span class="lexiconConfGlyph" aria-hidden="true">${glyph}</span>
+        <span class="lexiconConfMeta">
+          <strong>${esc(set.titleKo)}</strong>
+          <span class="lexiconConfTerms" lang="zh-Hant">${esc(words)}</span>
+          <span class="lexiconConfAxis">${esc(set.axisKo)}</span>
+        </span>
+      </button>`;
+    }).join('');
+
+    const charsHtml = conf.CHARACTER_INDEX.map(entry => {
+      const groupsHtml = entry.groups.map(group => {
+        const chips = group.words.map(word => {
+          const match = conf.findPrimaryMatch(word);
+          return `<button type="button" class="lexiconCharChip" lang="zh-Hant" data-lexicon-conf-set="${esc(match?.setId || '')}" data-lexicon-conf-word="${esc(word)}">${esc(word)}</button>`;
+        }).join('');
+        return `<div class="lexiconCharGroup"><span class="lexiconCharLabel">${esc(group.labelKo)}</span><div class="lexiconCharChips">${chips}</div></div>`;
+      }).join('');
+      return `<div class="lexiconCharBlock"><h3><span lang="zh-Hant">${esc(entry.char)}</span></h3>${groupsHtml}</div>`;
+    }).join('');
+
+    $('wordsContent').innerHTML = `
+      <section class="lexiconConfSection" aria-label="혼동 묶음">
+        <h2 class="lexiconConfHeading">혼동 묶음</h2>
+        <div class="lexiconConfList">${setsHtml}</div>
+      </section>
+      <section class="lexiconCharSection" aria-label="같은 한자">
+        <h2 class="lexiconConfHeading">같은 한자</h2>
+        ${charsHtml}
+      </section>`;
+  }
+
+  function renderConfusionDetail() {
+    const conf = confusionApi();
+    const set = conf?.setById(state.confusionSetId);
+    if (!set) { state.view = 'confusion-home'; return renderConfusionHome(); }
+    const activeItem = set.items.find(item => item.word === state.confusionWord) || set.items[0];
+    state.confusionWord = activeItem.word;
+    setHeader(set.titleKo, '혼동 비교');
+
+    const tabsHtml = set.items.map(item =>
+      `<button type="button" class="lexiconConfTab" lang="zh-Hant" data-lexicon-conf-tab="${esc(item.word)}" aria-pressed="${item.word === activeItem.word}">${esc(item.word)}</button>`
+    ).join('');
+
+    const svg = globalThis.FlowSigns?.svg(activeItem.sign) || '';
+    const tableRows = set.items.map(item =>
+      `<button type="button" class="lexiconConfTableRow${item.word === activeItem.word ? ' is-active' : ''}" data-lexicon-conf-tab="${esc(item.word)}">
+        <strong lang="zh-Hant">${esc(item.word)}</strong>
+        <span>${esc(item.axisKo)}</span>
+      </button>`
+    ).join('');
+
+    const pairsHtml = (set.pairs || []).map(pair =>
+      `<div class="lexiconConfPair">
+        <h3>${esc(pair.label)}</h3>
+        <div class="lexiconConfPairItem">
+          <p class="lexiconConfPairZh" lang="zh-Hant">${esc(pair.aZh)}</p>
+          <p class="lexiconConfPairKo">${esc(pair.aKo)}</p>
+        </div>
+        <div class="lexiconConfPairItem">
+          <p class="lexiconConfPairZh" lang="zh-Hant">${esc(pair.bZh)}</p>
+          <p class="lexiconConfPairKo">${esc(pair.bKo)}</p>
+        </div>
+      </div>`
+    ).join('');
+
+    const browseAll = !history.length
+      ? `<button type="button" class="lexiconAllButton" data-lexicon-conf-home="1">전체 혼동 비교</button>`
+      : '';
+
+    $('wordsContent').innerHTML = `
+      <div class="lexiconConfTabs" role="group" aria-label="비교 표현">${tabsHtml}</div>
+      <article class="lexiconConfCard">
+        <div class="lexiconConfMeaning">
+          <span class="lexiconConfMeaningText">${esc(activeItem.meaningKo)}</span>
+          <span class="lexiconConfPron">${esc(activeItem.pron)}</span>
+        </div>
+        <div class="lexiconConfStage">
+          ${svg}
+          <p class="lexiconConfImageKo">${esc(activeItem.imageKo)}</p>
+        </div>
+        <div class="lexiconConfExample">
+          <p class="lexiconConfExZh" lang="zh-Hant">${highlightTarget(activeItem.exampleZh, activeItem.word)}</p>
+          <p class="lexiconConfExKo">${esc(activeItem.exampleKo)}</p>
+        </div>
+      </article>
+      <section class="lexiconConfTableSection">
+        <h2 class="lexiconConfHeading">한눈에 비교</h2>
+        <div class="lexiconConfTable">${tableRows}</div>
+      </section>
+      ${pairsHtml ? `<section class="lexiconConfPairsSection"><h2 class="lexiconConfHeading">대조 예문</h2>${pairsHtml}</section>` : ''}
+      ${browseAll}`;
   }
 
   function renderRegion() {
@@ -254,6 +380,8 @@
     const word = state.word, detail = WORDS[word];
     if (!detail || !isDiscovered(word)) { state.view = 'home'; return renderHome(); }
     const meta = C.WORD_META[word] || {}, related = relatedWordsFor(word), appearances = encounteredAppearances(word);
+    const confMatch = confusionApi()?.findPrimaryMatch(word);
+    const confSet = confMatch ? confusionApi()?.setById(confMatch.setId) : null;
     setHeader(word, '개별 단어');
     const appearanceHtml = appearances.length ? appearances.map((item, index) => {
       const region = regionById(item.regionId), chapter = chapterById(item.chapterId);
@@ -263,6 +391,7 @@
       <div class="lexiconDetailHero"><h2 lang="zh-Hant">${esc(word)}</h2><div class="lexiconZhuyin">${esc(detail.p || '')}</div><div class="lexiconDetailMeaning">${esc(detail.k || '')}</div></div>
       <section><h3>일반 용례</h3><p class="lexiconSentence" lang="zh-Hant">${esc(detail.ex || '')}</p>${meta.exampleKo ? `<p class="lexiconTranslation">${esc(meta.exampleKo)}</p>` : ''}${meta.usageKo ? `<p class="lexiconUsage">${esc(meta.usageKo)}</p>` : ''}</section>
       <section><h3>게임에서</h3><p>${esc(detail.rule || '')}</p></section>
+      ${confSet ? `<section><h3>혼동 비교</h3><button type="button" class="lexiconAllButton lexiconConfBridgeBtn" data-lexicon-conf-set="${esc(confSet.id)}" data-lexicon-conf-word="${esc(confMatch.word)}">${esc(confSet.titleKo)} · ${esc(confSet.items.map(i => i.word).join(' · '))}</button></section>` : ''}
       ${related.length ? `<section class="lexiconRelated"><h3>같이 보면</h3><div>${related.map(item => `<button data-lexicon-word="${esc(item)}" lang="zh-Hant">${esc(item)}</button>`).join('')}</div></section>` : ''}
       <section><h3>여정에서 만난 곳</h3><ol class="lexiconAppearances">${appearanceHtml}</ol></section>
     </article>`;
@@ -310,13 +439,15 @@
   function render(options = {}) {
     if (!$('wordsView')) return;
     if (state.view === 'home') renderHome();
+    else if (state.view === 'confusion-home') renderConfusionHome();
+    else if (state.view === 'confusion-detail') renderConfusionDetail();
     else if (state.view === 'region') renderRegion();
     else if (state.view === 'group') renderGroup();
     else if (state.view === 'word') renderWord();
     else if (state.view === 'all') renderAll();
     else if (state.view === 'search') renderSearch({ restoring: Boolean(options.restore) });
     if (options.restore) restorePosition(options.restore);
-    else window.scrollTo(0, 0);
+    else if (!options.preserveScroll) window.scrollTo(0, 0);
   }
 
   function navigate(next) {
@@ -346,12 +477,42 @@
     mounted = true;
     $('wordsBackBtn').addEventListener('click', back);
     $('wordsSearchBtn').addEventListener('click', () => navigate({ view: 'search', query: '' }));
+    $('wordsModeBar')?.addEventListener('click', event => {
+      const btn = event.target.closest('[data-lexicon-mode]');
+      if (!btn) return;
+      const nextView = btn.dataset.lexiconMode === 'confusion' ? 'confusion-home' : 'home';
+      if (state.view === nextView) return;
+      state = { ...state, view: nextView };
+      render();
+    });
     $('wordsChapterSelect').addEventListener('change', event => {
       state.chapterId = event.target.value;
       state.regionId = null; state.groupId = null; state.word = null;
       store.lastChapterId = state.chapterId; store.lastRegionId = null; saveStore(); render();
     });
     $('wordsContent').addEventListener('click', event => {
+      const confTab = event.target.closest('[data-lexicon-conf-tab]');
+      if (confTab) {
+        const nextWord = confTab.dataset.lexiconConfTab;
+        if (nextWord && state.confusionWord !== nextWord) {
+          state.confusionWord = nextWord;
+          render({ preserveScroll: true });
+        }
+        return;
+      }
+      const confHomeBtn = event.target.closest('[data-lexicon-conf-home]');
+      if (confHomeBtn) {
+        navigate({ view: 'confusion-home', confusionSetId: null, confusionWord: null });
+        return;
+      }
+      const confSetBtn = event.target.closest('[data-lexicon-conf-set]');
+      if (confSetBtn) {
+        const setId = confSetBtn.dataset.lexiconConfSet;
+        const word = confSetBtn.dataset.lexiconConfWord || null;
+        if (!setId || !confusionApi()?.setById(setId)) return;
+        navigate({ view: 'confusion-detail', confusionSetId: setId, confusionWord: word });
+        return;
+      }
       const regionButton = event.target.closest('[data-lexicon-region]');
       if (regionButton) {
         const region = regionById(regionButton.dataset.lexiconRegion);
@@ -376,13 +537,18 @@
     });
   }
 
-  function open(options = {}) {
-    mount();
+  function captureOrigin(options) {
     const visible = [...document.querySelectorAll('.appView')].find(view => !view.hidden && view.id !== 'wordsView');
     if (visible) returnContext = options.returnContext || globalThis.GameFlow?.captureViewContext?.() || { viewId: visible.id, scrollY: window.scrollY };
+    else if (options.returnContext) returnContext = options.returnContext;
+  }
+
+  function open(options = {}) {
+    mount();
+    captureOrigin(options);
     syncProgress(options.progress);
     history = [];
-    state = { view: 'home', chapterId: initialChapter(), regionId: null, groupId: null, word: null, query: '' };
+    state = { view: 'home', chapterId: initialChapter(), regionId: null, groupId: null, word: null, query: '', confusionSetId: null, confusionWord: null };
     if (options.word && isDiscovered(options.word)) {
       history.push({ state: { ...state }, scrollY: 0, focus: null });
       state = { ...state, view: 'word', word: options.word };
@@ -393,8 +559,48 @@
     return true;
   }
 
+  function openConfusion(options = {}) {
+    const conf = confusionApi();
+    if (!conf) return false;
+    mount();
+    captureOrigin(options);
+    if (options.progress) syncProgress(options.progress);
+    history = [];
+    const match = options.setId
+      ? { setId: options.setId, word: options.word || null }
+      : conf.findPrimaryMatch(options.word);
+    const set = match ? conf.setById(match.setId) : null;
+    if (set) {
+      state = {
+        view: 'confusion-detail',
+        chapterId: initialChapter(),
+        regionId: null,
+        groupId: null,
+        word: null,
+        query: '',
+        confusionSetId: set.id,
+        confusionWord: match.word || set.items[0].word
+      };
+    } else {
+      state = {
+        view: 'confusion-home',
+        chapterId: initialChapter(),
+        regionId: null,
+        groupId: null,
+        word: null,
+        query: '',
+        confusionSetId: null,
+        confusionWord: null
+      };
+    }
+    TacticalGame.closeSheet();
+    TacticalGame.showView('words');
+    render();
+    return true;
+  }
+
   globalThis.LexiconRuntime = Object.freeze({
-    KEY, open, visitStage, syncProgress,
+    KEY, open, openConfusion, visitStage, syncProgress,
     isDiscovered,
     snapshot: () => ({ discovered: [...discovered], visitedStages: [...visitedStages], lastChapterId: store.lastChapterId, lastRegionId: store.lastRegionId }),
     __test: Object.freeze({ buildAppearanceIndex, searchWords })

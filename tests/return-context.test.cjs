@@ -68,6 +68,6 @@ test('A05 changed browser assets share a fresh cache key', () => {
   for (const asset of ['ux-play-runtime.js']) {
     assert.match(html, new RegExp(`${asset.replace('.', '\\.') }\\?v=20261102-innc1`));
   }
-  assert.match(html, /lexicon-runtime\.js\?v=20261102-innc1/);
+  assert.match(html, /lexicon-runtime\.js\?v=\d{8}-[a-z0-9-]+/);
   assert.match(html, /flow-runtime\.js\?v=\d{8}-[a-z0-9]+/);
 });

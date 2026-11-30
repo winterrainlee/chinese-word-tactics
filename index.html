@@ -36,12 +36,12 @@
 <link rel="stylesheet" href="./src/icons-runtime.css?v=20261006-a041">
 <link rel="stylesheet" href="./src/story.css?v=20261005-ruby1">
 <link rel="stylesheet" href="./src/journey.css?v=20261029-rain-journey1">
-<link rel="stylesheet" href="./src/lexicon.css?v=20260913-lexicon2">
+<link rel="stylesheet" href="./src/lexicon.css?v=20261130-conf1">
 <link rel="stylesheet" href="./src/ux-play.css?v=20260922-infohierarchy1">
 <link rel="stylesheet" href="./src/navigation.css?v=20261006-a043">
 <link rel="stylesheet" href="./src/inn-scenes.css?v=20261102-innc1&revision=interaction1">
 <link rel="stylesheet" href="./src/chapter2-field.css?v=p2">
-<link rel="stylesheet" href="./src/reader.css?v=3">
+<link rel="stylesheet" href="./src/reader.css?v=20261130-conf1">
 </head>
 <body>
 <div id="flowNotice" class="flowNotice" role="status" hidden></div>
@@ -97,6 +97,7 @@
   <main id="fieldView" class="appView" aria-label="소년의 조사 기록" hidden></main>
   <main id="wordsView" class="lexiconShell appView" hidden aria-label="단어장">
     <header class="lexiconTopbar globalNavHeader"><div class="lexiconTopStart"><button class="iconbtn" id="wordsBackBtn" aria-label="이전 화면">←</button></div><div class="lexiconTopHeading"><div class="stagekicker" id="wordsKicker">게임에서 만난 말을 다시 연결하기</div><h1 id="wordsTitle">단어장</h1></div><div class="lexiconTopActions"><button class="iconbtn" id="wordsSearchBtn" aria-label="단어 검색">⌕</button><button id="wordsMenu" class="iconbtn" type="button" data-flow-menu aria-label="여행 메뉴">☰</button></div></header>
+    <nav id="wordsModeBar" class="lexiconModeBar" aria-label="단어장 보기"><button type="button" data-lexicon-mode="regions" aria-pressed="true">지역별</button><button type="button" data-lexicon-mode="confusion" aria-pressed="false">혼동 비교</button></nav>
     <section id="wordsChapterBar" class="lexiconChapterBar"><label for="wordsChapterSelect">여행 구간</label><select id="wordsChapterSelect" aria-label="단어장 여행 구간"></select></section>
     <div id="wordsContent"></div>
   </main>
@@ -150,7 +151,7 @@
       <button id="readerDelete" type="button">임시 글 지우기</button>
       <div id="readerDeleteConfirm" hidden><p>이 브라우저의 임시 글을 지울까?</p><button id="readerDeleteCancel" type="button">취소</button> <button id="readerDeleteYes" type="button">지우기</button></div>
     </section>
-    <section id="readerOutput" hidden><div class="readerOptions"><label class="readerSwitch"><input id="readerToggle" type="checkbox" role="switch" aria-controls="readerBody">표지어 표시</label><label class="readerSwitch"><input id="readerPunctuationToggle" type="checkbox" role="switch" aria-controls="readerBody">문장부호도 표시</label></div><div id="readerBody" lang="zh-Hant"></div><p id="readerEmpty" class="readerNote" hidden>등록된 표지어를 찾지 못했어.</p></section>
+    <section id="readerOutput" hidden><div class="readerOptions"><label class="readerSwitch"><input id="readerToggle" type="checkbox" role="switch" aria-controls="readerBody">표지어 표시</label><label class="readerSwitch"><input id="readerPunctuationToggle" type="checkbox" role="switch" aria-controls="readerBody">문장부호도 표시</label></div><div id="readerBody" lang="zh-Hant"></div><p id="readerEmpty" class="readerNote" hidden>등록된 표지어를 찾지 못했어.</p><details id="readerMarkerDrawer" class="readerMarkerDrawer" hidden><summary id="readerMarkerSummary"></summary><div id="readerMarkerChips" class="readerMarkerChips"></div></details></section>
     <p id="readerStorageStatus" class="readerNote" role="status"></p>
   </main>
 </div>
@@ -195,7 +196,9 @@
 <script src="./src/journey-runtime.js?v=20261029-rain-journey1"></script>
 <script src="./src/word-context.js?v=20260914-c08a2"></script>
 <script src="./src/app.js?v=20261102-innc1"></script>
-<script src="./src/lexicon-runtime.js?v=20261102-innc1"></script>
+<script src="./src/flow-signs.js?v=20261130-conf1"></script>
+<script src="./src/lexicon-confusion-content.js?v=20261130-conf1"></script>
+<script src="./src/lexicon-runtime.js?v=20261130-conf1"></script>
 <script src="./src/lexicon-sheet-bridge.js?v=20260913-lexicon1"></script>
 <script src="./src/workshop-runtime.js?v=20260922-infohierarchy1"></script>
 <script src="./src/interaction-runtime.js?v=20260920-contextchoice1"></script>
@@ -216,7 +219,7 @@
 <script src="./src/academic-tower-hub-runtime.js?v=20261031-tower-unlocks1"></script>
 <script src="./src/reader-content.js?v=2"></script>
 <script src="./src/reader-matcher.js?v=2"></script>
-<script src="./src/reader-runtime.js?v=4"></script>
+<script src="./src/reader-runtime.js?v=20261130-conf1"></script>
 <script src="./src/flow-runtime.js?v=20261103-p2&rev=council-entry1&report=1&reader=2"></script>
 <script src="./src/chapter2-first-look-runtime.js?v=20261102-chapter2-p1"></script>
 <script src="./src/settings-runtime.js?v=20261102-innc1"></script>

@@ -7,7 +7,7 @@
 .readerTop h1{font-size:18px;flex:1;margin:0;overflow-wrap:anywhere}
 #readerView button{min-width:44px;min-height:44px;border:1px solid #dce2e6;border-radius:10px;background:#fff;color:#24364a;padding:8px 12px;font-size:15px}
 #readerView button:disabled{opacity:.45}
-#readerView button:focus-visible,#readerView input:focus-visible,#readerView textarea:focus-visible{outline:2px solid #526f88;outline-offset:2px}
+#readerView button:focus-visible,#readerView input:focus-visible,#readerView textarea:focus-visible,#readerView summary:focus-visible{outline:2px solid #526f88;outline-offset:2px}
 #readerView label{display:block;margin:14px 0 8px;font-size:15px}
 #readerTitle,#readerText{box-sizing:border-box;width:100%;border:1px solid #bdc9d0;border-radius:8px;background:#fff;color:#24364a;padding:12px;font:inherit}
 #readerText{min-height:280px;resize:vertical;line-height:1.8;font-size:19px}
@@ -19,3 +19,11 @@
 #readerBody mark{color:inherit;background:transparent;font:inherit;padding:0;border:0}
 #readerBody.readerMarked mark,#readerBody.readerPunctuated .readerPunctuation{background:#e5f2e4}
 #readerDeleteConfirm{margin-top:16px;padding:12px;border:1px solid #dce2e6;border-radius:10px}
+.readerMarkerDrawer{margin-top:4px;border-top:1px solid #e4e9ec;padding-top:10px}
+.readerMarkerDrawer summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;font-size:14px;font-weight:700;color:#415669}
+.readerMarkerDrawer summary::-webkit-details-marker{display:none}
+.readerMarkerDrawer summary::after{content:'▾';font-size:13px;color:#6c7b87;transition:transform .16s ease}
+.readerMarkerDrawer[open] summary::after{transform:rotate(180deg)}
+.readerMarkerChips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 6px}
+#readerView .readerMarkerChip{font-size:15px;font-weight:700;color:#25557a;background:#f7fafc;border-color:#cddae4;padding:8px 13px}
+#readerView .readerMarkerChip:active{background:#e3eef6}

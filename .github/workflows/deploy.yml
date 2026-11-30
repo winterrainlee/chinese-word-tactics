@@ -168,7 +168,9 @@ jobs:
       - name: Run mobile lexicon browser smoke
         env:
           TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_lexicon.py
+        run: |
+          python tests/smoke_lexicon.py
+          python tests/smoke_lexicon_confusion.py
 
       - name: Run journey browser regression
         env:

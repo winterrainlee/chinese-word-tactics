@@ -1,8 +1,8 @@
 # 언어 학습·직독직해 감사 — 진행 상황판 (Progress Log)
 
 - **최종 갱신:** 2026-11-30
-- **기준 커밋:** `9dc9489` (`main` 푸시 완료)
-- **본편 코드·저장·기존 시험판(`tower-reading-p1-test/`) 상태:** 무변경 보존
+- **기준 커밋:** Step 2 반영 중 (`main`)
+- **기존 저장·해금·`tower-reading-p1-test/` 상태:** 무변경 보존
 
 ---
 
@@ -17,7 +17,7 @@
 | **Phase 3** | 단어장 「혼동 비교」 도감 · `읽기 연습` 비침습 연결 · 1장 조작 마찰 3곳 핀포인트 감사 | **완료** | [03-CORE-UX-AND-LOOP-AUDIT.md](03-CORE-UX-AND-LOOP-AUDIT.md) |
 | **Phase 4** | 핵심 아키텍처 결정표(**ADR-01~06**) 및 4단계 수직 슬라이스 로드맵 **사용자 확정** | **완료** | [04-ARCHITECTURE-DECISIONS.md](04-ARCHITECTURE-DECISIONS.md) |
 | **Step 1 (파일럿)** | `tower-reading-v03-pilot/` (2층 4탭 `固然·雖然·縱然·依然` + 4층 4탭 `顯然·必然·當然·不盡然`) — **조정안 A · 소재 분리 · 답 후 도식 공개 · 스포일러/불필요 안내문 제거 완료** | **방향 합의 완료 · Step 2 전환 준비** | [tower-reading-v03-pilot/](../../tower-reading-v03-pilot/index.html) |
-| **Step 2** | 단어장 「혼동 비교」 횡단 도감 MVP + `읽기 연습` 표지어 연결 | **대기** (Step 1 실기기 피드백 후 착수) | — |
+| **Step 2** | 단어장 「혼동 비교」 횡단 도감 MVP (`src/flow-signs.js`, `src/lexicon-confusion-content.js`) + `읽기 연습` 표지어 비교 서랍 비침습 연결 | **구현·자동검증 완료 · 실기기 확인 대기** | `src/flow-signs.js`, `src/lexicon-confusion-content.js`, `tests/smoke_lexicon_confusion.py` |
 | **Step 3** | 2장 회의소 01 · 끝마을 01 원문 직접 지목 + `本鎮/該鎮` 관점 대조 개편 | **대기** | — |
 | **Step 4** | 학술탑 5개 층 허브 개편 · 본편 순차 반영 · 1장 조작 3곳 핀포인트 패치 | **대기** | — |
 
@@ -44,5 +44,7 @@
 
 ## 3. 다음 작업 (Immediate Next)
 
-1. **사용자 실기기(iPhone Safari) G6 체감 확인:** https://winterrainlee.github.io/chinese-word-tactics/tower-reading-v03-pilot/
-2. 체감 피드백 반영 후 **Step 2 (단어장 「혼동 비교」 도감 MVP + `읽기 연습` 비침습 연결)** 설계·구현 착수.
+1. **Step 2 실기기(iPhone Safari) G6 체감 확인:**
+   - 단어장 → `혼동 비교` 탭(8개 혼동 묶음 + `然·而·지시` 같은 한자 색인 + 표지판 도식)
+   - `읽기 연습` → 글 읽기 → 하단 `표지어 비교 (N)` 서랍 → 비교 카드 → `←`로 읽기 위치 복귀
+2. 피드백 반영 후 **Step 3 (2장 회의소 01 · 끝마을 01 원문 직접 지목 + `本鎮/該鎮` 관점 대조 개편)** 착수.
