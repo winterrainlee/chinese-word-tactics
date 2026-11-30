@@ -604,6 +604,7 @@
   }
 
   function createState(config, rng) {
+    if (config?.kind === 'reading-v03') return globalThis.AcademicTowerV03.createState(config);
     if (config?.kind === 'er-fieldwork') return globalThis.AcademicTowerEr04A.createState();
     if (config?.tasks) return createMeaningState(config, rng);
     if (config?.kind === 'ran-observation') return createRanState(config, rng);
@@ -615,6 +616,7 @@
   }
 
   function isValidState(config, workbench) {
+    if (config?.kind === 'reading-v03') return globalThis.AcademicTowerV03.isValidState(workbench, config);
     if (config?.kind === 'er-fieldwork') return globalThis.AcademicTowerEr04A.validState(workbench);
     if (config?.tasks) return validMeaningState(config, workbench);
     if (config?.kind === 'ran-observation') return !!workbench && workbench.kind === config.kind && workbench.schemaVersion === 1 && Number.isInteger(workbench.caseIndex) && Array.isArray(workbench.relationPlacements) && workbench.optionOrders && ['notice', 'discovery', 'compare', 'compare-review', 'apply-premise', 'apply-alternative', 'complete'].includes(workbench.phase);
@@ -626,6 +628,7 @@
   }
 
   function applyAction(config, currentState, action) {
+    if (config?.kind === 'reading-v03') return globalThis.AcademicTowerV03.applyAction(currentState, config, action?.type, action?.value);
     if (config?.kind === 'er-fieldwork') return globalThis.AcademicTowerEr04A.applyAction(config,currentState,action);
     if (config?.tasks) return applyMeaningAction(config, currentState, action);
     if (config?.kind === 'ran-observation') return applyRanAction(config, currentState, action);
@@ -637,6 +640,7 @@
   }
 
   function isSolved(config, workbench) {
+    if (config?.kind === 'reading-v03') return globalThis.AcademicTowerV03.isSolved(workbench, config);
     if (config?.kind === 'er-fieldwork') return globalThis.AcademicTowerEr04A.isSolved(workbench);
     if (config?.tasks) return meaningSolved(config, workbench);
     if (config?.kind === 'ran-observation') return isValidState(config, workbench) && workbench.phase === 'complete' && workbench.relationPlacements.length === config.cards.length && workbench.applicationsCompleted === 2 && config.noticeWords.every(word => workbench.selectedCharacter[word] === '然');
@@ -1098,6 +1102,7 @@
   }
 
   function renderMvp(config, workbench) {
+    if (config.kind === 'reading-v03') return globalThis.AcademicTowerV03.renderWorkbench(current(), config, workbench);
     if (config.kind === 'er-fieldwork') return globalThis.AcademicTowerEr04A.renderWorkbench(config,workbench);
     if (config.tasks) return renderMeaning(config,workbench);
     if (config.kind === 'ran-observation') return renderRanWorkbench(config, workbench);
@@ -1181,6 +1186,7 @@
   // Region labels describe ownership; the persistent title describes the task.
   // Arrange the existing controls without duplicating source sentences or listeners.
   function renderWorkbenchHierarchy(config, workbench) {
+    if (config.kind === 'reading-v03') return; // reading-v03 renders its own self-contained workbench.
     if (config.kind === 'er-fieldwork') return; // 04A renders its own original/work zones.
     if (config.tasks && !['notice','discovery'].includes(workbench.phase)) return;
     const label = text => {
@@ -1273,6 +1279,7 @@
   // Selection is only a preview. Verdicts are derived from the saved check,
   // so undo/reload never leave a stale red or green mark on a new answer.
   function renderVerdict(config, workbench, message) {
+    if (config.kind === 'reading-v03') return; // reading-v03 renders its own feedback inside the workbench.
     const feedback = gridEl.querySelector('.academicMvpFeedback');
     if (!feedback) return;
     const check = workbench.lastCheck;
@@ -1373,7 +1380,9 @@
   }
 
   function mvpFooter(workbench) {
-    const configNow=current().academicTower;
+    const stageNow=current();
+    const configNow=stageNow.academicTower;
+    if (configNow.kind === 'reading-v03') return globalThis.AcademicTowerV03.footer(stageNow, configNow, workbench);
     if (configNow.kind === 'er-fieldwork') return globalThis.AcademicTowerEr04A.footer(workbench);
     if (configNow.tasks && !['notice','discovery'].includes(workbench.phase)) {
       const task=configNow.tasks[workbench.taskIndex];
@@ -1421,6 +1430,7 @@
   }
 
   function goalHtml(config, workbench) {
+    if (config.kind === 'reading-v03') return globalThis.AcademicTowerV03.goalHtml(current(), config, workbench);
     if (config.kind === 'er-fieldwork') return globalThis.AcademicTowerEr04A.titleFor(workbench.taskIndex);
     if (config.tasks) return config.tasks[workbench.taskIndex].title;
     if (config.kind === 'claim-revision') return claimGoalHtml(workbench);
@@ -1489,13 +1499,17 @@
     const stage = current();
     if (type === 'finish-mvp' && isMvp(stage) && isWin()) { showComplete(); return; }
     const config = configFor(stage);
-    if (!config || screen !== 'tutorial' || isWin()) return;
+    const isV03Gloss = config?.kind === 'reading-v03' && (type === 'v03-toggle-gloss' || type === 'v03-gloss');
+    if (!config || screen !== 'tutorial' || (isWin() && !isV03Gloss)) return;
+    const wasSolved = isSolved(config, state.academicTower);
     const result = applyAction(config, state.academicTower, { type, value });
     if (!result.changed) return;
     const previousRecord = gridEl.dataset.mvpRecord;
-    history.push(clone(state));
+    if (!isV03Gloss) {
+      history.push(clone(state));
+      state.turn += 1;
+    }
     state.academicTower = result.state;
-    state.turn += 1;
     save();
     const solved = isSolved(config, state.academicTower);
     if (config.kind === 'er-fieldwork' && stageSession.mode !== 'replay') {
@@ -1509,7 +1523,12 @@
       }
     }
     render();
-    if (isMvp(stage)) {
+    if (config.kind === 'reading-v03') {
+      if (type === 'v03-answer' || type === 'v03-check-clause') {
+        const v03Fb = gridEl.querySelector('.v03Feedback');
+        if (v03Fb) v03Fb.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (isMvp(stage)) {
       const feedback = gridEl.querySelector('.academicMvpFeedback');
       if (feedback && result.feedback) {
         renderVerdict(config, state.academicTower, result.feedback);
@@ -1537,7 +1556,7 @@
         feedback.scrollIntoView({ block: 'nearest' });
       }
     } else if (result.feedback) setStatus(result.feedback, result.correct === false ? 'info' : 'good');
-    if (!solved) return;
+    if (!solved || wasSolved) return;
     if (stageSession.mode !== 'replay') completed.add(stage.id);
     if (config.kind !== 'er-fieldwork') window.GameFlow?.recordStageComplete(stage.id, stageSession);
     save();
@@ -1599,6 +1618,7 @@
     const view = document.getElementById('tutorialView');
     view?.classList.toggle('academicTowerStage', !!config);
     view?.classList.toggle('academicTowerMvp', !!config && isMvp(stage));
+    view?.classList.toggle('academicTowerV03', config?.kind === 'reading-v03');
     const priorFocus = document.activeElement;
     document.getElementById('academicMvpConfirm')?.remove();
     // 04A T3 has a read-only footer prompt in place of a disabled button.
@@ -1607,7 +1627,8 @@
       gridEl.classList.remove('academicTowerWorkbench');
       return baseRender();
     }
-    if (config.tasks) state.academicTower = normalizeMeaning(config,state.academicTower);
+    if (config.kind === 'reading-v03') state.academicTower = globalThis.AcademicTowerV03.normalizeState(state.academicTower, config);
+    else if (config.tasks) state.academicTower = normalizeMeaning(config,state.academicTower);
     else if (!isValidState(config, state.academicTower)) state.academicTower = createState(config);
     if (!config.tasks && config.kind === 'replacement-link') state.academicTower = upgradeReplacementState(config, state.academicTower);
     const workbench = state.academicTower;
@@ -1641,7 +1662,9 @@
     // when a new observation surface appears; retain scroll during simple
     // choices inside the same step.
     const erRecord = config.kind === 'er-fieldwork' ? workbench.step + ':' + workbench.phase : '';
-    const recordKey = `${stage.id}:${workbench.taskIndex ?? workbench.blankIndex ?? workbench.caseIndex}:${erRecord || (config.kind === 'ran-observation' && (!config.tasks || ['notice','discovery'].includes(workbench.phase)) ? observationRecord : '')}`;
+    const recordKey = config.kind === 'reading-v03'
+      ? `${stage.id}:v03:${workbench.index}`
+      : `${stage.id}:${workbench.taskIndex ?? workbench.blankIndex ?? workbench.caseIndex}:${erRecord || (config.kind === 'ran-observation' && (!config.tasks || ['notice','discovery'].includes(workbench.phase)) ? observationRecord : '')}`;
     const sameRecord = gridEl.dataset.mvpRecord === recordKey;
     const enteringLink = workbench.phase === 'choose-link' &&
       (!sameRecord || gridEl.dataset.mvpPhase !== 'choose-link');
@@ -1656,7 +1679,7 @@
     renderWorkbenchHierarchy(config, workbench);
     renderVerdict(config, workbench);
     gridEl.dataset.mvpRecord = recordKey;
-    gridEl.dataset.mvpPhase = workbench.phase;
+    gridEl.dataset.mvpPhase = config.kind === 'reading-v03' ? (workbench.solved ? 'solved' : 'active') : workbench.phase;
     if (isMvp(stage)) {
       gridEl.querySelectorAll('details[data-mvp-detail]').forEach(el => { el.open = opened.includes(el.dataset.mvpDetail); });
       if (enteringReportRevision) gridEl.querySelector('[data-mvp-detail="edit-memo"]').open = true;
@@ -1687,7 +1710,7 @@
         nextBlank?.scrollIntoView({block:'nearest'});
       } else if (sameRecord && target) target.focus({ preventScroll: true });
       else if (focusAction) {
-        const anchor = gridEl.querySelector(sameRecord ? '[data-academic-zone="work"]' : '[data-academic-zone="original"]') || gridEl.querySelector('.academicTaskTitle');
+        const anchor = gridEl.querySelector(sameRecord ? '[data-academic-zone="work"]' : '[data-academic-zone="original"]') || gridEl.querySelector('.academicTaskTitle, .v03Question, .v03Tab[aria-pressed="true"]');
         anchor?.setAttribute('tabindex', '-1');
         anchor?.focus({ preventScroll: true });
       }

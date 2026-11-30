@@ -26,8 +26,16 @@
     return { allowed: true, reason: null, direction, tile };
   }
   const isAtGoal = (pos, grid, goalChar = 'E') => tileIn(grid, pos) === goalChar;
+  function activeSubjectClasses(controlEntity = 'hero') {
+    const isCart = controlEntity === 'cart';
+    return {
+      active: isCart ? 'cart' : 'hero',
+      heroClass: isCart ? 'movable-entity-inactive' : 'movable-hero-selected',
+      cartClass: isCart ? 'movable-entity-selected' : 'movable-entity-inactive'
+    };
+  }
 
-  globalThis.MovableEntityMechanic = Object.freeze({ samePosition, facingDelta, directionForStep, movementCheck, isAtGoal, doorSwingIsClear });
+  globalThis.MovableEntityMechanic = Object.freeze({ samePosition, facingDelta, directionForStep, movementCheck, isAtGoal, doorSwingIsClear, activeSubjectClasses });
 
   if (typeof current !== 'function' || typeof render !== 'function' || typeof tapCell !== 'function') return;
 
@@ -209,16 +217,30 @@
       }
     }
 
+    const subject = activeSubjectClasses(state.controlEntity);
+    const heroCell = Array.isArray(state.hero) ? gridEl.children[state.hero[0] * cols + state.hero[1]] : null;
+    if (heroCell) heroCell.classList.add(subject.heroClass);
+
     const [r, c] = currentCart(), cartCell = gridEl.children[r * cols + c];
     if (cartCell) {
-      cartCell.classList.add('movable-entity-cell');
-      if (state.controlEntity === 'cart') cartCell.classList.add('movable-entity-selected');
+      cartCell.classList.add('movable-entity-cell', subject.cartClass);
       if (!cartCell.querySelector('.movable-cart-mark')) {
         const mark = document.createElement('span');
         mark.className = 'movable-cart-mark';
         mark.textContent = '車';
         mark.setAttribute('aria-hidden', 'true');
         cartCell.appendChild(mark);
+      }
+    }
+
+    if (!isWin()) {
+      const activeCell = subject.active === 'cart' ? cartCell : heroCell;
+      if (activeCell && !activeCell.querySelector('.movable-active-pill')) {
+        const pill = document.createElement('span');
+        pill.className = 'movable-active-pill';
+        pill.textContent = '조종';
+        pill.setAttribute('aria-hidden', 'true');
+        activeCell.appendChild(pill);
       }
     }
 

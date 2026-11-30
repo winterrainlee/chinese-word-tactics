@@ -144,7 +144,7 @@
   function continueFromNode(id) {
     const finished = P.getNode(id);
     const node = P.nextNode(id, store.get());
-    if (finished?.returnToRegionHubAfter && node?.type === 'story') return playNode(node);
+    if (finished?.type === 'stage' && finished?.returnToRegionHubAfter && node?.type === 'story') return playNode(node);
     if (finished?.returnToRegionHubAfter && showRegionHub(finished.returnToRegionHubAfter)) return true;
     if (finished?.returnToWorldAfter && canVisitWorld()) {
       store.locate({ view: 'world' });

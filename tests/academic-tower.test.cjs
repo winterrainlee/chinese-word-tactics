@@ -26,6 +26,8 @@ function contentContext() {
 
 function mechanics() {
   const context = vm.createContext({ console });
+  load(context, 'src/flow-signs.js');
+  load(context, 'src/academic-tower-v03-runtime.js');
   load(context, 'src/academic-tower-runtime.js');
   return context.AcademicTowerMechanic;
 }
@@ -52,20 +54,23 @@ test('03A is optional, unlocks after both branches and remains available after f
   assert.equal(result.sideMilestone, undefined);
 });
 
-test('Academic Tower appends rooms 01 through 05 without changing earlier stage order', () => {
+test('Academic Tower appends rooms 01 through 05 and 5-floor additions without changing earlier stage order', () => {
   const context = contentContext();
   const result = vm.runInContext(`(() => ({
-    lastStages: STAGES.slice(-9).map(stage => stage.id),
+    lastStages: STAGES.slice(-11).map(stage => stage.id),
     rooms: AcademicTowerContent.bundle.rooms,
+    floors: AcademicTowerContent.bundle.floors,
     words: [WORDS['卻'], WORDS['然而'], WORDS['果然'], WORDS['竟然'], WORDS['反而']]
   }))()`, context);
   assert.deepEqual(plain(result.lastStages), [
     'north-forest-stage-8', 'academic-tower-turn-01-que',
     'academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation',
     'academic-tower-turn-04-faner', 'academic-tower-turn-05-synthesis', 'academic-tower-turn-03a-ran-family',
-    'academic-tower-turn-03b-ran-village', 'academic-tower-turn-04a-er-family'
+    'academic-tower-turn-03b-ran-village', 'academic-tower-turn-04a-er-family',
+    'academic-tower-turn-03d-concession', 'academic-tower-turn-03c-epistemic'
   ]);
-  assert.deepEqual(plain(result.rooms.map(room => room.implemented)), Array(8).fill(true));
+  assert.deepEqual(plain(result.rooms.map(room => room.implemented)), Array(10).fill(true));
+  assert.equal(result.floors.length, 5);
   assert.deepEqual(plain(result.words.map(word => word.p)), ['ㄑㄩㄝˋ', 'ㄖㄢˊ ㄦˊ', 'ㄍㄨㄛˇ ㄖㄢˊ', 'ㄐㄧㄥˋ ㄖㄢˊ', 'ㄈㄢˇ ㄦˊ']);
   assert.deepEqual(plain(vm.runInContext(`['academic-tower-turn-01-que', 'academic-tower-turn-02-raner'].map(id => STAGES.find(stage => stage.id === id)).map(stage => ({
     kind: stage.academicTower.kind,
@@ -208,10 +213,11 @@ test('entry, story handoff, first-play save, and replay remain separate', () => 
   assert.ok(!result.first.completedMilestones.some(id => /academic-tower.*complete/.test(id)));
 });
 
-test('Academic Tower hub reuses the perforated header as horizontal floor beams', () => {
+test('Academic Tower 5-floor hub preserves perforated header, merlons, floor tabs, and unlock invariants', () => {
   const css = read('src/academic-tower.css');
   const hub = read('src/academic-tower-hub-runtime.js');
   const content = read('src/academic-tower-content.js');
+  const html = read('index.html');
   assert.match(css, /Academic Tower hub: perforated floor beams/);
   assert.doesNotMatch(css, /perforated vertical research stack/);
   assert.match(css, /\.academicTowerShell \.academicHubGroup h3\{/);
@@ -222,37 +228,19 @@ test('Academic Tower hub reuses the perforated header as horizontal floor beams'
   assert.match(css, /0 0,[\s\S]*13% 0,13% 12px/);
   assert.match(css, /87% 12px,87% 0,[\s\S]*100% 0/);
   assert.match(css, /\.academicTowerShell \.academicTowerHeader\{[\s\S]*padding-top:18px/);
-  assert.match(css, /Optional research belongs to the floor that produced it/);
-  assert.match(css, /\.academicTowerShell \.academicHubSideRoom\{/);
-  assert.match(css, /width:76%/);
-  assert.match(css, /\.academicTowerShell \.academicHubSideRoom h4\{/);
   assert.match(css, /\.academicTowerHeader \.academicTowerBack\{/);
   assert.match(css, /color:#2f3436/);
   assert.match(css, /background:#f7f3eb/);
-  assert.doesNotMatch(css, /content:"01F"/);
-  assert.doesNotMatch(css, /\.academicTowerShell \.academicTowerRoom::after/);
-  assert.match(content, /optional: true, sideGroup: 'branch'/);
-  assert.match(hub, /function sideRoomsFor\(groupKey, optionalRooms\)/);
-  assert.match(hub, /room\.sideGroup === groupKey/);
-  assert.doesNotMatch(hub, /requires\.every\(id => ids\.has\(id\)\)/);
-  assert.match(hub, /side\.className = 'academicHubSideRoom'/);
-  assert.match(hub, /function makeSideRoomButton\(room, progress\)/);
-  assert.match(hub, /button\.className = 'academicTowerRoom academicTowerSideRoomButton'/);
-  assert.match(hub, /title\.textContent = room\.titleKo/);
-  assert.match(hub, /if \(state === 'complete'\)/);
-  assert.match(hub, /check\.className = 'academicTowerSideRoomCheck'/);
-  assert.match(hub, /check\.textContent = '✓'/);
-  const sideButtonSource = hub.slice(hub.indexOf('function makeSideRoomButton'), hub.indexOf('function appendSideRoom'));
-  assert.doesNotMatch(sideButtonSource, /＋|academicTowerRoomNumber|academicTowerRoomTerms|academicTowerRoomState/);
-  assert.match(sideButtonSource, /check\.setAttribute\('aria-hidden', 'true'\)/);
-  assert.match(sideButtonSource, /button\.setAttribute\('aria-label'/);
-  assert.match(css, /\.academicTowerShell \.academicTowerSideRoomButton\{/);
-  assert.match(css, /\.academicTowerShell \.academicTowerSideRoomCheck\{/);
-  assert.match(css, /white-space:nowrap/);
+  assert.match(css, /\.academicTowerFloors/);
+  assert.match(css, /\.academicFloorTab/);
+  assert.match(html, /id="academicTowerFloors"/);
+  assert.match(content, /floors:\s*\[/);
+  assert.match(hub, /function isRoomVisible\(room, progress\)/);
+  assert.match(hub, /hasRainPassed/);
+  assert.match(hub, /academic-tower-ran-village-intro/);
+  assert.match(hub, /academicFloorTab/);
   assert.match(hub, /title: '두 갈래 연구'/);
-  assert.match(hub, /room\.number === '02' \|\| room\.number === '03'/);
   assert.match(hub, /title: '기록 종합'/);
-  assert.doesNotMatch(hub, /group\.dataset\.group = room\.optional/);
 });
 
 test('Academic Tower sky stays outside the warm tower shell and outside other views', () => {
@@ -366,7 +354,7 @@ test('05 reconnects seven former relationships, reads complete source, and bound
 
 test('meaning drafts, confirmed links and history survive backup/restore without touching other progress',()=>{
  const ctx=contentContext();load(ctx,'src/save-data.js');const S=ctx.SaveData,M=mechanics();
- const configs=vm.runInContext('STAGES.filter(s=>s.academicTower?.tasks).map(s=>({index:STAGES.indexOf(s),config:s.academicTower}))',ctx);
+ const configs=vm.runInContext("STAGES.filter(s=>s.academicTower?.tasks && s.academicTower.kind!=='reading-v03').map(s=>({index:STAGES.indexOf(s),config:s.academicTower}))",ctx);
  const progress={seenStories:['chapter1-room-finale'],completedStages:['stage-5'],completedMilestones:['chapter1-complete'],acknowledgedNodes:[],stageOutcomes:{'market-stage-1':{choice:'keep'}},lastLocation:{view:'world'}};
  const map=new Map([[S.STORAGE_KEYS.journey,JSON.stringify(progress)]]);
  const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};

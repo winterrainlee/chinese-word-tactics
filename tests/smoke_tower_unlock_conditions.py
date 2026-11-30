@@ -95,9 +95,15 @@ try:
         )
         ctx,page,errors=open_seed(browser,shared)
         assert page.evaluate("GameFlow.enterRegion('academic-tower')")
+        # Free-entry v0.3 rooms on Floor 2 & Floor 4 are immediately available after arrival.
+        page.locator('.academicFloorTab[data-floor="2"]').click()
+        assert page.locator('[data-room-id="academic-tower-turn-03d-concession"]').get_attribute('data-state')=='available'
         roomB=page.locator('[data-room-id="academic-tower-turn-03b-ran-village"]')
         assert roomB.get_attribute('data-state')=='locked'
+        page.locator('.academicFloorTab[data-floor="3"]').click()
         assert page.locator('[data-room-id="academic-tower-turn-04a-er-family"]').count()==0
+        page.locator('.academicFloorTab[data-floor="4"]').click()
+        assert page.locator('[data-room-id="academic-tower-turn-03c-epistemic"]').get_attribute('data-state')=='available'
         assert not page.evaluate("JourneyProgress.isAvailable(JourneyProgress.getNode('story:academic-tower-er-intro'),GameFlow.progress())")
         assert not errors,errors
         ctx.close()
@@ -106,7 +112,9 @@ try:
         market['seenStories']=shared['seenStories']+['market-after-m4']
         ctx,page,errors=open_seed(browser,market)
         assert page.evaluate("GameFlow.enterRegion('academic-tower')")
+        page.locator('.academicFloorTab[data-floor="2"]').click()
         assert page.locator('[data-room-id="academic-tower-turn-03b-ran-village"]').get_attribute('data-state')=='available'
+        page.locator('.academicFloorTab[data-floor="3"]').click()
         assert page.locator('[data-room-id="academic-tower-turn-04a-er-family"]').count()==0
         assert not errors,errors
         ctx.close()
@@ -115,6 +123,7 @@ try:
         after_rain['completedMilestones']=shared['completedMilestones']+['chapter2-rain-passed']
         ctx,page,errors=open_seed(browser,after_rain)
         assert page.evaluate("GameFlow.enterRegion('academic-tower')")
+        page.locator('.academicFloorTab[data-floor="3"]').click()
         er=page.locator('[data-room-id="academic-tower-turn-04a-er-family"]')
         assert er.get_attribute('data-state')=='available'
         page.evaluate('GameFlow.showJourney()')
@@ -128,6 +137,7 @@ try:
         ctx,page,errors=open_seed(browser,old)
         assert page.evaluate('Chapter2Rain.statusFor(GameFlow.progress())')=='legacy'
         assert page.evaluate("GameFlow.enterRegion('academic-tower')")
+        page.locator('.academicFloorTab[data-floor="3"]').click()
         assert page.locator('[data-room-id="academic-tower-turn-04a-er-family"]').count()==1
         assert not errors,errors
         ctx.close()

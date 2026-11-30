@@ -11,7 +11,7 @@
       beats: [
         { speaker: 'narrator', zh: '沿著工坊谷的水道往上走，屋瓦和水聲漸漸落到身後。學術塔就立在幾條上游水道交會的坡地上。', ko: '장인골의 수로를 따라 올라가자 지붕과 물소리가 조금씩 아래로 멀어졌다. 몇 갈래 상류 물길이 만나는 비탈에 학술탑이 서 있었다.' },
         { speaker: 'narrator', zh: '幾個抱著書卷的人報上名字，陸續走進門裡。少年站到門前，卻不知道該找誰。', ko: '두루마리를 안은 사람들이 이름을 말하고 차례로 문 안으로 들어갔다. 소년은 문 앞에 섰지만 누구를 찾아야 하는지 알지 못했다.' },
-        { speaker: 'towerGatekeeper', zh: '先等一下。塔裡的記錄庫不對外開放。你要找哪一位？', ko: '잠깐 기다려. 탑의 기록 보관실은 외부인에게 개방하지 않아. 누구를 찾아왔지?' },
+        { speaker: 'towerGatekeeper', zh: '先等一下。塔裡的地下密庫絕不對外開放，整理層也不是隨便進出的地方。你要找哪一位？', ko: '잠깐 기다려. 탑의 지하 밀고는 외부인에게 절대 개방하지 않고, 정리층도 아무나 드나드는 곳이 아니야. 누구를 찾아왔지?' },
         { speaker: 'boy', zh: '我……不知道名字。我是從工坊谷來的。那裡的工匠說，塔裡也許有舊調節器的記錄。', ko: '저… 이름은 몰라요. 장인골에서 왔는데, 그곳 장인이 오래된 조절기 기록이 탑에 있을지도 모른다고 했어요.' },
         { speaker: 'towerGatekeeper', zh: '沒有約定，也說不出要找誰，我不能讓你進去。要查記錄，得先請塔裡的人登記。', ko: '약속도 없고 찾는 사람도 말할 수 없다면 들여보낼 수 없어. 기록을 보려면 탑 안 사람이 먼저 방문을 등록해야 해.' },
         { speaker: 'boy', zh: '可是舊調節器的銘牌亮了一下，我還在關口看過很像的……', ko: '하지만 오래된 조절기 명판이 잠깐 빛났고, 길목에서도 비슷한 걸 본 적이 있어서….' },
@@ -21,9 +21,11 @@
         { speaker: 'boy', zh: '修好舊調節器以後，那裡的工匠給我的。也是他叫我來問舊記錄。', ko: '오래된 조절기를 고친 뒤 그곳 장인이 줬어요. 옛 기록을 물어보라고 한 것도 그분이고요.' },
         { speaker: 'towerResearcher', zh: '你說的是哪一座調節器？又想查什麼？', ko: '어느 조절기를 말하는 거지? 무엇을 찾고 있고?' },
         { speaker: 'boy', zh: '幾間工坊共用的那一座。旁邊的舊銘牌有一道記號，還亮了一下。', ko: '여러 공방이 함께 쓰는 조절기요. 옆의 낡은 명판에 표식이 있었고 잠깐 빛났어요.' },
-        { speaker: 'towerResearcher', zh: '舊水道和調節器的記錄正是我在整理。讓他先到我的研究室，不進記錄庫。我來登記。', ko: '옛 수로와 조절기 기록은 마침 내가 정리하고 있어. 보관실에는 들어가지 않고 내 연구실로 데려갈게. 방문 등록은 내가 맡지.' },
-        { speaker: 'towerGatekeeper', zh: '既然由你負責，就在訪客簿上寫清楚。離開時也要從這裡出去。', ko: '당신이 책임진다면 방문부에 분명히 적어 줘. 나갈 때도 이쪽으로 나와야 하고.' },
-        { speaker: 'towerResearcher', zh: '修繕牌不是學術塔的通行證。不過它至少證明，工坊的人讓你接近過那座裝置。剩下的話，到裡面慢慢說。', ko: '수리패가 학술탑 통행증은 아니야. 그래도 공방 사람들이 네게 그 장치를 맡긴 적이 있다는 건 보여 주지. 나머지 이야기는 안에서 천천히 듣자.' }
+        { speaker: 'towerResearcher', zh: '舊水道和調節器的記錄正是我在整理。地下密庫不能進，不過整理層的閱覽桌都在我負責的範圍裡。我來登記。', ko: '옛 수로와 조절기 기록은 마침 내가 정리하고 있어. 지하 밀고는 못 들어가지만, 정리층 열람 탁자들은 내 책임 아래 둘러볼 수 있지. 방문 등록은 내가 맡을게.' },
+        { speaker: 'towerGatekeeper', zh: '既然由你擔保，就在訪客簿上寫清楚範圍。離開時一樣要從這裡報備。', ko: '당신이 보증한다면 방문부에 출입 범위를 분명히 적어 줘. 나갈 때도 이쪽으로 알려야 하고.' },
+        { speaker: 'narrator', zh: '走進石門，幾道石階沿著牆壁往上延伸。每一層都擺著長桌，晾著受潮的舊圖與一疊疊待核對的報告。', ko: '돌문을 들어서자 벽을 따라 이어진 돌계단이 위층으로 뻗어 있었다. 층마다 긴 탁자가 놓여 있었고, 습기를 먹은 옛 도면과 대조를 기다리는 보고서 묶음이 쌓여 있었다.' },
+        { speaker: 'towerResearcher', zh: '修繕牌不是通行證，不過它至少說明工坊的人信得過你的眼力。你想找的舊水道索引就在一樓。', ko: '수리패가 통행증은 아니야. 그래도 공방 사람들이 네 눈썰미를 믿었다는 건 알 수 있지. 네가 찾던 옛 수로 색인은 바로 여기 1층에 있어.' },
+        { speaker: 'towerResearcher', zh: '樓上還有舊地圖和各處送來的報告正在整理。有興趣的話，這幾層的閱覽桌都可以去看看——只是排好的紙別弄亂。', ko: '위층에도 옛 지도랑 마을 각지에서 올라온 보고서를 정리하고 있어. 관심 가는 탁자가 있으면 올라가 봐도 괜찮아. 단, 맞춰 둔 종이만 섞지 말고.' }
       ]
     },
     'academic-tower-turn-intro': {
@@ -198,6 +200,56 @@
     }
   });
 
+  // Floor 2 & Floor 4 v0.3 reading studies: free-entry optional studies after arrival.
+  Object.assign(stories, {
+    'academic-tower-f2-concession-intro': {
+      id: 'academic-tower-f2-concession-intro', chapterId: 'academic-tower-research',
+      titleKo: '옛길과 새길의 기록', background: 'academic-tower',
+      placeZh: '學術塔二樓', placeKo: '학술탑 2층 · 옛 지도·연혁실',
+      beats: [
+        { speaker: 'narrator', zh: '二樓靠窗的長桌上攤開了幾張三溪鎮的舊圖，旁邊疊著不同年份的河道與路況筆記。', ko: '2층 창가 긴 탁자에는 물길마을의 옛 지도 몇 장이 펼쳐져 있었고, 옆에는 서로 다른 해에 적은 수로와 길 상태 메모가 쌓여 있었다.' },
+        { speaker: 'boy', zh: '這些地圖畫的都是三溪鎮嗎？有些路看起來跟現在不太一樣。', ko: '이 지도들 다 물길마을을 그린 건가요? 어떤 길은 지금이랑 좀 달라 보이는데요.' },
+        { speaker: 'towerResearcher', zh: '三十年前的圖了。河岸改建過，鎮外也開了新路，所以常有人說舊圖早該收起來。', ko: '삼십 년 전 지도야. 강둑도 다시 쌓고 마을 밖에 새 길도 냈으니, 옛 지도는 이제 치워도 된다고 말하는 사람이 많지.' },
+        { speaker: 'boy', zh: '可是在這裡走了幾天，我發現老路還是有人在走。', ko: '그래도 마을을 며칠 걸어 보니까, 옛길도 여전히 다니는 사람들이 있던데요.' },
+        { speaker: 'towerResearcher', zh: '這就是我想核對的地方。哪些東西真的變了，哪些情況即使換了條件也還沒變——我們一起把這幾份舊錄讀完吧。', ko: '바로 그걸 대조하려는 거야. 무엇이 정말 달라졌고, 어떤 건 조건이 바뀌어도 그대로 남는지—이 기록들을 같이 읽어 보자.' }
+      ]
+    },
+    'academic-tower-f2-concession-result': {
+      id: 'academic-tower-f2-concession-result', chapterId: 'academic-tower-research',
+      titleKo: '같은 정리표 위에', background: 'academic-tower',
+      placeZh: '學術塔二樓', placeKo: '학술탑 2층 · 옛 지도·연혁실',
+      beats: [
+        { speaker: 'narrator', zh: '少年把核對完的幾張筆記壓回舊圖邊角。新路的寬闊與舊道的穩固，都留在了同一張整理單上。', ko: '소년은 대조를 마친 메모들을 옛 지도 귀퉁이에 가지런히 눌러 두었다. 새길의 넓음과 옛길의 단단함이 같은 정리표 위에 나란히 남았다.' },
+        { speaker: 'boy', zh: '新路平常確實好走，可是遇上連日大雨，老車夫還是比較信得過河邊那條舊道。', ko: '새길이 평소에는 확실히 걷기 좋지만, 며칠씩 큰비가 쏟아지면 노련한 수레꾼들은 여전히 강변 옛길을 더 믿네요.' },
+        { speaker: 'towerResearcher', zh: '對。承認一邊的好處，不代表另一邊就沒有位置。把兩邊的條件都寫清楚，這張舊圖才算真的派上用場。', ko: '맞아. 한쪽의 장점을 인정한다고 다른 쪽 자리가 사라지는 건 아니야. 양쪽 조건을 분명히 남겨 둬야 이 옛 지도도 제 몫을 하지.' },
+        { speaker: 'boy', zh: '以後再走這幾條路，看地圖的感覺好像也會不太一樣了。', ko: '앞으로 이 길들을 다시 걸을 때는 지도를 보는 느낌도 조금 달라질 것 같아요.' }
+      ]
+    },
+    'academic-tower-f4-judgment-intro': {
+      id: 'academic-tower-f4-judgment-intro', chapterId: 'academic-tower-research',
+      titleKo: '보고서 위의 선', background: 'academic-tower',
+      placeZh: '學術塔四樓', placeKo: '학술탑 4층 · 보고서 대조실',
+      beats: [
+        { speaker: 'narrator', zh: '四樓的桌面上並排擺著幾份筆跡各異的報告——有工匠的檢修筆記，也有鎮上各方送來的意見書。', ko: '4층 탁자 위에는 필체가 제각각인 보고서 몇 편이 나란히 놓여 있었다. 장인의 점검 메모도 있고, 마을 각지에서 올려 보낸 의견서도 섞여 있었다.' },
+        { speaker: 'boy', zh: '這裡的紙好多啊。都是同一件事的報告嗎？', ko: '여기는 종이가 정말 많네요. 다 같은 일을 적은 보고서인가요?' },
+        { speaker: 'towerResearcher', zh: '石橋、舊圖、還有荒廢多年的老水閘。問題不在於有人說謊，而在於大家常把「親眼看到的」和「自己猜的」寫成同一句話。', ko: '돌다리, 옛 지도, 오래 묵은 수문 이야기야. 누가 거짓말을 한 게 아니라, 다들 ‘직접 본 것’과 ‘자기 짐작’을 한 문장에 섞어 적는 게 문제지.' },
+        { speaker: 'boy', zh: '如果沒分開看，照著報告去動工就會出事吧。', ko: '그걸 가리지 않고 보고서대로 손댔다가는 일이 꼬이겠네요.' },
+        { speaker: 'towerResearcher', zh: '正是如此。你在工坊懂得先看清楚再動手——這回換成讀報告，幫忙把線畫清楚吧。', ko: '바로 그거야. 공방에서도 먼저 잘 보고 나서 손을 댔잖아. 이번에는 보고서 위에서 그 선을 같이 그어 보자.' }
+      ]
+    },
+    'academic-tower-f4-judgment-result': {
+      id: 'academic-tower-f4-judgment-result', chapterId: 'academic-tower-research',
+      titleKo: '세 칸으로 나눈 보고서', background: 'academic-tower',
+      placeZh: '學術塔四樓', placeKo: '학술탑 4층 · 보고서 대조실',
+      beats: [
+        { speaker: 'narrator', zh: '整理好的報告分成三欄放回木匣：現場見聞、依證據推得的判斷，以及仍需留待確認的保留意見。', ko: '정리를 마친 보고서들이 세 칸으로 나뉘어 나무함에 들어갔다. 현장 관찰, 근거로 끌어낸 판단, 그리고 단정을 보류해 둔 의견이었다.' },
+        { speaker: 'boy', zh: '原本說老水閘完全沒用了，細看之後才發現，雖然不能直接拿來用，它的引水位置還是很有參考價值。', ko: '처음엔 낡은 수문이 전혀 쓸모없다고들 했는데, 자세히 보니 그대로 쓰기는 위험해도 물을 끌어오는 자리는 참고할 만하네요.' },
+        { speaker: 'towerResearcher', zh: '「完全沒用」說起來最輕鬆，也最容易漏掉有用的線索。肯退一步把話說準，比說得響亮難得多。', ko: '‘전혀 쓸모없다’고 잘라 말하는 게 제일 쉽고, 또 유용한 단서를 놓치기도 제일 쉽지. 한 걸음 물러나 말을 정확히 쓰는 게 목소리 크게 말하는 것보다 훨씬 어려운 일이야.' },
+        { speaker: 'towerResearcher', zh: '這疊明天送回管理人員那裡。哪天鎮上要坐下來商量大事，今天練出的這點耐心會用得上。', ko: '이 묶음은 내일 관리자들에게 돌려보내야겠네. 언젠가 마을 사람들이 한자리에 모여 큰일을 의논하게 되면, 오늘 들인 이 차분함이 분명 쓸모가 있을 거야.' }
+      ]
+    }
+  });
+
   if (journey.some(chapter => chapter.id === 'academic-tower-research')) return;
   journey.push({
     id: 'academic-tower-research',
@@ -206,13 +258,14 @@
     sections: [{
       id: 'academic-tower',
       regionId: 'academic-tower',
-      nameKo: '방향이 바뀌는 문장', stageLabel: '연구',
+      nameKo: '1층 · 수로 기록대 (기대와 전환)', stageLabel: '연구',
       plannedStageCount: 5,
       revealRequires: ['story:academic-tower-arrival'],
       sequence: [
         {
           type: 'story', id: 'academic-tower-arrival',
-          requires: ['story:workshop-finale'], milestone: 'academic-tower-entered'
+          requires: ['story:workshop-finale'], milestone: 'academic-tower-entered',
+          returnToRegionHubAfter: 'academic-tower'
         },
         { type: 'story', id: 'academic-tower-turn-intro', requires: ['story:academic-tower-arrival'] },
         { type: 'stage', id: 'academic-tower-turn-01-que', requires: ['story:academic-tower-turn-intro'] },
@@ -255,7 +308,7 @@
       ]
     }, {
       id: 'academic-tower-optional', regionId: 'academic-tower', plannedStageCount: 1,
-      nameKo: '색인 옆의 메모 · 선택 연구', stageLabel: '연구',
+      nameKo: '2층 · 색인 옆의 메모', stageLabel: '연구',
       revealRequires: ['stage:academic-tower-turn-02-raner', 'stage:academic-tower-turn-03-expectation'],
       sequence: [
         { type: 'story', id: 'academic-tower-ran-intro', requires: ['stage:academic-tower-turn-02-raner', 'stage:academic-tower-turn-03-expectation'] },
@@ -264,7 +317,7 @@
       ]
     }, {
       id:'academic-tower-optional-ran-village', regionId:'academic-tower',
-      plannedStageCount:1, nameKo:'옛 지도, 지금의 마을 · 선택 연구', stageLabel:'연구',
+      plannedStageCount:1, nameKo:'2층 · 옛 지도, 지금의 마을', stageLabel:'연구',
       revealRequires:['stage:academic-tower-turn-03a-ran-family','story:academic-tower-ran-result'],
       sequence:[
         {type:'story',id:'academic-tower-ran-village-intro',requires:['story:academic-tower-ran-result','story:market-after-m4']},
@@ -273,12 +326,30 @@
       ]
     }, {
       id:'academic-tower-optional-er-fieldwork',regionId:'academic-tower',
-      plannedStageCount:1,nameKo:'비가 그친 물길 · 선택 연구',stageLabel:'연구',
+      plannedStageCount:1,nameKo:'3층 · 비가 그친 물길 (현장 답사)',stageLabel:'연구',
       revealRequires:['stage:academic-tower-turn-04-faner'],revealAfterRain:true,
       sequence:[
         {type:'story',id:'academic-tower-er-intro',requires:['stage:academic-tower-turn-04-faner'],requiresRainPassed:true},
         {type:'stage',id:'academic-tower-turn-04a-er-family',requires:['story:academic-tower-er-intro']},
         {type:'story',id:'academic-tower-er-result',requires:['stage:academic-tower-turn-04a-er-family'],returnToWorldAfter:true}
+      ]
+    }, {
+      id: 'academic-tower-optional-f2-concession', regionId: 'academic-tower',
+      plannedStageCount: 1, nameKo: '2층 · 옛길과 새길의 기록', stageLabel: '연구',
+      revealRequires: ['story:academic-tower-arrival'], chooseOnMap: true,
+      sequence: [
+        { type: 'story', id: 'academic-tower-f2-concession-intro', requires: ['story:academic-tower-arrival'] },
+        { type: 'stage', id: 'academic-tower-turn-03d-concession', requires: ['story:academic-tower-f2-concession-intro'], returnToRegionHubAfter: 'academic-tower' },
+        { type: 'story', id: 'academic-tower-f2-concession-result', requires: ['stage:academic-tower-turn-03d-concession'], returnToRegionHubAfter: 'academic-tower' }
+      ]
+    }, {
+      id: 'academic-tower-optional-f4-judgment', regionId: 'academic-tower',
+      plannedStageCount: 1, nameKo: '4층 · 보고서 위의 선', stageLabel: '연구',
+      revealRequires: ['story:academic-tower-arrival'], chooseOnMap: true,
+      sequence: [
+        { type: 'story', id: 'academic-tower-f4-judgment-intro', requires: ['story:academic-tower-arrival'] },
+        { type: 'stage', id: 'academic-tower-turn-03c-epistemic', requires: ['story:academic-tower-f4-judgment-intro'], returnToRegionHubAfter: 'academic-tower' },
+        { type: 'story', id: 'academic-tower-f4-judgment-result', requires: ['stage:academic-tower-turn-03c-epistemic'], returnToRegionHubAfter: 'academic-tower' }
       ]
     }]
   });

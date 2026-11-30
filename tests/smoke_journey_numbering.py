@@ -176,12 +176,14 @@ def assert_number_layout(page, width, height):
     assert page.evaluate("GameFlow.playStage('stage-0',{mode:'replay'})") is True
     assert page.locator('#stageKicker').inner_text() == '튜토리얼 01/06'
 
-    # 03A is a journey reference only; the research-room side room stays numberless.
+    # 03A is a journey reference only; the 5-floor hub shows floor code 2-2 without exposing 03A.
     assert page.evaluate('AcademicTowerRuntime.showHub()') is True
-    side_room = page.locator('.academicHubGroup[data-group="branch"] .academicHubSideRoom')
-    assert side_room.is_visible()
-    assert '03A' not in side_room.inner_text()
-    assert side_room.locator('.academicTowerRoomNumber').count() == 0
+    assert page.locator('.academicFloorTab').count() == 5
+    page.locator('.academicFloorTab[data-floor="2"]').click()
+    room_03a = page.locator('[data-room-id="academic-tower-turn-03a-ran-family"]')
+    assert room_03a.is_visible()
+    assert '03A' not in room_03a.inner_text()
+    assert room_03a.locator('.academicTowerRoomNumber').inner_text() == '2-2'
 
 
 server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)

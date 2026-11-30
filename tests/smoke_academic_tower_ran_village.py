@@ -43,10 +43,11 @@ try:
             page.goto(f'http://127.0.0.1:{server.server_port}/chinese-word-tactics/')
             page.wait_for_function('!!window.AcademicTowerRuntime')
             assert page.evaluate("GameFlow.enterRegion('academic-tower')")
+            page.locator('.academicFloorTab[data-floor="2"]').click()
             room=page.locator(f'[data-room-id="{STAGE}"]')
             assert room.get_attribute('data-state') == 'available'
             assert '03B' not in room.inner_text()
-            assert room.get_attribute('aria-label').startswith('옛 지도, 지금의 마을')
+            assert '옛 지도, 지금의 마을' in (room.get_attribute('aria-label') or '')
             room.click()
             assert page.locator('#storyView').is_visible()
             assert int(page.locator('#storyCount').inner_text().split('/')[1]) == 15
@@ -320,6 +321,7 @@ try:
             assert ('academic-tower-turn-foundation' in progress['completedMilestones']) == late
             assert page.evaluate("['仍然','突然','當然','固然','不盡然'].every(w=>LexiconRuntime.isDiscovered(w))")
             before=page.evaluate("localStorage.getItem('chinese-word-tactics-journey-v1')")
+            page.locator('.academicFloorTab[data-floor="2"]').click()
             page.locator(f'[data-room-id="{STAGE}"]').click()
             assert page.locator('#storyView').is_visible()
             assert page.locator('#storySkip').is_visible()

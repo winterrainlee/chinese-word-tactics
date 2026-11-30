@@ -39,6 +39,7 @@ try:
             page.goto(f'http://127.0.0.1:{server.server_port}/chinese-word-tactics/')
             page.wait_for_function('!!window.AcademicTowerRuntime')
             page.evaluate("GameFlow.enterRegion('academic-tower')")
+            page.locator('.academicFloorTab[data-floor="2"]').click()
             room = page.locator(f'[data-room-id="{STAGE}"]')
             assert room.get_attribute('data-state') == 'available'
             assert '같은 然' not in room.inner_text()
@@ -138,6 +139,7 @@ try:
             assert page.evaluate("LexiconRuntime.isDiscovered('既然') && LexiconRuntime.isDiscovered('不然')")
             assert ('academic-tower-turn-foundation' in progress['completedMilestones']) == late
             before = page.evaluate('localStorage.getItem("chinese-word-tactics-journey-v1")')
+            page.locator('.academicFloorTab[data-floor="2"]').click()
             page.locator(f'[data-room-id="{STAGE}"]').click()
             assert page.locator('#storyView').is_visible()
             assert page.locator('#storySkip').is_visible()

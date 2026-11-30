@@ -101,7 +101,7 @@ try:
                 # 2. Seed realistic partial campaign progress (completed through gate-stage-1 + Academic Tower 01 completed, 02 unlocked)
                 page.evaluate('''() => {
                     const progress = JourneyProgress.normalize({
-                        seenStories: ['prologue-departure', 'prologue-forest-voices', 'academic-tower-enter'],
+                        seenStories: ['prologue-departure', 'prologue-forest-voices', 'academic-tower-arrival', 'academic-tower-turn-intro', 'academic-tower-turn-after-que'],
                         completedStages: ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5', 'gate-stage-1', 'academic-tower-turn-01-que'],
                         completedMilestones: ['academic-tower-entered'],
                         lastLocation: { view: 'world' }
@@ -141,13 +141,13 @@ try:
                 practice_btn = page.locator('.lexiconPracticeBtn')
                 assert practice_btn.is_visible()
                 assert '다시 연습하기' in practice_btn.inner_text()
-                assert '학술탑 01' in practice_btn.inner_text()
+                assert '학술탑 1층' in practice_btn.inner_text()
                 assert_touch_targets(page, '.lexiconConfTab:visible, .lexiconPracticeBtn:visible, .lexiconConfTableRow:visible')
 
                 # Switch tab to 然而 -> unlocked uncompleted stage -> 연습하러 가기!
                 page.locator('.lexiconConfTab', has_text='然而').click()
                 assert '연습하러 가기' in practice_btn.inner_text()
-                assert '학술탑 02' in practice_btn.inner_text()
+                assert '학술탑 1층' in practice_btn.inner_text()
                 if browser_name == 'webkit' and width == 375:
                     page.wait_for_timeout(550)
                     page.screenshot(path=str(OUT / '03-conf-detail-practice-webkit-375.png'), full_page=True)
@@ -156,6 +156,22 @@ try:
                 practice_btn.click()
                 assert page.locator('#tutorialView').is_visible()
                 assert page.evaluate('TacticalGame.stageId()') == 'academic-tower-turn-02-raner'
+
+                # 2b. Verify 4th floor (conf-epistemic) & 2nd floor (conf-concession) free-entry direct jumps!
+                page.evaluate('LexiconRuntime.openConfusion({ setId: "conf-epistemic", word: "顯然" })')
+                assert page.locator('#wordsTitle').inner_text() == '추론 · 필연 · 확신 · 제한'
+                epistemic_btn = page.locator('.lexiconPracticeBtn')
+                assert epistemic_btn.is_visible()
+                assert '학술탑 4층' in epistemic_btn.inner_text()
+                assert '연습하러 가기' in epistemic_btn.inner_text()
+                epistemic_btn.click()
+                assert page.locator('#storyView').is_visible()
+                assert '보고서 위의 선' in page.locator('#storyTitle').inner_text()
+
+                page.evaluate('LexiconRuntime.openConfusion({ setId: "conf-concession", word: "固然" })')
+                concession_btn = page.locator('.lexiconPracticeBtn')
+                assert concession_btn.is_visible()
+                assert '학술탑 2층' in concession_btn.inner_text()
 
                 # 3. Also test 경로와 경계 replay jump (通過 -> stage-3)
                 page.evaluate('LexiconRuntime.openConfusion({ setId: "conf-path-boundary", word: "通過" })')

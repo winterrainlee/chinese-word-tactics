@@ -399,12 +399,27 @@
   }
 }
 
-.movable-door-swing {
-  box-shadow: inset 0 0 0 2px rgba(82,106,130,.42);
+.cell.movable-door-swing {
+  box-shadow: inset 0 0 0 2px rgba(82,106,130,.52);
 }
 
-.movable-door-swing-blocked {
-  box-shadow: inset 0 0 0 2px rgba(156,64,56,.52);
+.cell.entity-moveable.movable-door-swing-clear {
+  box-shadow: inset 0 0 0 3px rgba(52,92,134,.68);
+}
+
+.cell.movable-door-swing-blocked {
+  background-color: #f2dedb;
+  box-shadow: inset 0 0 0 3px rgba(156,64,56,.82);
+}
+
+.cell.movable-entity-selected.movable-door-swing-blocked {
+  background-color: #f2dedb;
+  box-shadow: inset 0 0 0 3px rgba(156,64,56,.88), inset 0 0 0 5px rgba(52,92,134,.42);
+}
+
+.cell.movable-hero-selected.movable-door-swing-blocked {
+  background-color: #f2dedb;
+  box-shadow: inset 0 0 0 3px rgba(156,64,56,.88), inset 0 0 0 5px rgba(45,98,72,.42);
 }
 
 .movable-door-swing-cue {
@@ -421,8 +436,9 @@
   text-shadow: 0 1px 0 #fffdf7;
 }
 
-.movable-door-swing-blocked .movable-door-swing-cue {
+.cell.movable-door-swing-blocked .movable-door-swing-cue {
   color: #8b3731;
+  text-shadow: 0 0 3px #fffdf7, 0 1px 0 #fffdf7;
 }
 
 @media (prefers-reduced-motion: reduce) {

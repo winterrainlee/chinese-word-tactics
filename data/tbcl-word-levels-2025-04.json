@@ -398,6 +398,32 @@
       "level": "4*",
       "status": "listed",
       "note": "2025-04 표제 등급. 이 판에서 쓰는 개별 용법의 등급과는 구분한다."
+    },
+    "雖然": {
+      "level": "2",
+      "status": "listed",
+      "note": "academic-tower-discourse-candidates-v0.1.json의 공식 TBCL 기초 표제(雖然/雖)와 대조했다."
+    },
+    "縱然": {
+      "level": null,
+      "status": "not-verified-in-snapshot",
+      "note": "학술탑 2층 신규 목표 표현. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
+    },
+    "依然": {
+      "level": null,
+      "status": "not-verified-in-snapshot",
+      "note": "학술탑 2층 신규 목표 표현. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
+    },
+    "顯然": {
+      "level": "5",
+      "status": "listed",
+      "sourceRef": "w5-xianran",
+      "note": "tbcl-discourse-candidates-2025-04.json의 공식 추출 스냅샷과 대조했다."
+    },
+    "必然": {
+      "level": null,
+      "status": "not-verified-in-snapshot",
+      "note": "학술탑 4층 신규 목표 표현. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
     }
   }
 }

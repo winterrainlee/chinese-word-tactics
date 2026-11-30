@@ -27,8 +27,9 @@ test('board and menu close actions declare their role without changing every she
 
 test('changed action-contract assets use the same deployment cache key', () => {
   const html = read('index.html');
+  assert.match(html, /styles\.css\?v=20261130-ch1ux1/);
   for (const asset of [
-    'styles.css', 'world-runtime.js',
+    'world-runtime.js',
     'north-forest-world-runtime.js',
   ]) {
     assert.match(html, new RegExp(`${asset.replace('.', '\\.') }\\?v=20261005-actioncontract1`));

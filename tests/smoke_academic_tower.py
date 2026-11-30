@@ -82,6 +82,11 @@ try:
         assert page.locator("#storyView").is_visible()
         assert "學術塔門前" in page.locator("#storyPlace").inner_text()
         finish_story(page)
+        # Arrival now opens the 5-floor hub immediately; Floor 1 room 1-1 plays turn-intro before 01-que.
+        page.locator("#academicTowerView").wait_for(state="visible")
+        assert page.locator(".academicFloorTab").count() == 5
+        assert page.locator('[data-room-id="academic-tower-turn-01-que"]').get_attribute("data-state") == "available"
+        page.locator('[data-room-id="academic-tower-turn-01-que"]').click()
         assert "연구실의 오래된 색인" in page.locator("#storyTitle").inner_text()
         finish_story(page)
 
@@ -190,33 +195,75 @@ try:
         assert "연구 완료" in page.locator("#academicTowerSummary").inner_text()
         assert "첫 관찰 메모를 보관했어" in page.locator("#academicTowerSummary").inner_text()
         assert page.locator('.academicHubGroup h3').all_text_contents() == ['첫 기록', '두 갈래 연구', '기록 종합']
-        side_room = page.locator('.academicHubGroup[data-group="branch"] .academicHubSideRoom')
-        assert side_room.count() == 1
-        assert side_room.locator('h4').inner_text() == '곁가지 연구'
-        side_button = side_room.locator('[data-room-id="academic-tower-turn-03a-ran-family"]')
-        assert side_button.count() == 1
-        assert side_button.inner_text() == '색인 옆의 메모'
-        assert '＋' not in side_button.inner_text()
-        assert '연구 완료' not in side_button.inner_text()
-        assert '선택 연구' not in side_button.inner_text()
-        assert side_button.locator('.academicTowerSideRoomTitle').evaluate('(el) => getComputedStyle(el).whiteSpace') == 'nowrap'
-        assert page.locator('.academicHubGroup[data-group="branch"] .academicHubSideRoom').count() == 1
-        assert page.evaluate("""() => {
-            const side = document.querySelector('.academicHubGroup[data-group="branch"] .academicHubSideRoom');
-            const synthesis = document.querySelector('.academicHubGroup[data-group="synthesis"]');
-            return !!(side && synthesis && (side.compareDocumentPosition(synthesis) & Node.DOCUMENT_POSITION_FOLLOWING));
-        }""")
-        branch_box = page.locator('.academicHubGroup[data-group="branch"]').bounding_box()
-        side_box = side_room.bounding_box()
-        assert branch_box and side_box and side_box['width'] < branch_box['width']
-        assert abs((side_box['x'] + side_box['width']) - (branch_box['x'] + branch_box['width'])) < 12
+        assert page.locator('.academicFloorTab').count() == 5
+
+        # Switch to Floor 2: 2-1 free v0.3 study + 2-2 03A (no internal 03A code shown)
+        page.locator('.academicFloorTab[data-floor="2"]').click()
+        assert '옛 지도·연혁실' in page.locator('#academicTowerBundleTitle').inner_text()
+        f2_v03 = page.locator('[data-room-id="academic-tower-turn-03d-concession"]')
+        assert f2_v03.get_attribute('data-state') == 'available'
+        room_03a = page.locator('[data-room-id="academic-tower-turn-03a-ran-family"]')
+        assert room_03a.count() == 1
+        assert '색인 옆의 메모' in room_03a.inner_text()
+        assert '03A' not in room_03a.inner_text()
+
+        # Play Floor 4 free-entry v0.3 study end-to-end (intro -> contrast-lab -> forward-clause pending/solve -> in-text-scope -> reading -> result -> hub)
+        page.locator('.academicFloorTab[data-floor="4"]').click()
+        assert '보고서 대조실' in page.locator('#academicTowerBundleTitle').inner_text()
+        f4_v03 = page.locator('[data-room-id="academic-tower-turn-03c-epistemic"]')
+        assert f4_v03.get_attribute('data-state') == 'available'
+        f4_v03.click()
+        assert page.locator('#storyView').is_visible()
+        assert '보고서 위의 선' in page.locator('#storyTitle').inner_text()
+        finish_story(page)
+        page.wait_for_function("TacticalGame.stageId() === 'academic-tower-turn-03c-epistemic'")
+        # Step 1: contrast-lab has 4 tabs and FlowSigns SVG
+        assert page.locator('[data-academic-action="v03-explore"]').count() == 4
+        assert page.locator('.fs-svg').count() >= 1
+        page.locator('[data-academic-action="v03-explore"]').nth(1).click()
+        choose(page, 'v03-next')
+        # Step 2: forward-clause hides SVG before attempt, reveals pending SVG on wrong pick, then solves
+        assert page.locator('.fs-svg').count() == 0
+        f4_tasks = page.evaluate('current().academicTower.tasks')
+        wrong_opt = next(o['id'] for o in f4_tasks[1]['options'] if o['id'] != f4_tasks[1]['answer'])
+        choose(page, 'v03-answer', wrong_opt)
+        assert page.locator('.fs-svg.fs-pending').count() >= 1
+        choose(page, 'v03-answer', f4_tasks[1]['answer'])
+        choose(page, 'v03-next')
+        # Step 3: second forward-clause
+        choose(page, 'v03-answer', f4_tasks[2]['answer'])
+        choose(page, 'v03-next')
+        # Step 4: in-text-scope
+        choose(page, 'v03-select-clause', f4_tasks[3]['answer'])
+        choose(page, 'v03-check-clause')
+        choose(page, 'v03-next')
+        # Step 5: unassisted reading (zero FlowSigns SVG, zero <mark>)
+        assert page.locator('.fs-svg').count() == 0
+        choose(page, 'v03-answer', f4_tasks[4]['answer'])
+        assert page.locator('.fs-svg').count() == 0
+        choose(page, 'finish-mvp')
+        page.locator('#flowNext').wait_for(state='visible')
+        page.locator('#flowNext').click()
+        assert '세 칸으로 나눈 보고서' in page.locator('#storyTitle').inner_text()
+        finish_story(page)
+        page.locator('#academicTowerView').wait_for(state='visible')
+        page.locator('.academicFloorTab[data-floor="4"]').click()
+        assert page.locator('[data-room-id="academic-tower-turn-03c-epistemic"]').get_attribute('data-state') == 'complete'
+
+        # Floor 3 before rain hides 04A completely
+        page.locator('.academicFloorTab[data-floor="3"]').click()
+        assert page.locator('[data-room-id="academic-tower-turn-04a-er-family"]').count() == 0
+
+        # Return to Floor 1 & check Journey synchronization
+        page.locator('.academicFloorTab[data-floor="1"]').click()
         page.locator('#academicTowerRooms').evaluate('el => el.scrollTop = el.scrollHeight')
         page.locator('#academicTowerJourneyFooter').click()
         assert page.locator('[data-journey-filter="all"]').get_attribute('aria-pressed') == 'true'
         tower = page.locator('[data-chapter-id="academic-tower-research"]')
         tower_groups = tower.locator('.journeyRegionKo').all_text_contents()
-        assert tower_groups[:2] == ['방향이 바뀌는 문장', '색인 옆의 메모 · 선택 연구'], tower_groups
-        assert '비가 그친 물길 · 선택 연구' not in tower_groups, tower_groups  # 04A waits for Chapter 2 rain
+        assert tower_groups[:2] == ['1층 · 수로 기록대 (기대와 전환)', '2층 · 색인 옆의 메모'], tower_groups
+        assert '3층 · 비가 그친 물길 (현장 답사)' not in tower_groups, tower_groups  # 04A waits for Chapter 2 rain
+        assert '4층 · 보고서 위의 선' in tower_groups, tower_groups
         assert tower.locator('[data-node-id="story:academic-tower-turn-result"]').is_visible()
         assert '두 갈래 연구' in tower.inner_text()
         page.screenshot(path=str(OUT / 'academic-tower-journey-375x812.png'), full_page=True)

@@ -180,11 +180,122 @@
 .shell.academicTowerStage>.topbar .iconbtn:active{background:rgba(255,255,255,.10)}
 
 .academicTowerShell .academicTowerIntro{
-  margin-top:7px;
+  margin-top:0;
   border-color:#d5cdc0;
   border-radius:5px;
   background:rgba(255,253,247,.94);
   box-shadow:0 3px 10px rgba(55,45,30,.05);
+}
+.academicTowerFloors{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px;
+  margin-top:6px;
+  padding:3px;
+  border:1px solid #cbc2b3;
+  border-radius:10px;
+  background:rgba(54,58,61,.08);
+  flex-shrink:0;
+}
+.academicFloorTab{
+  min-width:0;
+  min-height:44px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  padding:4px 2px;
+  border:1px solid transparent;
+  border-radius:7px;
+  background:rgba(255,253,247,.76);
+  color:#4c463d;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.academicFloorTab strong{
+  font-size:13px;
+  font-weight:850;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.academicFloorTab small{
+  font-size:10px;
+  font-weight:750;
+  line-height:1.1;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.academicFloorTab[data-complete="true"] small{
+  color:#28563f;
+  font-weight:900;
+}
+.academicFloorTab[data-planned="true"]{
+  background:rgba(245,241,232,.56);
+  color:#736b5f;
+}
+.academicFloorTab[aria-selected="true"]{
+  background:var(--tower-wall);
+  border-color:#242729;
+  color:#faf7ef;
+  box-shadow:0 2px 5px rgba(34,38,40,.22),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.academicFloorTab[aria-selected="true"] small{
+  color:#d8d5cc;
+}
+.academicFloorTab[aria-selected="true"][data-complete="true"] small{
+  color:#a9dfc0;
+}
+.academicFloorTab:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:1px;
+}
+.academicTowerRoomNumber{
+  font-size:16px;
+  letter-spacing:-.02em;
+}
+.academicTowerRoomTitleRow{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+}
+.academicRoomBadge{
+  display:inline-flex;
+  align-items:center;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.45;
+  white-space:nowrap;
+  background:#e7eff6;
+  color:#2d4f6d;
+  border:1px solid #c3d5e5;
+}
+.academicRoomBadge[data-kind="story"]{
+  background:#f4ece0;
+  color:#6c4f2b;
+  border-color:#dccbb2;
+}
+.academicRoomBadge[data-kind="fieldwork"]{
+  background:#e6f1eb;
+  color:#26533c;
+  border-color:#bad3c3;
+}
+.academicTowerShell .academicHubGroup[data-group="floor-rooms"],
+.academicTowerShell .academicHubGroup[data-group="planned"]{
+  padding-top:2px;
+  padding-bottom:10px;
+}
+.academicTowerShell .academicPlannedHeading{
+  margin:4px 4px 2px;
+  padding:0 2px;
+  font-size:12px;
+  font-weight:800;
+  color:#6f675b;
+  letter-spacing:.02em;
 }
 .academicTowerShell .academicTowerRooms{padding:3px 2px 5px}
 .academicTowerShell .academicTowerRoom{
@@ -308,9 +419,16 @@
 .shell.academicTowerStage>.controls .academicConfirm{border-radius:10px}
 
 @media(max-height:650px){
+  .academicTowerShell{gap:5px;padding-bottom:6px}
   .academicTowerHeader,
-  .shell.academicTowerStage>.topbar{padding-top:6px;padding-bottom:10px}
-  .academicTowerShell .academicTowerHeader{min-height:64px;padding-top:15px}
+  .shell.academicTowerStage>.topbar{padding-top:6px;padding-bottom:9px}
+  .academicTowerShell .academicTowerHeader{min-height:60px;padding-top:14px;margin-bottom:2px}
+  .academicTowerFloors{margin-top:4px;padding:2px}
+  .academicTowerShell .academicTowerIntro{padding:7px 10px}
+  .academicTowerShell .academicTowerIntro h2{font-size:15px;margin-bottom:2px}
+  .academicTowerShell .academicTowerIntro p{font-size:12px;line-height:1.35}
+  .academicTowerShell .academicTowerFooter{padding-top:0}
+  .academicTowerShell .academicTowerFooter button{min-height:44px;padding:8px 6px}
   .academicTowerMvp .academicTowerWorkbench{padding:14px 6px 18px}
   .academicTowerMvp .academicOriginal,
   .academicTowerMvp [data-academic-zone="work"]{padding:14px 12px 16px}
@@ -495,6 +613,11 @@
   line-height:1;
 }
 @media(max-width:360px){
+  .academicTowerFloors{gap:3px;padding:2px}
+  .academicFloorTab strong{font-size:12px}
+  .academicFloorTab small{font-size:9.5px}
+  .academicTowerRoom{grid-template-columns:36px minmax(0,1fr) 58px;gap:6px;padding:8px}
+  .academicTowerRoomNumber{font-size:14px}
   .academicTowerShell .academicHubGroup{padding-left:4px;padding-right:4px}
   .academicTowerShell .academicHubGroup h3{margin-left:-4px;margin-right:-4px}
   .academicTowerShell .academicHubSideRoom{width:80%;margin-right:-4px}

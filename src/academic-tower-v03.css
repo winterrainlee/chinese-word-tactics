@@ -1,0 +1,571 @@
+/* Academic Tower v0.3 Reading Workbench (config.kind === 'reading-v03').
+   Mobile-first (360px-430px, iPhone 13 mini Safari safe) Layout A + text-first progressive reveal. */
+.academicTowerMvp.academicTowerV03 .academicTowerWorkbench {
+  padding: 12px 6px 20px;
+}
+
+.v03Workbench {
+  --v03-paper: #fffdf7;
+  --v03-stage: #f4f0e6;
+  --v03-ink: #1e2c36;
+  --v03-muted: #5b656b;
+  --v03-line: #d4cdc0;
+  --v03-flow: #25557a;
+  --v03-flow-soft: #e3eef6;
+  --v03-accent: #b35a2b;
+  --v03-accent-soft: #f8ece4;
+  --v03-ok: #296548;
+  --v03-ok-soft: #e5f2eb;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--v03-ink);
+  overflow-wrap: anywhere;
+}
+
+.v03Workbench *,
+.v03Workbench *::before,
+.v03Workbench *::after {
+  box-sizing: border-box;
+}
+
+.v03Progress {
+  margin: 0 2px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Contrast Lab equal-width tabs */
+.v03Tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--v03-tab-count, 4), minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  margin-bottom: 11px;
+  background: #dad3c5;
+  border-radius: 13px;
+}
+
+.v03Tab {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 3px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--v03-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 620;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+.v03Tab[aria-pressed="true"] {
+  border-color: #96b3c9;
+  background: var(--v03-paper);
+  color: var(--v03-flow);
+  font-weight: 780;
+  box-shadow: 0 1px 4px rgba(47, 40, 27, .12);
+}
+
+/* Unified Study Sheet */
+.v03Card {
+  background: var(--v03-paper);
+  border: 1px solid var(--v03-line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(43, 36, 24, .07);
+  margin-bottom: 12px;
+}
+
+.v03MeaningBar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid #e6e0d3;
+  background: var(--v03-paper);
+}
+
+.v03Meaning {
+  font-size: 15.5px;
+  font-weight: 740;
+  color: var(--v03-ink);
+  min-width: 0;
+}
+
+.v03Pron {
+  font-size: 12.5px;
+  color: var(--v03-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.v03FlowStage {
+  background: var(--v03-stage);
+  border-bottom: 1px solid var(--v03-line);
+  padding: 11px 14px 12px;
+}
+
+.v03FlowStage.v03RevealPanel {
+  border-bottom: 0;
+  border-top: 1px solid var(--v03-line);
+  padding: 10px 13px 11px;
+  animation: v03StageReveal .26s ease-out both;
+}
+
+.v03FlowStage .fs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 104px;
+}
+
+.v03FlowStage.v03RevealPanel .fs-svg {
+  max-height: 84px;
+}
+
+.v03FlowNote {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #3a464d;
+  word-break: keep-all;
+}
+
+.v03PaperBody {
+  padding: 15px 14px 16px;
+}
+
+.v03SourceText {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--v03-ink);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.v03SourceText.v03FinalReading {
+  font-size: 18.5px;
+  line-height: 1.88;
+}
+
+.v03SourceText mark {
+  background: var(--v03-flow-soft);
+  color: #194568;
+  padding: 1px 4px;
+  border-radius: 5px;
+  font-weight: 750;
+}
+
+.v03PendingEllipsis {
+  color: #7e8382;
+  letter-spacing: .08em;
+}
+
+.v03TailRevealed {
+  color: var(--v03-flow);
+  font-weight: 580;
+}
+
+/* Work section & options */
+.v03Work {
+  min-width: 0;
+}
+
+.v03ScopeHead {
+  margin-bottom: 8px;
+}
+
+.v03Question {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--v03-ink);
+  word-break: keep-all;
+}
+
+.v03Options {
+  display: grid;
+  gap: 8px;
+}
+
+.v03Option {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--v03-line);
+  border-radius: 12px;
+  background: var(--v03-paper);
+  color: var(--v03-ink);
+  font: inherit;
+  font-size: 17.5px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 1px 3px rgba(43, 36, 24, .05);
+  transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
+}
+
+.v03Option:active:not(:disabled) {
+  transform: scale(.99);
+}
+
+.v03Option:disabled {
+  opacity: .72;
+  cursor: default;
+}
+
+.v03Option.good {
+  opacity: 1;
+  border-color: var(--v03-ok);
+  background: var(--v03-ok-soft);
+  box-shadow: inset 0 0 0 1px var(--v03-ok);
+  font-weight: 620;
+}
+
+.v03Option.wrong-pick {
+  border-color: var(--v03-accent);
+  background: var(--v03-accent-soft);
+}
+
+.v03OptPrefix {
+  flex: none;
+  color: var(--v03-flow);
+  font-weight: 750;
+}
+
+.v03Option.good .v03OptPrefix {
+  color: var(--v03-ok);
+}
+
+/* In-text direct clause tapping */
+.v03ScopeParagraph {
+  margin: 0;
+  font-size: 19px;
+  line-height: 2.55;
+  color: var(--v03-ink);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.v03ClauseBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline;
+  padding: 9px 7px;
+  margin: 0 2px;
+  border: 1.5px dashed #9da8ad;
+  border-radius: 8px;
+  background: #f3efe6;
+  color: var(--v03-ink);
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  vertical-align: baseline;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.v03ClauseBtn[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--v03-flow);
+  background: var(--v03-flow-soft);
+  font-weight: 660;
+}
+
+.v03ClauseBtn:disabled {
+  cursor: default;
+}
+
+.v03ClauseBtn.role-changed,
+.v03ClauseBtn.role-inferred,
+.v03ClauseBtn.role-premise,
+.v03ClauseBtn.role-concession {
+  border-style: solid;
+  border-color: var(--v03-accent);
+  background: var(--v03-accent-soft);
+}
+
+.v03ClauseBtn.role-same,
+.v03ClauseBtn.role-projected,
+.v03ClauseBtn.role-conclusion,
+.v03ClauseBtn.role-target {
+  border-style: solid;
+  border-color: var(--v03-flow);
+  background: var(--v03-flow-soft);
+  font-weight: 660;
+}
+
+.v03ClauseBtn.role-observed,
+.v03ClauseBtn.role-fact {
+  border-style: solid;
+  border-color: var(--v03-ok);
+  background: var(--v03-ok-soft);
+}
+
+.v03RoleLegend {
+  display: grid;
+  gap: 7px;
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--v03-line);
+}
+
+.v03LegendItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.52;
+}
+
+.v03LegendBadge {
+  flex: none;
+  font-size: 11px;
+  font-weight: 740;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  color: var(--v03-flow);
+  background: var(--v03-flow-soft);
+}
+
+.v03LegendBadge.changed,
+.v03LegendBadge.inferred,
+.v03LegendBadge.premise,
+.v03LegendBadge.concession {
+  color: var(--v03-accent);
+  background: var(--v03-accent-soft);
+}
+
+.v03LegendBadge.same,
+.v03LegendBadge.projected,
+.v03LegendBadge.conclusion,
+.v03LegendBadge.target {
+  color: var(--v03-flow);
+  background: var(--v03-flow-soft);
+}
+
+.v03LegendBadge.observed,
+.v03LegendBadge.fact {
+  color: var(--v03-ok);
+  background: var(--v03-ok-soft);
+}
+
+/* Feedback banner */
+.v03Feedback {
+  margin-top: 11px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--v03-ok);
+  border-radius: 0 10px 10px 0;
+  background: var(--v03-ok-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--v03-ink);
+  word-break: keep-all;
+}
+
+.v03Feedback.wrong {
+  border-color: var(--v03-accent);
+  background: var(--v03-accent-soft);
+}
+
+.v03Feedback strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Collapsible contextual vocab drawer (낯선 말 보기) */
+.v03GlossDrawer {
+  margin-top: 11px;
+  background: var(--v03-stage);
+  border: 1px solid var(--v03-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.v03GlossToggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--v03-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 680;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.v03GlossBody {
+  padding: 2px 12px 11px;
+  border-top: 1px solid #e2dbce;
+}
+
+.v03GlossChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.v03GlossChip {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--v03-line);
+  border-radius: 9px;
+  background: var(--v03-paper);
+  color: var(--v03-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.v03GlossChip[aria-pressed="true"] {
+  border-color: var(--v03-flow);
+  background: var(--v03-flow-soft);
+  color: var(--v03-flow);
+  font-weight: 740;
+}
+
+.v03GlossDetail {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--v03-line);
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: var(--v03-ink);
+}
+
+.v03GlossPron {
+  margin: 0 6px;
+  font-size: 12px;
+  color: var(--v03-muted);
+}
+
+.v03GlossHint {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--v03-muted);
+}
+
+.v03Workbench button:focus-visible {
+  outline: 3px solid var(--v03-flow);
+  outline-offset: 2px;
+}
+
+/* FlowSigns SVG motion + pending state */
+.fs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 104px;
+}
+
+.fs-draw {
+  stroke-dasharray: 340;
+  animation: v03FsDraw .46s ease-out both;
+}
+
+.fs-pop {
+  animation: v03FsPop .32s ease-out .08s both;
+}
+
+.fs-tilt {
+  transform-origin: 160px 62px;
+  animation: v03FsTilt .46s ease-out .06s both;
+}
+
+.fs-pending .fs-draw,
+.fs-pending .fs-pop,
+.fs-pending .fs-tilt {
+  animation: none !important;
+}
+
+@keyframes v03StageReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes v03FsDraw {
+  from { stroke-dashoffset: 340; opacity: .45; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes v03FsPop {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes v03FsTilt {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(7deg); }
+}
+
+@media (max-width: 375px) {
+  .v03SourceText,
+  .v03ScopeParagraph {
+    font-size: 18px;
+  }
+  .v03Option {
+    font-size: 16.5px;
+    padding: 10px 12px;
+  }
+  .v03Tab {
+    font-size: 14.5px;
+    padding: 8px 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v03Workbench *,
+  .v03FlowStage.v03RevealPanel,
+  .fs-draw,
+  .fs-pop,
+  .fs-tilt {
+    animation: none !important;
+    transition: none !important;
+  }
+  .fs-draw {
+    stroke-dasharray: none;
+  }
+  .fs-tilt {
+    transform: rotate(7deg);
+  }
+}

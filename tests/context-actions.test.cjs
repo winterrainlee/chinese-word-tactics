@@ -6,6 +6,7 @@ require('../src/interaction-runtime.js');
 const C = globalThis.ContextActionLogic;
 const index = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
 const app = fs.readFileSync(path.resolve(__dirname, '..', 'src', 'app.js'), 'utf8');
+const styles = fs.readFileSync(path.resolve(__dirname, '..', 'src', 'styles.css'), 'utf8');
 const interactionRuntime = fs.readFileSync(path.resolve(__dirname, '..', 'src', 'interaction-runtime.js'), 'utf8');
 
 const stage = {
@@ -104,13 +105,56 @@ test('an adjacent thorn remains a rejected move while a distant thorn can be rea
   assert.equal(C.isDirectInformationTarget(hazard, [0, 0], { hero: [0, 2] }), true);
 });
 
+test('controlsColumnLayout keeps fixed right-pinned undo slot on contextual stages', () => {
+  assert.deepEqual(C.controlsColumnLayout({ hasWait: false, hasContextStage: true, actionCount: 0 }), {
+    columns: 2,
+    gridTemplateColumns: 'repeat(2,1fr)',
+    pinUndoRight: true
+  });
+  assert.deepEqual(C.controlsColumnLayout({ hasWait: false, hasContextStage: true, actionCount: 1 }), {
+    columns: 2,
+    gridTemplateColumns: 'repeat(2,1fr)',
+    pinUndoRight: true
+  });
+  assert.deepEqual(C.controlsColumnLayout({ hasWait: true, hasContextStage: true, actionCount: 0 }), {
+    columns: 3,
+    gridTemplateColumns: 'repeat(3,1fr)',
+    pinUndoRight: true
+  });
+  assert.deepEqual(C.controlsColumnLayout({ hasWait: false, hasContextStage: false, actionCount: 0 }), {
+    columns: 1,
+    gridTemplateColumns: 'repeat(1,1fr)',
+    pinUndoRight: false
+  });
+  assert.deepEqual(C.controlsColumnLayout({ hasWait: true, hasContextStage: false, actionCount: 0 }), {
+    columns: 2,
+    gridTemplateColumns: 'repeat(2,1fr)',
+    pinUndoRight: false
+  });
+  assert.match(styles, /\.controls\.controls-fixed-slots #undoBtn\{grid-column:-2 \/ -1\}/);
+});
+
+test('shouldRunDirectTap executes single non-passable target but keeps passable tiles walkable', () => {
+  const single = [{ pos: [1, 2], action: { label: '문 살펴보기' } }];
+  assert.equal(C.shouldRunDirectTap(single, [1, 2], false), single[0]);
+  assert.equal(C.shouldRunDirectTap(single, [1, 2], true), null);
+  assert.equal(C.shouldRunDirectTap(single, [2, 2], false), null);
+
+  const multiple = [
+    { pos: [1, 0], action: { label: '왼쪽 살펴보기' } },
+    { pos: [1, 2], action: { label: '오른쪽 살펴보기' } }
+  ];
+  assert.equal(C.shouldRunDirectTap(multiple, [1, 2], true), multiple[1]);
+  assert.equal(C.shouldRunDirectTap(multiple, [1, 0], false), multiple[0]);
+});
+
 test('changed direct-inspection runtimes use a shared cache version', () => {
   assert.match(index, /app\.js\?v=20261102-innc1/);
   assert.match(index, /first-free-quest-runtime\.js\?v=20260922-goalcopy1/);
   assert.match(index, /range-runtime\.js\?v=20260914-directinspect1/);
   assert.match(index, /follower-chain-runtime\.js\?v=20260922-regionlayout1/);
   assert.match(index, /market-runtime\.js\?v=20260922-emptyaction1/);
-  assert.match(index, /interaction-runtime\.js\?v=20260920-contextchoice1/);
+  assert.match(index, /interaction-runtime\.js\?v=20261130-ch1ux1/);
   assert.match(index, /follower-runtime\.js\?v=20260920-northforestux2/);
   assert.match(index, /first-free-quest-content\.js\?v=20260915-quests1/);
 });

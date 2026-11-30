@@ -52,8 +52,21 @@
     }
     return false;
   }
+  function controlsColumnLayout({ hasWait = false, hasContextStage = false, actionCount = 0 } = {}) {
+    if (hasContextStage) {
+      const columns = hasWait ? 3 : 2;
+      return { columns, gridTemplateColumns: `repeat(${columns},1fr)`, pinUndoRight: true };
+    }
+    const columns = 1 + (hasWait ? 1 : 0) + (actionCount > 0 ? 1 : 0);
+    return { columns, gridTemplateColumns: `repeat(${columns},1fr)`, pinUndoRight: false };
+  }
+  function shouldRunDirectTap(actions = [], pos, passable = false) {
+    const selectedAction = list(actions).find(item => samePosition(item?.pos, pos));
+    if (!selectedAction) return null;
+    return list(actions).length > 1 || !passable ? selectedAction : null;
+  }
 
-  globalThis.ContextActionLogic = Object.freeze({ manhattan, priorityOf, enabled, actionsForPosition, primaryActionForPosition, highestPriorityActions, actionControlState, isDirectInformationTarget });
+  globalThis.ContextActionLogic = Object.freeze({ manhattan, priorityOf, enabled, actionsForPosition, primaryActionForPosition, highestPriorityActions, actionControlState, isDirectInformationTarget, controlsColumnLayout, shouldRunDirectTap });
 
   if (typeof document === 'undefined' || typeof render !== 'function') return;
   const button = document.getElementById('inspectBtn');
@@ -115,9 +128,12 @@
     button.disabled = control.disabled;
     button.textContent = control.label;
     if (controls) {
+      const st = current();
       const hasWait = !document.getElementById('waitBtn')?.hidden;
-      const count = 1 + (hasWait ? 1 : 0) + (actions.length ? 1 : 0);
-      controls.style.gridTemplateColumns = `repeat(${count},1fr)`;
+      const hasContextStage = Boolean((st?.contextActions?.length > 0 || st?.enterExit) && !st?.workshop);
+      const layout = controlsColumnLayout({ hasWait, hasContextStage, actionCount: actions.length });
+      controls.style.gridTemplateColumns = layout.gridTemplateColumns;
+      controls.classList.toggle('controls-fixed-slots', layout.pinUndoRight);
     }
     for (const item of actions) {
       const [r, c] = item.pos;
@@ -135,10 +151,9 @@
   const baseTapCell = tapCell;
   tapCell = function contextualTapCell(pos) {
     const actions = nearbyActions();
-    if (actions.length > 1) {
-      const selected = actions.find(item => samePosition(item.pos, pos));
-      if (selected) return selected.action.run();
-    }
+    const passable = typeof acceptedMove === 'function' ? !!acceptedMove(pos) : false;
+    const selectedAction = shouldRunDirectTap(actions, pos, passable);
+    if (selectedAction) return selectedAction.action.run();
     if (isDirectInformationTarget(current(), pos, state)) return showInspect(pos);
     return baseTapCell(pos);
   };
