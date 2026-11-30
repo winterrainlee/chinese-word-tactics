@@ -57,6 +57,7 @@
 | **Phase 2** | `02-CHAPTER2-COUNCIL-BORDER-AUDIT.md` | 2장 P1/P2(회의소·끝마을) + `COUNCIL-REFERENCE-EXPRESSIONS` 설계 후보 | `該·本·其·此·因此·目前·暫時·限制` 등 서면어 지시·재지칭·조건 독해의 플레이 구조 진단 및 재설계 방향 | 완료 |
 | **Phase 3** | `03-CORE-UX-AND-LOOP-AUDIT.md` | 1장(길목·장인골·장터)·북쪽 숲 조작 직관성 + 단어장 혼동 비교·여관·`읽기 연습(Reader)` 연결 | 1장 조작 마찰 3곳 핀포인트 + 단어장 「혼동 비교」 횡단 도감 + `읽기 연습 ↔ 단어장 ↔ 학술탑` 순환 연결 | 완료 |
 | **Phase 4** | `04-ARCHITECTURE-DECISIONS.md` | 전체 종합 | 재정렬 아키텍처 지도, 핵심 결정표(ADR-01~06), 4단계 수직 슬라이스 로드맵, 첫 파일럿 후보 | 완료 |
+| **진행 기록** | `05-PROGRESS-LOG.md` | 전체 실행 이력 | Phase 0~4 및 Step 1~4 진행 현황, CI/Pages 검증 및 장애 원인 기록 | 운영 중 |
 
 ---
 

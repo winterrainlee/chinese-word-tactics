@@ -50,4 +50,4 @@ main 변경은 시험판 디렉터리와 그 시험판의 브라우저 검사를
 - 사물·기념품의 짧은 조회는 별도 창을 닫지 않고 하단 중국어·주음·한국어 정보 영역을 갱신한다. 주인의 짧은 중국어 말도 같은 영역에 보여 주고 한국어는 요청 시 펼친다.
 - 투명 기물 윤곽에는 은은한 헤일로, 고정 문·계단에는 작은 빛점을 쓴다. 첫 진입 시 잠깐 안내하고 `?` 도움으로 다시 표시한다. 정답을 알려 주는 효과는 아니다.
 - 실제 의뢰 수락·선택, 긴 본편 이야기는 기존 전용 흐름을 보존한다. 별도 단어장 수집·생활 루틴은 아직 추가하지 않았다.
-- 현행 코드: `src/inn-scene-utils.js`, `src/inn-lobby-runtime.js`, `src/inn-room-scene.js`, `src/inn-keepsakes-runtime.js`; 채택 `25efe90`, 캐시 보정 `081354b`. [독립 비교 시험판](https://winterrainlee.github.io/chinese-word-tactics/inn-interaction-test/) 보존.
+- 현행 코드: `src/inn-scene-utils.js`, `src/inn-lobby-runtime.js`, `src/inn-room-scene.js`, `src/inn-keepsakes-runtime.js`; 채택 `25efe90`, 캐시 보정 `081354b`. 통합 완료된 구 스냅샷(`inn-integration-test/`, `inn-interaction-test/`)은 2026-11-30 사용자 승인으로 정리(Git 이력 보존).

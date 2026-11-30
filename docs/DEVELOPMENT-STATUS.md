@@ -15,7 +15,7 @@
 | 영역 | 현재 구현 | 사용자 검수·다음 단계 |
 |---|---|---|
 | 1장·북쪽 숲 | G1~G7, W1~W7, M1~M8, 1장 결말, F1~F8·후속 의뢰 | 기존 Safari 사용자 검수 완료 기록 유지 |
-| 여관 | C 로비·방·사건 레이어, 첫 방문 방/재방문 로비, 실제 게시판·큰비·의뢰, 사물·기념품·하단 정보·짧은 대화·약한 헤일로 | **2026-11-02 사용자 검수 후 본편 통합**. [C UI 커밋](https://github.com/winterrainlee/chinese-word-tactics/commit/25efe90c866668a01a4a60ba74df877ffa940d34); 독립 [시험판](https://winterrainlee.github.io/chinese-word-tactics/inn-interaction-test/) 보존 |
+| 여관 | C 로비·방·사건 레이어, 첫 방문 방/재방문 로비, 실제 게시판·큰비·의뢰, 사물·기념품·하단 정보·짧은 대화·약한 헤일로 | **2026-11-02 사용자 검수 후 본편 통합**. [C UI 커밋](https://github.com/winterrainlee/chinese-word-tactics/commit/25efe90c866668a01a4a60ba74df877ffa940d34); 구 독립 스냅샷(`inn-integration-test/`, `inn-interaction-test/`)은 2026-11-30 사용자 승인으로 정리(Git 이력 보존) |
 | 학술탑 | 본선 01~05, 03A·03B, 04A 현장형 T1~T5 구현·배포 | 03B G6 완료. 본선·03A·04A 별도 G6 기록은 미확인 |
 | 2장 | **P1 완료:** 큰비 도입·2장 표지 + 길목·장터·장인골 첫 풍경 3편. **P2 구현:** 회의소 01·끝마을 01 (실기기 검수 대기) | P1 Node/Chromium·WebKit + Pages G4/G5 및 **사용자 검수 완료 보고(G6 확인)**. [P2 인수인계](CHAPTER2-P2-HANDOFF-2026-11-02.md) |
 | 지리 | **G1 그림 후보, G2 최소 근거 목록, G3 지도·이야기·의뢰 공통 읽기 연결 구현** | 기존 월드맵 화면·잠금·이동·저장 불변. 실제 도로/수로 edge·좌표 미확정, 사건의 게임 판정 반영은 G4 이후 설계 |
