@@ -82,3 +82,20 @@ test('all forward-clause and reading options are Traditional Chinese sentences, 
     }
   }
 });
+
+test('apply questions and hints never leak target discourse markers or answer-eliminating spoilers', () => {
+  const markers = ['固然', '雖然', '縱然', '依然', '不過', '顯然', '必然', '當然', '不盡然'];
+  const spoilers = ['전면 부정', '부분 반박', '극단적 장애', '변화가 두 개', '필연 궤도'];
+  for (const st of M.studies) {
+    for (const t of st.tasks) {
+      if (t.kind !== 'forward-clause' && t.kind !== 'in-text-scope') continue;
+      const surface = `${t.question || ''} ${t.promptHint || ''}`;
+      for (const m of markers) {
+        assert.equal(surface.includes(m), false, `${t.id} leaks marker ${m} in prompt`);
+      }
+      for (const sp of spoilers) {
+        assert.equal(surface.includes(sp), false, `${t.id} leaks spoiler "${sp}" in prompt`);
+      }
+    }
+  }
+});
