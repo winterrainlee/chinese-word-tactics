@@ -1,6 +1,6 @@
 'use strict';
 
-/* Step 1 Pilot (v0.3): B2+ Forward-Reading Architecture
+/* Step 1 Pilot (v0.3): B2+ Forward-Reading Architecture + Semantic Flow Sign (Image Schema)
    Pure state model; isolated from main game storage and tower-reading-p1-test. */
 const buildPilotStudies = function buildPilotStudies() {
   const opt = (id, textZh, feedbackKo = '') => ({ id, textZh, feedbackKo });
@@ -10,29 +10,26 @@ const buildPilotStudies = function buildPilotStudies() {
     {
       id: 'floor2-concession',
       floorLabel: '2층 핵심',
+      sign: 'guran',
       title: '양보와 지속',
       zh: '固然 · 雖然 · 縱然 · 依然',
-      summary: '긴 양보절을 머리에 들고 버티며, 바뀌는 사실과 유지되는 결론을 중국어 흐름 그대로 읽는다.',
+      summary: '흐르던 문장이 양보·가정 표지어를 만날 때 어떤 힘으로 꺾이거나 버티는지 도식과 원문으로 체감한다.',
       tasks: [
         {
           id: 'f2-lab-concession',
           kind: 'contrast-lab',
-          title: '어디서 갈리는가 · 固然 vs 雖然 vs 縱然',
-          intro: '같은 세 물줄기 마을 기록에서 표지어를 바꿀 때, 앞 절의 사실 성격과 뒤를 꺾는 강도가 어떻게 달라지는지 비교해 봐.',
+          title: '의미 흐름 표지판 · 固然 / 雖然 / 縱然',
           variants: [
             {
               id: 'guran',
+              sign: 'guran',
               label: '固然',
               pron: 'ㄍㄨˋ ㄖㄢˊ',
-              meaning: '물론 ~이기는 하지만 (앞 가치를 인정하고 한계를 짚음)',
+              meaning: '물론 ~이기는 하지만',
+              flowTag: '장점 인정 → 더 무거운 반전',
               sentence: '這份舊圖固然把早年三溪鎮的幾條主要水道都標得很清楚，但經過這幾年的改建，有些支流早就改道了。',
               markers: ['固然', '但'],
-              axes: [
-                { label: '앞 절의 성격', value: '이미 인정하는 장점·타당성' },
-                { label: '뒤를 여는 힘', value: '논설적 반전 · "그것만으로는 부족하다"' },
-                { label: '대표 호응', value: '固然 … 但 / 不過 / 然而 …', wide: true }
-              ],
-              note: '固然은 보통 앞의 장점이나 타당한 면을 먼저 인정하고, 뒤에 더 중요한 한계·변화를 덧붙일 때 자연스럽다.',
+              note: '저울 왼쪽에 앞의 가치를 먼저 올려 인정하고, 오른쪽에 더 무거운 한계를 얹어 흐름을 기울인다.',
               glosses: [
                 gloss('改建', 'ㄍㄞˇ ㄐㄧㄢˋ', '개조·재건축', '改(고치다) + 建(짓다) — 물길과 시설을 새로 고친 맥락'),
                 gloss('支流', 'ㄓ ㄌㄧㄡˊ', '지류, 갈래 물줄기', '主要水道(주 수로)와 대비되는 작은 갈래'),
@@ -41,17 +38,14 @@ const buildPilotStudies = function buildPilotStudies() {
             },
             {
               id: 'suiran',
+              sign: 'suiran',
               label: '雖然',
               pron: 'ㄙㄨㄟ ㄖㄢˊ',
-              meaning: '비록 ~이지만 (이미 일어난 사실을 중립적으로 양보)',
+              meaning: '비록 ~이지만',
+              flowTag: '이미 있는 사실 → 그대로 두고 넘어감',
               sentence: '這份舊圖雖然已經泛黃破損，但圖上標記的幾處舊橋位置，現在仍然能拿來核對。',
               markers: ['雖然', '但', '仍然'],
-              axes: [
-                { label: '앞 절의 성격', value: '이미 일어난 사실 (장점·결함 모두 가능)' },
-                { label: '뒤를 여는 힘', value: '중립적 양보 (구어·서면어 범용)' },
-                { label: '대표 호응', value: '雖然 … 但 / 可是 / 仍然 / 還是 …', wide: true }
-              ],
-              note: '泛黃破損(누렇게 바래고 훼손됨)처럼 불리한 결함을 양보할 때는 固然보다 雖然이 훨씬 자연스럽다.',
+              note: '길 위 바위(사실)를 지우지 않고 옆으로 돌아 넘어간다. 泛黃破損 같은 결함을 받을 때도 자연스럽다.',
               glosses: [
                 gloss('泛黃', 'ㄈㄢˋ ㄏㄨㄤˊ', '누렇게 바래다', '오래된 종이(舊圖)가 黃(누런빛)을 띠는 상태'),
                 gloss('破損', 'ㄆㄛˋ ㄙㄨㄣˇ', '훼손되다, 낡아 망가지다', '破(찢어지다) + 損(손상되다)'),
@@ -60,17 +54,14 @@ const buildPilotStudies = function buildPilotStudies() {
             },
             {
               id: 'zongran',
+              sign: 'zongran',
               label: '縱然',
               pron: 'ㄗㄨㄥˋ ㄖㄢˊ',
-              meaning: '설령 ~하더라도 (아직 안 일어난 극단적 가정 양보)',
+              meaning: '설령 ~하더라도',
+              flowTag: '가상의 파도 → 흔들리지 않는 결론 기둥',
               sentence: '縱然將來鎮上新建了大路，沒人再走這條舊石道，這份早年的地圖也依然值得留存。',
               markers: ['縱然', '也', '依然'],
-              axes: [
-                { label: '앞 절의 성격', value: '아직 안 일어난 극단적 가정' },
-                { label: '뒤를 여는 힘', value: '문어적 · "그렇게 된다 쳐도 결론은 불변"' },
-                { label: '대표 호응', value: '縱然 … 也 / 依然 / 仍然 …', wide: true }
-              ],
-              note: '將來(장차)처럼 아직 일어나지 않은 상황을 가정해도 뒤 결론이 흔들리지 않을 때 쓴다. 이미 확인된 과거 사실에는 보통 雖然을 쓴다.',
+              note: '아직 안 일어난 점선 파도(극단적 가정)가 밀려와도, 뒤의 실선 결론 기둥은 꿈쩍 않고 서 있다.',
               glosses: [
                 gloss('依然', 'ㄧ ㄖㄢˊ', '여전히 (문어체 결)', '仍然과 뜻은 같으나 문어체 기록에 잘 어울림'),
                 gloss('留存', 'ㄌㄧㄡˊ ㄘㄨㄣˊ', '남겨 보관하다', '留(남기다) + 存(보존하다)')
@@ -81,9 +72,11 @@ const buildPilotStudies = function buildPilotStudies() {
         {
           id: 'f2-forward-guran',
           kind: 'forward-clause',
+          sign: 'guran',
+          flowTag: '인정 뒤 더 무거운 한계로 기울기',
           prefix: '舊圖上的標記固然能幫我們找出三十年前的水道走向，不過',
           markers: ['固然', '不過'],
-          question: '앞의 인정(固然)과 전환(不過)을 받아, 자연스럽게 이어질 중국어 구절은?',
+          question: '표지판의 흐름을 따라, 자연스럽게 이어질 중국어 구절은?',
           options: [
             opt('skip-check', '因此我們根本不必親自去現場查看現在的河道。', '앞의 장점만으로 현장 확인을 생략하는 결론이야. 固然…不過… 뒤에는 앞 가치를 인정하되 한계나 주의점을 짚는 내용이 와야 해.'),
             opt('same-dir', '而且它也詳細記錄了當年每一座石橋的建造年份。', '그건 앞의 장점을 같은 방향으로 더 보태는 말(而且)이야. 不過로 방향을 꺾은 뒤에는 달라진 한계가 이어져야 해.'),
@@ -100,6 +93,8 @@ const buildPilotStudies = function buildPilotStudies() {
         {
           id: 'f2-forward-zongran',
           kind: 'forward-clause',
+          sign: 'zongran',
+          flowTag: '거센 가정에도 흔들리지 않는 결론',
           prefix: '縱然這場豪雨讓北邊的舊橋暫時無法讓重車通行，',
           markers: ['縱然'],
           question: '극단적 장애(縱然)를 열어 둔 뒤, 결론이 흔들리지 않고 이어지는 구절은?',
@@ -119,6 +114,8 @@ const buildPilotStudies = function buildPilotStudies() {
         {
           id: 'f2-scope-yiran',
           kind: 'in-text-scope',
+          sign: 'yiran',
+          flowTag: '변화하는 배경 속 관통하는 한 줄',
           question: '긴 雖然 절 안에 변화가 두 개 겹쳐 있어. 그 뒤에서 「여전히 이어지는 대상(依然)」을 원문에서 직접 눌러 보자.',
           promptHint: '원문 속 점선 구절을 직접 탭한 뒤 확인해 봐.',
           segments: [
@@ -142,14 +139,14 @@ const buildPilotStudies = function buildPilotStudies() {
           id: 'f2-reading-final',
           kind: 'reading',
           paragraph: '雖然近幾年鎮外修了比較寬闊的新路，不少商隊改走新路以節省時間，老一輩的車夫依然偏愛河邊那條舊道。新路固然平整好走，但每逢連日豪雨，低窪處容易積水，反而耽誤行程。縱然舊道彎路較多、坡度也陡，只要路基穩固，依然是雨季裡最可靠的選擇。',
-          question: '강조 없이 끝까지 읽고, 원문의 논지를 가장 정확하게 담은 중국어 문장을 골라 보자.',
+          question: '표지판 없이 끝까지 읽고, 원문의 논지를 가장 정확하게 담은 중국어 문장을 골라 보자.',
           options: [
             opt('always-new', '新路既然寬闊平整，在任何天氣下都比舊道省時又可靠。', '固然平整好走만 읽고, 연일 호우 때 저지대 침수(低窪處積水)로 오히려 지체된다는 但…反而… 전환을 놓쳤어.'),
             opt('balanced', '新路平時固然省時好走，但遇豪雨容易積水；舊道雖多彎坡，雨季裡依然較為可靠。'),
             opt('old-closed', '因為舊道已經沒有人使用，鎮上打算只在雨季才臨時開放舊道。', '노련한 수레꾼들은 지금도 依然偏愛하고 있어. 폐쇄나 임시 개방은 원문에 없는 내용이야.')
           ],
           answer: 'balanced',
-          result: '雖然…依然, 固然…但…反而, 縱然…依然 세 겹의 양보·역전·지속을 되돌아가지 않고 한 호흡으로 읽어 냈어.',
+          result: '雖然…依然, 固然…但…反而, 縱然…依然 세 겹의 양보·역전·지속을 표지판 없이 한 호흡으로 읽어 냈어.',
           glosses: [
             gloss('低窪', 'ㄉㄧ ㄨㄚ', '저지대, 움푹 패어 낮은 곳', '뒤의 容易積水(물이 고이기 쉽다)로 뜻 추론 가능'),
             gloss('耽誤', 'ㄉㄢ ㄨˋ', '지체시키다, 늦추다', '節省時間(시간 절약)과 反而로 맞서는 반대 결과'),
@@ -162,29 +159,26 @@ const buildPilotStudies = function buildPilotStudies() {
     {
       id: 'floor4-judgment',
       floorLabel: '4층 핵심',
+      sign: 'xianran',
       title: '근거 · 필연 · 확신',
       zh: '顯然 · 必然 · 當然 · 不盡然',
-      summary: '같은 현장 단서 위에서 「추론 · 인과 필연 · 화자 확신 · 부분 반박」의 경계를 직독직해로 가른다.',
+      summary: '빛 투사(顯然) · 경사로 궤도(必然) · 화자 프레임(當然) · 일부 깨기(不盡然) 심상으로 판단의 결을 가른다.',
       tasks: [
         {
           id: 'f4-lab-epistemic',
           kind: 'contrast-lab',
-          title: '같은 단서, 다른 판단 · 顯然 vs 必然 vs 當然',
-          intro: '모두 화자의 강한 판단처럼 보이지만, 근거에서 추론하는지(顯然)·인과상 피할 수 없는지(必然)·당연시하는지(當然) 작동 지점이 다르다.',
+          title: '의미 흐름 표지판 · 顯然 / 必然 / 當然',
           variants: [
             {
               id: 'xianran',
+              sign: 'xianran',
               label: '顯然',
               pron: 'ㄒㄧㄢˇ ㄖㄢˊ',
-              meaning: '명백히, 분명히 (눈앞 단서에서 도출한 추론)',
+              meaning: '명백히, 분명히',
+              flowTag: '눈앞 단서 → 빛이 비춰 윤곽이 드러남',
               sentence: '這片石壁的苔蘚已經乾透，高處卻還卡著新鮮草葉。顯然，前天夜裡的水位一度漲得非常高。',
               markers: ['卻', '顯然'],
-              axes: [
-                { label: '판단의 출발점', value: '이미 드러난 눈앞 단서·흔적' },
-                { label: '시간·방향', value: '단서 → 과거·현재 상태 추론' },
-                { label: '독해 주의점', value: '강한 추론일 뿐, 직접 목격한 관찰 사실과는 분리해서 읽는다.', wide: true }
-              ],
-              note: '앞에 구체적인 근거(乾透한 이끼 + 높은 곳의 새 풀잎)가 깔리고, 그 흔적에서 분명히 드러나는 추론을 顯然으로 연다.',
+              note: '바닥의 단서(마른 이끼·높은 풀잎)에서 빛이 비춰져 숨은 상황이 선명히 드러나는 추론이다.',
               glosses: [
                 gloss('苔蘚', 'ㄊㄞˊ ㄒㄧㄢˇ', '이끼', '돌벽(石壁)에 붙어 마른 것'),
                 gloss('一度', 'ㄧˊ ㄉㄨˋ', '한때, 일시적으로', '지금은 낮지만 그날 밤 한때 올라갔던 시점')
@@ -192,17 +186,14 @@ const buildPilotStudies = function buildPilotStudies() {
             },
             {
               id: 'biran',
+              sign: 'biran',
               label: '必然',
               pron: 'ㄅㄧˋ ㄖㄢˊ',
-              meaning: '필연적으로, 반드시 (조건·인과 법칙상 피할 수 없는 귀결)',
+              meaning: '필연적으로, 반드시',
+              flowTag: '조건 개방 → 피할 수 없는 낙하 궤도',
               sentence: '水門主軸已經出現一道深裂縫；如果在汛期來臨前仍不更換，水量暴漲時齒輪必然會斷裂。',
               markers: ['如果', '仍', '必然'],
-              axes: [
-                { label: '판단의 출발점', value: '구조적 원인·조건의 성립' },
-                { label: '시간·방향', value: '조건 → 피할 수 없는 미래 귀결' },
-                { label: '대표 호응', value: '如果 / 一旦 / 若 … 必然會 …', wide: true }
-              ],
-              note: '顯然이 "흔적을 보니 분명 ~했구나"라면, 必然은 "이 조건이 겹치면 인과상 ~할 수밖에 없다"는 필연적 귀결에 초점이 있다.',
+              note: '조건 게이트가 열리면 경사로 위의 구슬처럼 인과 법칙상 피할 수 없이 귀결되는 단선 궤도다.',
               glosses: [
                 gloss('汛期', 'ㄒㄩㄣˋ ㄑㄧˊ', '홍수기, 장마·범람기', '뒤의 水量暴漲(수량 폭증)으로 시기를 추론 가능'),
                 gloss('暴漲', 'ㄅㄠˋ ㄓㄤˇ', '갑자기 불어나다', '暴(갑자기 거세게) + 漲(물이 불다)'),
@@ -211,17 +202,14 @@ const buildPilotStudies = function buildPilotStudies() {
             },
             {
               id: 'dangran',
+              sign: 'dangran',
               label: '當然',
               pron: 'ㄉㄤ ㄖㄢˊ',
-              meaning: '당연히, 물론 (화자가 당연하다고 여기는 확신·상식)',
+              meaning: '당연히, 물론',
+              flowTag: '화자 프레임 안의 확신 (외부 검증은 별개)',
               sentence: '那張泛黃的舊圖旁寫著一行小字：「水道既已通暢，鎮上所有買賣當然都離不開這條水路。」',
               markers: ['既', '當然'],
-              axes: [
-                { label: '판단의 출발점', value: '화자 본인의 상식·당연시' },
-                { label: '독해 핵심', value: '출처(누가 썼는가)와 객관 사실 분리' },
-                { label: '독해 주의점', value: '當然은 화자의 주관적 확신이지, 근거가 검증됐다는 보증이 아니다.', wide: true }
-              ],
-              note: '누군가 "當然"이라고 썼을 때 독자는 곧바로 사실로 받아들이지 않고 "이 작성자가 그렇게 당연시했구나"로 층위를 분리해 읽어야 한다.',
+              note: '외부 궤도가 아니라 화자의 말풍선 프레임 안에 찍힌 확신이다. 프레임 밖 사실 여부와는 따로 읽는다.',
               glosses: [
                 gloss('通暢', 'ㄊㄨㄥ ㄔㄤˋ', '막힘없이 잘 통하다', '수로가 막히지 않고 순조로운 상태'),
                 gloss('離不開', 'ㄌㄧˊ ㄅㄨˋ ㄎㄞ', '~을 떠날 수 없다, 필수적으로 의존하다', '거래가 수로에 전적으로 매여 있다는 주장')
@@ -232,6 +220,8 @@ const buildPilotStudies = function buildPilotStudies() {
         {
           id: 'f4-forward-xianran',
           kind: 'forward-clause',
+          sign: 'xianran',
+          flowTag: '단서에서 바로 비춰지는 추론',
           prefix: '二十年前拍下的舊照片裡，河岸北側就已經矗立著這座石橋。顯然，',
           markers: ['顯然'],
           question: '사진 속 단서를 근거로 顯然 뒤에 자연스럽게 이어질 추론은?',
@@ -251,6 +241,8 @@ const buildPilotStudies = function buildPilotStudies() {
         {
           id: 'f4-forward-bujinran',
           kind: 'forward-clause',
+          sign: 'bujinran',
+          flowTag: '100% 원에서 반례 한 조각 도려내기',
           prefix: '有人看了舊圖後斷言：「那張圖年代太久遠了，對現在的防災規劃完全沒有參考價值。」研究員搖搖頭說：「這話也不盡然，',
           markers: ['不盡然'],
           question: '전면 부정이 아닌 부분 반박(不盡然) 뒤에 가장 정확하게 이어지는 구절은?',
@@ -260,7 +252,7 @@ const buildPilotStudies = function buildPilotStudies() {
             opt('partial-value', '圖上標出的幾處古河道與低窪區，至今仍能幫我們判斷積水方向。')
           ],
           answer: 'partial-value',
-          result: '完全沒有라는 전칭 주장을 전부 뒤집지 않고, 옛 물길·저지대 표시가 지금도 유용하다는 부분 근거로 정확히 해체했어.',
+          result: '完全沒有라는 100% 원을 통째로 뒤집지 않고, 옛 물길·저지대 표시라는 반례 한 조각으로 정확히 해체했어.',
           glosses: [
             gloss('斷言', 'ㄉㄨㄢˋ ㄧㄢˊ', '단언하다, 잘라 말하다', '근거 검토 없이 확신해 말함'),
             gloss('防災規劃', 'ㄈㄤˊ ㄗㄞ ㄍㄨㄟ ㄏㄨㄚˋ', '방재 계획', '큰비 등 재해를 막는 계획'),
@@ -270,8 +262,10 @@ const buildPilotStudies = function buildPilotStudies() {
         {
           id: 'f4-scope-epistemic',
           kind: 'in-text-scope',
+          sign: 'biran',
+          flowTag: '관찰 → 顯然 추론 → 必然 필연 궤도',
           question: '현장 보고서 안에서 「직접 확인한 관찰」도, 「근거 추론(顯然)」도 아닌 「조건부 필연 귀결(必然)」 구절을 직접 눌러 보자.',
-          promptHint: '원문 속 세 구절 중 조건부 필연 판단을 탭해 봐.',
+          promptHint: '원문 속 세 구절 중 조건부 필연 궤도를 탭해 봐.',
           segments: [
             { text: '研究員在檢修閘門時，發現' },
             { id: 'e-obs', text: '門板底部已經滲水，木栓也有明顯腐蝕', role: 'observed', roleLabel: '직접 관찰', feedbackKo: '이건 연구원이 현장에서 눈으로 직접 확인한 「관찰 사실」이야.' },
@@ -295,14 +289,14 @@ const buildPilotStudies = function buildPilotStudies() {
           id: 'f4-reading-final',
           kind: 'reading',
           paragraph: '原本大家以為那座荒廢多年的老水閘早已卡死，前幾天試著轉動把手時，閘門竟然還能勉強開合。不過，工匠細看後發現底部石槽已有裂縫，而且水流從旁滲出。顯然，光靠還能開合並不能證明結構安全；如果豪雨再次來襲，裂縫必然會進一步擴大。有人說老水閘已毫無留用價值，這倒也不盡然，至少它的引水位置仍值得新工程參考。',
-          question: '강조 없이 끝까지 읽고, 관리자에게 전달할 가장 정확한 중국어 요약은?',
+          question: '표지판 없이 끝까지 읽고, 관리자에게 전달할 가장 정확한 중국어 요약은?',
           options: [
             opt('safe-now', '老水閘既然還能開合，表示結構依然安全，不必急著處理底部的裂縫。', '竟然還能開合만 보고, 그 뒤의 不過·顯然·如果…必然… 경고를 전부 놓쳤어.'),
             opt('balanced-report', '水閘雖仍能勉強開合，但已有裂縫滲水，遇豪雨恐惡化；雖須防範風險，其引水位置仍有參考價值。'),
-            opt('total-discard', '老水閘已經徹底卡死且毫無參考價值，應該立刻拆除並放棄原有引水位置。', '여닫히긴 하며(勉強開合), 這倒也不盡然으로 인용한 "引水位置의 참고 가치"까지 지워 버렸어.')
+            opt('total-discard', '老水閘已經徹底卡死且毫無參考價值，應該立刻拆除並放棄原有的引水位置。', '여닫히긴 하며(勉強開合), 這倒也不盡然으로 인용한 "引水位置의 참고 가치"까지 지워 버렸어.')
           ],
           answer: 'balanced-report',
-          result: '竟然(예상 이탈) → 不過(전환) → 顯然(근거 추론) → 如果…必然(조건 필연) → 不盡然(부분 제한) 5단 흐름을 무보조로 완벽히 읽어 냈어.',
+          result: '竟然(예상 이탈) → 不過(전환) → 顯然(근거 추론) → 如果…必然(조건 필연) → 不盡然(부분 제한) 5단 흐름을 표지판 없이 완벽히 읽어 냈어.',
           glosses: [
             gloss('卡死', 'ㄎㄚˇ ㄙˇ', '꽉 끼어 움직이지 않다', '오래 방치된(荒廢) 수문이 굳어 버린 상태'),
             gloss('勉強開合', 'ㄇㄧㄢˇ ㄑㄧㄤˇ ㄎㄞ ㄏㄜˊ', '간신히 여닫히다', '완전 정상은 아니지만 움직이긴 함'),
@@ -316,8 +310,6 @@ const buildPilotStudies = function buildPilotStudies() {
 };
 
 const buildPilotModel = function buildPilotModel(studies) {
-  const tasks = studies.flatMap(s => s.tasks);
-
   function fresh(studyId) {
     if (!studies.some(s => s.id === studyId)) throw Error('unknown study ' + studyId);
     return {
@@ -421,7 +413,7 @@ const buildPilotModel = function buildPilotModel(studies) {
         if (t.kind === 'contrast-lab') {
           if (t.variants.length < 2) throw Error('contrast-lab needs >=2 variants ' + t.id);
           for (const v of t.variants) {
-            if (!v.sentence || !v.markers.length || v.markers.some(m => !v.sentence.includes(m))) {
+            if (!v.sign || !v.sentence || !v.markers.length || v.markers.some(m => !v.sentence.includes(m))) {
               throw Error('invalid contrast variant ' + t.id + ':' + v.id);
             }
           }
@@ -430,12 +422,12 @@ const buildPilotModel = function buildPilotModel(studies) {
           if (t.options.some(o => !o.textZh || (o.id !== t.answer && !o.feedbackKo))) {
             throw Error('invalid Chinese option ' + t.id);
           }
-          if (t.kind === 'forward-clause' && t.markers.some(m => !t.prefix.includes(m))) {
-            throw Error('missing prefix marker ' + t.id);
+          if (t.kind === 'forward-clause' && (!t.sign || t.markers.some(m => !t.prefix.includes(m)))) {
+            throw Error('missing prefix marker or sign ' + t.id);
           }
         } else if (t.kind === 'in-text-scope') {
           const selectable = t.segments.filter(seg => seg.id);
-          if (selectable.length < 2 || !selectable.some(seg => seg.id === t.answer)) {
+          if (!t.sign || selectable.length < 2 || !selectable.some(seg => seg.id === t.answer)) {
             throw Error('invalid scope segments ' + t.id);
           }
           if (selectable.some(seg => seg.id !== t.answer && !seg.feedbackKo)) {

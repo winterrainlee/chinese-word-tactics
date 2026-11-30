@@ -26,10 +26,10 @@ with sync_playwright() as p:
                         assert page.locator('.lesson').is_visible()
                         for v in task['variants']:
                             page.locator(f'[data-action="explore"][data-id="{v["id"]}"]').click()
-                            assert page.locator('.source p').inner_text() == v['sentence']
+                            assert page.locator('.source-text').inner_text() == v['sentence']
+                            assert page.locator('.flow-stage svg').count() == 1
                             assert page.locator('.feedback').count() == 0
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-                        # Test optional vocab inference drawer
                         page.locator('.vocab-drawer summary').click()
                         page.locator('.vocab-chip').first.click()
                         assert page.locator('.vocab-gloss strong').is_visible()
@@ -37,13 +37,15 @@ with sync_playwright() as p:
                         continue
 
                     if kind == 'forward-clause':
+                        assert page.locator('.flow-stage svg').count() == 1
                         wrong = next(o for o in task['options'] if o['id'] != task['answer'])
                         page.locator(f'[data-action="answer"][data-id="{wrong["id"]}"]').click()
                         assert page.locator('.feedback.wrong').is_visible()
-                        assert page.locator('.source p').inner_text().endswith('……')
+                        assert page.locator('.source-text').inner_text().endswith('……')
                         page.locator(f'[data-action="answer"][data-id="{task["answer"]}"]').click()
                         assert page.locator('.tail-revealed').is_visible()
                     elif kind == 'in-text-scope':
+                        assert page.locator('.flow-stage svg').count() == 1
                         assert page.locator('[data-action="check-clause"]').is_disabled()
                         wrong_seg = next(seg for seg in task['segments'] if seg.get('id') and seg['id'] != task['answer'])
                         page.locator(f'[data-action="select-clause"][data-id="{wrong_seg["id"]}"]').click()
@@ -53,7 +55,8 @@ with sync_playwright() as p:
                         page.locator('[data-action="check-clause"]').click()
                         assert page.locator('.role-legend').is_visible()
                     elif kind == 'reading':
-                        assert page.locator('.source mark').count() == 0
+                        assert page.locator('.flow-stage').count() == 0
+                        assert page.locator('.source-text mark').count() == 0
                         page.locator(f'[data-action="answer"][data-id="{task["answer"]}"]').click()
                         assert page.locator('.feedback').is_visible()
 
