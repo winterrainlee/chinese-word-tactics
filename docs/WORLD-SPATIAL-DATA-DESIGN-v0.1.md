@@ -8,7 +8,7 @@
 작성일: 2026-11-01 (Asia/Taipei)
 상태: **G0 아키텍처·자료 이행 설계 초안. 구현 전 검토용.** 사용자와 합의한 방향(삽화와 세계 데이터 분리, 격자 + 연결망, 사건과 발견의 분리)을 데이터 구조로 구체화했다. 격자 크기·개별 지형 좌표·실제 길 연결·우천 영향 범위는 아직 확정하지 않는다. 이 문서의 예시 값만으로 지도나 스토리를 구현하지 않는다.
 
-기준: [세계 구조 WORLD-v0.6](WORLD-v0.6.md), [수계·04A의 확인과 가설](THREE-STREAMS-WATERWAYS-GEOGRAPHY-DRAFT-v0.1.md), [2장 스토리라인](CHAPTER2-STORYLINE-v0.1.md), [스토리·해금 계약 §16](STORY-JOURNEY-SYSTEM-v0.1.md), [전체 콘텐츠 기준](GAME-CONTENT-FRAMEWORK-v0.1.md), [디자인 원칙 v0.3](DESIGN-PRINCIPLES-v0.3.md), [지역·스테이지 개발 표준](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md).
+기준: [세계 구조 WORLD-v0.6](WORLD-v0.6.md), [수계·04A의 확인과 가설](archive/THREE-STREAMS-WATERWAYS-GEOGRAPHY-DRAFT-v0.1.md), [2장 스토리라인](CHAPTER2-STORYLINE-v0.1.md), [스토리·해금 계약 §16](STORY-JOURNEY-SYSTEM-v0.1.md), [전체 콘텐츠 기준](GAME-CONTENT-FRAMEWORK-v0.1.md), [디자인 원칙 v0.3](DESIGN-PRINCIPLES-v0.3.md), [지역·스테이지 개발 표준](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md).
 
 ## 0. 설계의 출발점
 
@@ -232,7 +232,7 @@ GitHub Actions의 통과/Pages 배포와 실제 iPhone Safari 사용 승인은 �
 
 ## C 로비 레이어 표현 시험 (2026-11-01)
 
-별도 `inn-layer-test/`에서 안정 ID·그림·화면 위치·표시 조건·터치 동작을 분리하여 검증한다. 게시판 해금과 큰비는 독립 사건이다. 본편 진행/저장 데이터에는 연결하지 않는다. 상세 결과와 적용 전 과제는 [INN-LOBBY-LAYERS-TEST-v0.1.md](INN-LOBBY-LAYERS-TEST-v0.1.md)를 참조한다.
+별도 `inn-layer-test/`에서 안정 ID·그림·화면 위치·표시 조건·터치 동작을 분리하여 검증한다. 게시판 해금과 큰비는 독립 사건이다. 본편 진행/저장 데이터에는 연결하지 않는다. 상세 결과와 적용 전 과제는 [INN-LOBBY-LAYERS-TEST-v0.1.md](archive/INN-LOBBY-LAYERS-TEST-v0.1.md)를 참조한다.
 
 ## 11. 2026-11-02 · G2 최소 확정 세계 목록 — 화면·저장 변경 없음
 

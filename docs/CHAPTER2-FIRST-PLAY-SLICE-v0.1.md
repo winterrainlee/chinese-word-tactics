@@ -2,7 +2,7 @@
 
 > 2026-11-03 갱신. 회의소의 새 첫 방문에는 큰비 이후 장터지기의 회의 예고가 필요하다. 끝마을은 큰비 뒤 바로 열리며, 두 곳의 완료 순서는 자유다. [현행 진입·연결 장면](STORY-JOURNEY-SYSTEM-v0.1.md#회의소-첫-방문-조건--2026-11-03-변경)을 따른다.
 
-> **2026-11-02 사용자 검수(G6) 완료 보고:** 사용자가 큰비 뒤 세 지역 P1의 검수를 마쳤다고 확인했어. 공개 Pages 검증은 [41423450876](https://github.com/winterrainlee/chinese-word-tactics/actions/runs/41423450876) 성공, 실행 코드 `b4307a2`. 기기별 상세 검수 로그는 따로 수집하지 않았어. P2 착수 기준은 [다음 세션 인수인계](CHAPTER2-P2-HANDOFF-2026-11-02.md)를 따라.
+> **2026-11-02 사용자 검수(G6) 완료 보고:** 사용자가 큰비 뒤 세 지역 P1의 검수를 마쳤다고 확인했어. 공개 Pages 검증은 [41423450876](https://github.com/winterrainlee/chinese-word-tactics/actions/runs/41423450876) 성공, 실행 코드 `b4307a2`. 기기별 상세 검수 로그는 따로 수집하지 않았어. P2 착수 기준은 [다음 세션 인수인계](archive/CHAPTER2-P2-HANDOFF-2026-11-02.md)를 따라.
 
 > **2026-11-02 P1 실제 구현:** 이 문서의 **세 갈래 첫 풍경(P1)**을 길목·장터·장인골의 선택형 짧은 이야기 3편으로 구현·브랜치 자동검사했어. 그림·기본 스테이지·권장/잠금/이동은 그대로 두고, 큰비 뒤 장소 정보 시트에 별도 진입점만 추가했어. **회의소 01·끝마을 01(P2), 지식/출처 공통 분기(P3)는 아직 구현 전**이야. 아래 G0–G2 전체 제안·대사 예시·ID 표를 모두 확정된 구현으로 해석하지 않아.
 
@@ -12,7 +12,7 @@
 > 
 > **G0–G2는 지역·스테이지 콘텐츠 개발 게이트**이며, 완료된 월드 공간 데이터 G2/G3와 이름이 같아도 서로 다른 단계야. 제안하는 새 ID·표현·중간 장면은 이 문서로 구현 승인되거나 세계관이 확정되는 것은 아냐.
 
-우선 기준: [2장 확정 스토리라인](CHAPTER2-STORYLINE-v0.1.md) · [큰비 도입·첫 풍경](CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md) · [스토리·해금 계약 §16](STORY-JOURNEY-SYSTEM-v0.1.md) · [회의소 학습 후보](COUNCIL-REFERENCE-EXPRESSIONS-v0.1.md) · [2장 학습 원칙](TIER2-CONCEPT-DRAFT-v0.1.md) · [G3 세계 조회](WORLD-SPATIAL-DATA-DESIGN-v0.1.md#12-g3-공통-세계-정보-조회층-2026-11-02) · [개발 표준](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md).
+우선 기준: [2장 확정 스토리라인](CHAPTER2-STORYLINE-v0.1.md) · [큰비 도입·첫 풍경](reference/CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md) · [스토리·해금 계약 §16](STORY-JOURNEY-SYSTEM-v0.1.md) · [회의소 학습 후보](COUNCIL-REFERENCE-EXPRESSIONS-v0.1.md) · [2장 학습 원칙](archive/TIER2-CONCEPT-DRAFT-v0.1.md) · [G3 세계 조회](WORLD-SPATIAL-DATA-DESIGN-v0.1.md#12-g3-공통-세계-정보-조회층-2026-11-02) · [개발 표준](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md).
 
 ## 1. 이번 첫 구간에서 플레이어가 경험할 변화
 
@@ -55,7 +55,7 @@
 | 길목→끝마을 방면 | G2 \`relation:gate-to-border\` | 안내·경로의 이야기 관계를 재사용 | 실제 도로 edge·막힌 위치·다리 손상 |
 | 장터→회의소 | G2 \`relation:market-to-council\` | 장터지기의 관심이 회의소와 이어짐 | 장터 방문이 회의소 입장 선수라는 해석 |
 | 장인골→학술탑 | G2 \`relation:workshop-to-tower\` | 장인골의 수로 점검 관심을 별도로 전달 | 학술탑 04A 완료가 이번 본편의 선수라는 해석 |
-| 길목 가장자리의 새 흔적 | [큰비 뒤 첫 풍경 초안](CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md) | 소년이 현장에 왔을 때만 눈으로 확인하는 **연출·관측 후보** | 길 전체 폐쇄·모든 수레 통행 금지 |
+| 길목 가장자리의 새 흔적 | [큰비 뒤 첫 풍경 초안](reference/CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md) | 소년이 현장에 왔을 때만 눈으로 확인하는 **연출·관측 후보** | 길 전체 폐쇄·모든 수레 통행 금지 |
 | 장터의 다음 물자 도착 지연 | [2장 스토리라인](CHAPTER2-STORYLINE-v0.1.md) | 장터 관계자 발언 또는 실제 확인 자료로 출처를 표시 | 식량이 모두 떨어짐·길목이 지연의 단독 원인 |
 | 장인골의 수차 작동·수로 점검 | 1장 W7 완료 + 2장 스토리라인 | 작동 사실과 **추가로 점검할 필요**를 구분 | 수차가 다시 고장 났다·C 수위가 무조건 하락 |
 | 회의소의 의견 차이 | 2장 스토리라인·회의소 학습 초안 | 각 화자의 발언을 그 사람의 의견으로 기록 | 주민의 주장=측량으로 검증된 사실 |
@@ -255,7 +255,7 @@
 - `src/story-pronunciation-content.js`에 새 중국어 문장의 **주음 스코프**를 추가하고 말뭉치 감사와 함께 검증했어. 한국어 뜻 보기와 스토리 화면의 기존 재열람도 유지해.
 - 검증: `tests/chapter2-p1-first-sightings.test.cjs`(선수/선택/중단/진행/보존/구형 저장), `tests/smoke_chapter2_p1.py`(Chromium·WebKit, 375×812/360×640, 세 장소 역순 방문·재열람·1장 다시 연습·기기 가로 스크롤). [P1 브랜치 자동검사](https://github.com/winterrainlee/chinese-word-tactics/actions/runs/41421577008) **통과**.
 
-**배포 확인(G4/G5 완료):** [GitHub Pages 전체 회귀·공개 검증 41423450876](https://github.com/winterrainlee/chinese-word-tactics/actions/runs/41423450876)에서 **48단계 성공**, 공개 Chromium·WebKit 검증까지 완료했어. 정식 게임 실행 SHA는 `b4307a2`이며 [P1 본편 통합 PR #22](https://github.com/winterrainlee/chinese-word-tactics/pull/22), [선택형 단일 이야기 UX 검사 보강 PR #23](https://github.com/winterrainlee/chinese-word-tactics/pull/23)이 반영됐어. **2026-11-02 사용자 검수 완료 보고(G6 사용자 확인)**를 받았어. 세부 기기·재현 경로 로그는 별도 미수집. 다음 세션은 [P2 회의소·끝마을 인수인계](CHAPTER2-P2-HANDOFF-2026-11-02.md)를 읽고 두 독립 학습 판을 구현하면 돼.
+**배포 확인(G4/G5 완료):** [GitHub Pages 전체 회귀·공개 검증 41423450876](https://github.com/winterrainlee/chinese-word-tactics/actions/runs/41423450876)에서 **48단계 성공**, 공개 Chromium·WebKit 검증까지 완료했어. 정식 게임 실행 SHA는 `b4307a2`이며 [P1 본편 통합 PR #22](https://github.com/winterrainlee/chinese-word-tactics/pull/22), [선택형 단일 이야기 UX 검사 보강 PR #23](https://github.com/winterrainlee/chinese-word-tactics/pull/23)이 반영됐어. **2026-11-02 사용자 검수 완료 보고(G6 사용자 확인)**를 받았어. 세부 기기·재현 경로 로그는 별도 미수집. 다음 세션은 [P2 회의소·끝마을 인수인계](archive/CHAPTER2-P2-HANDOFF-2026-11-02.md)를 읽고 두 독립 학습 판을 구현하면 돼.
 
 ## 11. 2026-11-03 · P2 구현 사양
 

@@ -87,7 +87,7 @@
 
 이는 콘텐츠 설계상의 역할이다. 모든 런타임에 세 분류가 적용된 것은 아니다. 특히 방의 네 명사는 **하단 조사 영역**에서 확인하며 단어장 발견 기록과는 아직 연결되지 않는다. 한 단어의 역할은 장소·사건에 따라 달라질 수 있다. F2~F8에는 별도 핵심 목표어와 의미 판정이 있으므로 자유 의뢰를 모두 `collection`으로 분류하지 않는다.
 
-새 목표 표현은 판당 1~3개를 기본으로 하되 의미 묶음의 예외는 근거를 남긴다. 이야기에서 한 번 더 보인 횟수로 능동 재사용을 대신하지 않는다. [어휘 생애주기 감사](VOCABULARY-LIFECYCLE-AUDIT-v0.1.md)와 편집 데이터를 함께 관리한다.
+새 목표 표현은 판당 1~3개를 기본으로 하되 의미 묶음의 예외는 근거를 남긴다. 이야기에서 한 번 더 보인 횟수로 능동 재사용을 대신하지 않는다. [어휘 생애주기 감사](archive/VOCABULARY-LIFECYCLE-AUDIT-v0.1.md)와 편집 데이터를 함께 관리한다.
 
 ## 6. 새 콘텐츠를 놓는 판단 기준
 
@@ -119,17 +119,17 @@ F1~F8은 ‘숲과 처음 친해지는 묶음’으로 보존한다. 후속 묶�
 
 **곁가지의 이야기 독립성:** 곁가지는 본선 수로·표식 사건을 반드시 이어야 하는 것이 아니다. 물길마을 역사·지리·생활과 작은 실험을 소재로 소년과 연구원의 관계를 키울 수 있다. 본편의 미확정 핵심 사실을 함부로 고정하지 않으며, 03A에서 다룬 표현도 새로운 이야기에서 자연스럽게 복습으로 사용할 수 있다.
 
-**2026-11-02 현행:** 03B는 구현·사용자 G6 완료, 04A 《비가 그친 물길》은 T1~T5 현장 관찰형으로 구현·배포됐다(iPhone G6는 별도 대기). 10월 25일의 03B·04A 구체화 우선 목표는 과거 계획이야. 是·於는 후속 연구 후보, 此·以는 관찰 후보로 남긴다. [곁가지 연구 로드맵](ACADEMIC-TOWER-SIDE-RESEARCH-ROADMAP-v0.1.md)과 [04A 구현 기록](ACADEMIC-TOWER-ER-04A-OBSERVATION-IMPLEMENTATION-2026-10-29.md)을 참고한다.
+**2026-11-02 현행:** 03B는 구현·사용자 G6 완료, 04A 《비가 그친 물길》은 T1~T5 현장 관찰형으로 구현·배포됐다(iPhone G6는 별도 대기). 10월 25일의 03B·04A 구체화 우선 목표는 과거 계획이야. 是·於는 후속 연구 후보, 此·以는 관찰 후보로 남긴다. [곁가지 연구 로드맵](archive/ACADEMIC-TOWER-SIDE-RESEARCH-ROADMAP-v0.1.md)과 [04A 구현 기록](ACADEMIC-TOWER-ER-04A-OBSERVATION-IMPLEMENTATION-2026-10-29.md)을 참고한다.
 
 ## 8. 2장 — 확정된 큰비 사건과 미확정 세부 제안
 
 **구현 시점 정정(2026-10-31):** 학술탑은 2장 소속 필수 지역이 아니라, 장인골에서 별개로 열려 계속 연구하는 상설 공간이다. 본선·03A·03B를 먼저 해도 1장 시간선이 유지되며, 04A만 큰비 이후 조사로 제한한다. 세부 선수·표시·저장 계약은 [여정의 분기·해금 §16](STORY-JOURNEY-SYSTEM-v0.1.md)을 우선한다.
 
-**2026-10-29 승인:** 1장 세 구역과 여관 방 결말 이후, 소년이 자기 방에 머문 직후 이례적인 큰비가 한 차례 내린다. 비가 그친 뒤 **길목→끝마을 / 장터→회의소 / 장인골→학술탑**에 같은 사건의 다른 영향이 나타나고 세 갈래를 자유롭게 다시 방문한다. **북쪽 숲은 필수 연결에서 제외**한다. 회의소의 첫 회의는 길 보수·수로 점검·안전 대비를 둘러싼 서로 다른 우선순위로 시작한다. 자세한 첫 풍경과 저장·진입 경계는 [큰비 도입 설계](CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md)를 따른다. 1장의 기존 완료 및 자유 의뢰는 보존하며, 큰비 도입 런타임과 2장 표지는 구현됐으며, 이후 회의소·끝마을과 세 갈래 후속 플레이는 미구현이다.
+**2026-10-29 승인:** 1장 세 구역과 여관 방 결말 이후, 소년이 자기 방에 머문 직후 이례적인 큰비가 한 차례 내린다. 비가 그친 뒤 **길목→끝마을 / 장터→회의소 / 장인골→학술탑**에 같은 사건의 다른 영향이 나타나고 세 갈래를 자유롭게 다시 방문한다. **북쪽 숲은 필수 연결에서 제외**한다. 회의소의 첫 회의는 길 보수·수로 점검·안전 대비를 둘러싼 서로 다른 우선순위로 시작한다. 자세한 첫 풍경과 저장·진입 경계는 [큰비 도입 설계](reference/CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md)를 따른다. 1장의 기존 완료 및 자유 의뢰는 보존하며, 큰비 도입 런타임과 2장 표지는 구현됐으며, 이후 회의소·끝마을과 세 갈래 후속 플레이는 미구현이다.
 
 이 아래는 **그 밖의 2026-10-04 당시 검토안**이다.
 
-기존 [2장 초안](TIER2-CONCEPT-DRAFT-v0.1.md)의 ‘익숙한 내용어를 재사용하며 복잡한 말을 앞에서부터 이해하고 갱신한다’는 방향을 보존한다. 다만 학술탑을 2장 한정 필수 지역으로, 북쪽 숲을 필수 예습 과정으로 취급하지 않는다.
+기존 [2장 초안](archive/TIER2-CONCEPT-DRAFT-v0.1.md)의 ‘익숙한 내용어를 재사용하며 복잡한 말을 앞에서부터 이해하고 갱신한다’는 방향을 보존한다. 다만 학술탑을 2장 한정 필수 지역으로, 북쪽 숲을 필수 예습 과정으로 취급하지 않는다.
 
 2026-10-04 검토에서 나온 다음 구성은 **검토안이며 확정된 스토리나 구현 사양이 아니다.**
 
@@ -145,15 +145,15 @@ F1~F8은 ‘숲과 처음 친해지는 묶음’으로 보존한다. 후속 묶�
 
 | 범위 | 역할·이야기 | 상세 사양·구현 |
 |---|---|---|
-| 세계·1장 | [세계](WORLD-v0.6.md), [1장 흐름](TIER1-STORYLINE-v0.1.md), [1장 결말](CHAPTER1-FINALE-DESIGN-v0.1.md) | [여정 시스템](STORY-JOURNEY-SYSTEM-v0.1.md), [상황판](DEVELOPMENT-STATUS.md) |
-| 길목 | [G1](GATE-TOWN-G1-DESIGN-v0.1.md), [G2](GATE-TOWN-G2-DESIGN-v0.1.md), [G3](GATE-TOWN-G3-DESIGN-v0.1.md) | [G4~G7](GATE-TOWN-G4-G7-DESIGN-v0.1.md) |
-| 장인골 | [장인골 설계](WORKSHOP-DESIGN-v0.1.md) | [상황판의 W1~W7](DEVELOPMENT-STATUS.md), `src/workshop*-content.js`·런타임 |
-| 장터 | [장터 설계](MARKET-DESIGN-v0.1.md) | [M1~M8](MARKET-STAGES-M1-M8-DESIGN-v0.1.md), [후반 구현](MARKET-M5-M8-IMPLEMENTATION-v0.1.md) |
-| 방·여관 | [여관 설계](INN-HUB-DESIGN-v0.2.md) | `src/world-inn-runtime.js`, `src/inn-keepsakes-runtime.js`, [게시판](QUEST-BOARD-DESIGN-v0.2.md) |
-| 북쪽 숲 | [상설 역할·첫 묶음](NORTH-FOREST-QUEST-EXPANSION-v0.1.md), [이야기](NORTH-FOREST-STORY-v0.1.md) | [F2~F8 사양](NORTH-FOREST-STAGES-F2-F8-SPEC-v0.1.md) |
-| 학술탑 | [후보·선수 관계](ACADEMIC-TOWER-CANDIDATE-CURRICULUM-v0.1.md), [첫 방문 이야기](ACADEMIC-TOWER-OPENING-STORY-v0.1.md) | [첫 연구 묶음](ACADEMIC-TOWER-FIRST-RESEARCH-BUNDLE-v0.1.md), [구현 기록·최신 상태](ACADEMIC-TOWER-SLICE-A-IMPLEMENTATION-v0.1.md) |
-| 후속 본편 | [2장 초안](TIER2-CONCEPT-DRAFT-v0.1.md), [큰비 도입·세 갈래 첫 풍경](CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md), [끝마을 컨셉](END-VILLAGE-CONCEPT-STORY-v0.1.md) | 회의소·끝마을의 플레이 상세 사양과 구현은 아직 없다. |
-| 기록·공통 UX | [단어장](WORD-BOOK-DESIGN-v0.1.md), [단어장 시각 설계](WORD-BOOK-VISUAL-REDESIGN-v0.2.md) | [디자인 원칙](DESIGN-PRINCIPLES-v0.2.md), [개발 표준](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md) |
+| 세계·1장 | [세계](WORLD-v0.6.md), [1장 흐름](reference/TIER1-STORYLINE-v0.1.md), [1장 결말](reference/CHAPTER1-FINALE-DESIGN-v0.1.md) | [여정 시스템](STORY-JOURNEY-SYSTEM-v0.1.md), [상황판](DEVELOPMENT-STATUS.md) |
+| 길목 | [G1](reference/GATE-TOWN-G1-DESIGN-v0.1.md), [G2](reference/GATE-TOWN-G2-DESIGN-v0.1.md), [G3](reference/GATE-TOWN-G3-DESIGN-v0.1.md) | [G4~G7](reference/GATE-TOWN-G4-G7-DESIGN-v0.1.md) |
+| 장인골 | [장인골 설계](reference/WORKSHOP-DESIGN-v0.1.md) | [상황판의 W1~W7](DEVELOPMENT-STATUS.md), `src/workshop*-content.js`·런타임 |
+| 장터 | [장터 설계](reference/MARKET-DESIGN-v0.1.md) | [M1~M8](reference/MARKET-STAGES-M1-M8-DESIGN-v0.1.md), [후반 구현](archive/MARKET-M5-M8-IMPLEMENTATION-v0.1.md) |
+| 방·여관 | [여관 설계](reference/INN-HUB-DESIGN-v0.2.md) | `src/world-inn-runtime.js`, `src/inn-keepsakes-runtime.js`, [게시판](reference/QUEST-BOARD-DESIGN-v0.2.md) |
+| 북쪽 숲 | [상설 역할·첫 묶음](reference/NORTH-FOREST-QUEST-EXPANSION-v0.1.md), [이야기](reference/NORTH-FOREST-STORY-v0.1.md) | [F2~F8 사양](reference/NORTH-FOREST-STAGES-F2-F8-SPEC-v0.1.md) |
+| 학술탑 | [후보·선수 관계](ACADEMIC-TOWER-CANDIDATE-CURRICULUM-v0.1.md), [첫 방문 이야기](reference/ACADEMIC-TOWER-OPENING-STORY-v0.1.md) | [첫 연구 묶음](reference/ACADEMIC-TOWER-FIRST-RESEARCH-BUNDLE-v0.1.md), [구현 기록·최신 상태](archive/ACADEMIC-TOWER-SLICE-A-IMPLEMENTATION-v0.1.md) |
+| 후속 본편 | [2장 초안](archive/TIER2-CONCEPT-DRAFT-v0.1.md), [큰비 도입·세 갈래 첫 풍경](reference/CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md), [끝마을 컨셉](END-VILLAGE-CONCEPT-STORY-v0.1.md) | 회의소·끝마을의 플레이 상세 사양과 구현은 아직 없다. |
+| 기록·공통 UX | [단어장](reference/WORD-BOOK-DESIGN-v0.1.md), [단어장 시각 설계](reference/WORD-BOOK-VISUAL-REDESIGN-v0.2.md) | [디자인 원칙](DESIGN-PRINCIPLES-v0.2.md), [개발 표준](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md) |
 
 ## 10. 갱신 규칙
 

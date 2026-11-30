@@ -2,7 +2,7 @@
 
 분석 기준: `main@fb0c63cd4ebfa428e86a54d1d76263e1553f657c`. 열람일은 2026-11-13(Asia/Taipei)이며 정확한 열람 시각은 기록하지 않았다. 이 보고서는 분석 결과만 제안한다. 실행 코드·정식 사전·UI·저장·게임 진행은 변경하지 않는다.
 
-[기획](MY-TEXT-READER-PLAN-v0.1.md) · [시험 참고](READER-CNA-ANALYSIS-REFERENCE-2026-11-13.md) · [결과 JSON](../data/reader-cna-eval-results-v0.1.json) · [오프라인 시험 코드](../tools/reader-cna-eval.py)
+[기획](MY-TEXT-READER-PLAN-v0.1.md) · [시험 참고](reference/READER-CNA-ANALYSIS-REFERENCE-2026-11-13.md) · [결과 JSON](../data/reader-cna-eval-results-v0.1.json) · [오프라인 시험 코드](../tools/reader-cna-eval.py)
 
 ## 1. 핵심 판단
 

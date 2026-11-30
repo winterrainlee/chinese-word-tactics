@@ -101,7 +101,7 @@ try:
                 # 2. Seed realistic partial campaign progress (completed through gate-stage-1 + Academic Tower 01 completed, 02 unlocked)
                 page.evaluate('''() => {
                     const progress = JourneyProgress.normalize({
-                        seenStories: ['prologue-departure', 'prologue-forest-voices', 'academic-tower-arrival', 'academic-tower-turn-intro', 'academic-tower-turn-after-que'],
+                        seenStories: ['prologue-departure', 'prologue-forest-voices', 'academic-tower-enter'],
                         completedStages: ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5', 'gate-stage-1', 'academic-tower-turn-01-que'],
                         completedMilestones: ['academic-tower-entered'],
                         lastLocation: { view: 'world' }

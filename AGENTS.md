@@ -1,8 +1,18 @@
 # AGENTS.md
 
-> **현재 문서 진입점 (2026-11-02):** [개발 상황판](docs/DEVELOPMENT-STATUS.md) 상단과 [문서 색인](docs/README.md)을 먼저 확인한다. 오래된 초안의 '미구현·승인 전' 문구는 현재 제품 상태로 사용하지 않는다. 정식 본편과 독립 시험판, 자동검사·Pages·실기기 검수를 구분한다.
+> **현재 문서 진입점 (2026-11-30):** [개발 상황판](docs/DEVELOPMENT-STATUS.md) · [학습 개편 진행 로그](docs/learning-audit-2026-11/05-PROGRESS-LOG.md) · [아키텍처 결정표(ADR-01~07)](docs/learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md) · [문서 색인](docs/README.md)을 먼저 확인한다.
+>
+> **문서 3계층 운영 원칙:** `docs/` 루트와 `docs/learning-audit-2026-11/`이 현행 기준이다. `docs/reference/`는 이미 완성된 본편 구역의 확정 스펙(수정 시 참조), `docs/archive/`는 대체된 구버전·폐기 초안·과거 로그(새 설계 근거로 사용 금지)다. 정식 본편과 독립 시험판, 자동검사·Pages·실기기 검수를 구분한다.
 
 이 저장소는 번체 중국어 단어 전술게임 `chinese-word-tactics`의 독립 개발 저장소다.
+
+## 현재 학습 개편 기준 (2026-11-30 · ADR-01~07)
+
+- 2장·학술탑·단어장·읽기 연습의 개편은 [아키텍처 결정표(ADR-01~07)](docs/learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md)와 [진행 로그](docs/learning-audit-2026-11/05-PROGRESS-LOG.md)를 최우선 기준으로 따른다.
+- **난이도·조작 기준:** 주변 문장은 **B2 후반** 수준(40~90자 복문 중심)으로 유지하고, 한국어 라벨·조사표 우회 대신 중국어 중심 3대 조작(전방 예측 · 최소 대조 · 원문 직접 지목)과 미니멀 표지판 심상 SVG(`src/flow-signs.js`)를 사용한다.
+- **스포일러·메타 문구 금지:** 적용 문항 질문·힌트에 답을 좁히는 스포일러나 기능 설명 메타 문구를 넣지 않는다.
+- **Step 1~2 완료, 다음은 Step 3:** `tower-reading-v03-pilot/`(Step 1)과 단어장 「혼동 비교」 + `읽기 연습` 서랍 연동(Step 2)은 실기기 확인 완료. Step 3(2장 회의소 01·끝마을 01 개편) 착수 시 [Phase 2 감사](docs/learning-audit-2026-11/02-CHAPTER2-COUNCIL-BORDER-AUDIT.md)를 먼저 확인한다.
+- **보존 계약:** `index.html`의 `<meta name="cwt-build" content="2026-11-02-inn-interaction-c-v1">`는 공개 검증(`tests/smoke_inn_public.py`)과 묶여 있으므로 별도 합의 없이 바꾸지 않는다. 수정한 JS/CSS의 `?v=` 쿼리는 반드시 올려 Safari 캐시를 무효화한다. `inn-layer-test/`는 본편 `src/inn-lobby-runtime.js`가 직접 참조하는 자산 경로이므로 함부로 삭제·이동하지 않는다.
 
 ## 월드맵 내부 공간 데이터 계약 (G2)
 
@@ -19,19 +29,19 @@
 - 04A의 D 발견은 실제 `progress`가 입구 발견이나 완료를 뒷받침할 때에만 소년의 정보로 돌려줘. 2장의 짐수레 제한은 `planningRule`의 `active:false` 조건으로 유지해.
 - G3 JSON이 불러와지지 않아도 기존 게임 화면과 이동은 정상 작동해야 해. 미등록 북쪽 숲에는 실제 지도 좌표를 임의로 추가하지 않아.
 
-## 2장 첫 플레이 설계·구현의 경계 (2026-11-02)
+## 2장 설계·구현의 경계
 
-- 확정 이야기는 [2장 스토리라인](docs/CHAPTER2-STORYLINE-v0.1.md), 구체적인 **첫 플레이 제안**은 [G0–G2 상세 설계](docs/CHAPTER2-FIRST-PLAY-SLICE-v0.1.md)를 읽어. 새 story/stage ID·대사·목표어는 아직 코드나 확정 설정이 아니야.
+- 확정 이야기는 [2장 스토리라인](docs/CHAPTER2-STORYLINE-v0.1.md), P1/P2 현행 사양은 [첫 플레이 설계](docs/CHAPTER2-FIRST-PLAY-SLICE-v0.1.md), P2 개편 방향은 [Phase 2 감사](docs/learning-audit-2026-11/02-CHAPTER2-COUNCIL-BORDER-AUDIT.md)를 읽는다.
 - 회의소·끝마을의 방문 순서는 자유야. 길목·장터·장인골의 선택형 첫 풍경 세 개를 다 완료해야 열리는 숨은 잠금을 만들지 않아.
 - 주민 주장·공고·소년의 직접 관찰·세계 사건을 구별해. 근거 없는 도로 edge·다리 파손·피해 좌표·04A D의 제작 목적을 확정하지 않아.
-- 첫 회의는 현장 확인·임시 조치까지만, 끝마을은 도달 가능하되 일부 **외부 구간의 무거운 수레 제한**이라는 범위까지만. 실제 통행 엔진과 후속 합동 회의는 별도 상세화가 필요해.
+- 첫 회의는 현장 확인·임시 조치까지만, 끝마을은 도달 가능하되 일부 **외부 구간의 무거운 수레 제한**이라는 범위까지만. 실제 통행 엔진과 후속 합동 회의(P3)는 별도 상세화가 필요해.
 
-## 2장 P1 선택형 첫 풍경 구현 계약 (2026-11-02)
+## 2장 P1 선택형 첫 풍경 구현 계약
 
-- 이미 본편에 구현된 2장 첫 풍경은 `chapter2-gate-first-look`, `chapter2-market-first-look`, `chapter2-workshop-first-look`야. **각각 선택형 네 장면 이야기**이고 회의소/끝마을 해금 선행 조건이 아니야.
+- 본편에 구현된 2장 첫 풍경은 `chapter2-gate-first-look`, `chapter2-market-first-look`, `chapter2-workshop-first-look`야. **각각 선택형 네 장면 이야기**이고 회의소/끝마을 해금 선행 조건이 아니야.
 - `Chapter2FirstLook`는 기존 월드 장소 정보 시트에만 별도 버튼을 제공해. 1장의 '다시 연습하기', 기존 그림·마커·C08·학술탑·저장을 바꾸지 않아.
 - `optionalFirstLook`를 일반 Continue 추천 대상에서 제외해. 첫 열람을 중단한 경우에만 기존 이야기 재개를 허용하고, 다시 보기는 영구 완료를 덮어쓰지 않아.
-- 신규 중국어 이야기는 `src/story-pronunciation-content.js`의 범위별 주음과 함께 유지해. P2의 회의록·통행 조사표는 별도 플레이야. 실제 계약은 첫 플레이 설계 §11을 본다.
+- 신규 중국어 이야기는 `src/story-pronunciation-content.js`의 범위별 주음과 함께 유지해. P2(`council-stage-01-minutes`, `border-stage-01-notice`)의 기존 저장·완료 호환은 개편 시에도 보존해.
 
 ## 제품 목표
 
@@ -65,12 +75,11 @@
 
 ## 변경 방식
 
-- 전체 디자인 변경은 `docs/DESIGN-PRINCIPLES-v0.3.md`에서 시작한다. 랜딩·지도·방을 학습 화면에 종속시키지 않고, 공통 조작 계약과 장소별 개성을 구분한다. v0.2의 상세 전술·단어장 계약과 지역별 가이드는 보존한다.
-- `docs/DESIGN-AUDIT-v0.1.md`의 확인 사실·검증 대기·제안을 구분한다. 수집기의 작은 DOM 경계만으로 터치 위반을 단정하지 말고 label·가상 요소·겹침을 확인한다.
-
+- 전체 디자인 변경은 `docs/DESIGN-PRINCIPLES-v0.3.md`에서 시작한다. 랜딩·지도·방을 학습 화면에 종속시키지 않고, 공통 조작 계약과 장소별 개성을 구분한다. `docs/DESIGN-PRINCIPLES-v0.2.md`의 상세 전술·단어장 계약과 지역별 가이드는 보존한다.
+- 과거 감사 기록(`docs/archive/DESIGN-AUDIT-v0.1.md`)의 확인 사실·검증 대기·제안을 구분한다. 수집기의 작은 DOM 경계만으로 터치 위반을 단정하지 말고 label·가상 요소·겹침을 확인한다.
 - 신규 지역·스테이지·자유 의뢰는 `docs/REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md`의 게이트, 사양 템플릿, Definition of Ready/Done을 따른다.
-- 기믹 선택·재사용·공통화 판단은 `docs/REUSABLE-MECHANICS-v0.2.md`를 따른다. C(공용)·R(지역 공통)·S(전용)·P(미구현)를 구별하고 이 상태를 G4/G5/G6 검증 수준과 혼동하지 않는다. `v0.1`은 이력으로 보존한다.
-- 학술탑 학습 목표·표지어 선정·공통 의미 행동 및 03 시리즈 개편은 `docs/ACADEMIC-TOWER-READING-DESIGN-v0.1.md`를 우선한다. P0 문서 정립 후 [P1 독립 시험판](docs/ACADEMIC-TOWER-READING-P1-TEST-v0.1.md)을 본편과 분리해 구현했다. 본편 통합 및 검수는 아직 별도다. 강제 표지어마다 멈춤·일괄 UI 통합·기존 완료 및 해금 변경을 피한다.
+- 기믹 선택·재사용·공통화 판단은 `docs/REUSABLE-MECHANICS-v0.2.md`를 따른다. C(공용)·R(지역 공통)·S(전용)·P(미구현)를 구별하고 이 상태를 G4/G5/G6 검증 수준과 혼동하지 않는다. `v0.1`은 `docs/archive/`에 보존한다.
+- 학술탑 개편은 `docs/learning-audit-2026-11/01B-ACADEMIC-TOWER-BLUEPRINT.md`, `docs/learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md`, `docs/ACADEMIC-TOWER-READING-DESIGN-v0.1.md`를 함께 따르며, 구 P1 독립 시험판(`tower-reading-p1-test/`, `docs/archive/ACADEMIC-TOWER-READING-P1-TEST-v0.1.md`)과 기존 완료·해금을 임의로 훼손하지 않는다.
 - 학술탑 신규 스테이지·연구는 `docs/ACADEMIC-TOWER-UI-GUIDE-v0.1.md`의 원본/작업 영역 위계와 연구실 공간 디자인을 기본 계약으로 재사용한다.
 - 기능을 장기 작업 브랜치에 묵히기보다 `main`에 작게 완결된 단위로 빠르게 반영한다.
 - `main` 반영 → GitHub Pages 배포 → iPhone 13 mini Safari 실기기 확인 → 즉시 수정의 짧은 주기를 우선한다.

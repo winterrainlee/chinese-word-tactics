@@ -4,7 +4,7 @@
 
 새 배경·기물·인물을 **같은 세계에 놓인 그림처럼** 제작하기 위한 기준이다. C는 그림책형 레트로 RPG 화풍이다. 기존 본편 그림을 일괄 교체하는 지시가 아니며, 이번 문서 작성에서는 실행 코드나 자산을 변경하지 않는다.
 
-상위 기준은 [디자인 원칙 v0.3](DESIGN-PRINCIPLES-v0.3.md)이다. 장소의 생활감과 상호작용을 우선한다. 공간 좌표의 의미는 [월드 공간 데이터 설계](WORLD-SPATIAL-DATA-DESIGN-v0.1.md), 현재 로비의 구현·검증 이력은 [레이어 시험 기록](INN-LOBBY-LAYERS-TEST-v0.1.md)을 따른다. 기존 [북쪽 숲 SVG 가이드](NORTH-FOREST-OBJECT-ART-GUIDE-v0.1.md)와 [아이콘 가이드](ICON-ASSETS-v0.1.md)는 해당 용도에서 유지한다.
+상위 기준은 [디자인 원칙 v0.3](DESIGN-PRINCIPLES-v0.3.md)이다. 장소의 생활감과 상호작용을 우선한다. 공간 좌표의 의미는 [월드 공간 데이터 설계](WORLD-SPATIAL-DATA-DESIGN-v0.1.md), 현재 로비의 구현·검증 이력은 [레이어 시험 기록](archive/INN-LOBBY-LAYERS-TEST-v0.1.md)을 따른다. 기존 [북쪽 숲 SVG 가이드](reference/NORTH-FOREST-OBJECT-ART-GUIDE-v0.1.md)와 [아이콘 가이드](reference/ICON-ASSETS-v0.1.md)는 해당 용도에서 유지한다.
 
 ## 1. 기준 그림과 우선순위
 

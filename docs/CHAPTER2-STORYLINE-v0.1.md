@@ -9,7 +9,7 @@
 작성일: 2026-10-31 (Asia/Taipei)  
 상태: **2장 이야기의 큰 흐름 정리**. 사건·결말의 방향은 2026-10-31까지의 사용자 논의를 따르며, 아래 장면의 세부 연출은 이야기 초안이다. **스테이지 수·학습 목표어·조작·대사 원고·저장 및 해금 조건은 확정하지 않는다. 이 문서만으로 구현하지 않는다.**
 
-관련 기준: [전체 콘텐츠 구조](GAME-CONTENT-FRAMEWORK-v0.1.md) · [여정과 분기 §16](STORY-JOURNEY-SYSTEM-v0.1.md) · [2장 큰비 도입](CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md) · [2장 학습 방향](TIER2-CONCEPT-DRAFT-v0.1.md) · [끝마을 기존 컨셉](END-VILLAGE-CONCEPT-STORY-v0.1.md) · [물길마을 세계](WORLD-v0.6.md)
+관련 기준: [전체 콘텐츠 구조](GAME-CONTENT-FRAMEWORK-v0.1.md) · [여정과 분기 §16](STORY-JOURNEY-SYSTEM-v0.1.md) · [2장 큰비 도입](reference/CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md) · [2장 학습 방향](archive/TIER2-CONCEPT-DRAFT-v0.1.md) · [끝마을 기존 컨셉](END-VILLAGE-CONCEPT-STORY-v0.1.md) · [물길마을 세계](WORLD-v0.6.md)
 
 ## 1. 이 장의 이야기
 

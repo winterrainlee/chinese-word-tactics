@@ -1,113 +1,101 @@
 # 문서 색인
 
-> **현행 읽기 순서(2026-11-02):** [개발 상황판 상단](DEVELOPMENT-STATUS.md) → [전체 콘텐츠 구조](GAME-CONTENT-FRAMEWORK-v0.1.md) → [스토리·해금 계약](STORY-JOURNEY-SYSTEM-v0.1.md) → 지역별 최신 구현 기록. 예전 G2 초안·비교판·작업 계획에 적힌 미구현/승인 대기는 당시 이력으로 읽어.
-
-**현재:** C 여관과 하단 탐색 UI는 본편 통합·사용자 검수 완료, 03B도 G6 완료, 04A는 구현·배포됐으나 별도 iPhone G6는 미확인. 2장은 큰비 도입과 **세 갈래 선택형 첫 풍경 P1까지 구현·브랜치 검사**됐어. 회의소·끝마을 P2는 2026-11-03 구현했고 실기기 검수 대기 중이야. 월드 G1 읽기 전용 격자·G2 근거 있는 세계 목록에 더해 **G3 지도·이야기·의뢰의 읽기 전용 연결까지 구현**했어. 실제 지형/도로 판정은 미확정이야. [정합성 감사 기록](DOCUMENTATION-AUDIT-2026-11-02.md)을 참고해.
-
-먼저 [게임 전체 구조와 콘텐츠 설계 기준](GAME-CONTENT-FRAMEWORK-v0.1.md)을 읽는다. 본편과 상설 콘텐츠의 역할, 실제 학습 필요를 배치하는 기준, 지역별 문서 연결을 관리한다. 구현·검수 현황은 개발 상황판에서 별도로 확인한다.
-
-`chinese-word-tactics`의 기획·디자인·개발 운영 문서를 모아둔다.
-
-- [학술탑 재구축 구현 기록](ACADEMIC-TOWER-REBUILD-IMPLEMENTATION-v0.1.md) — R0~R5의 G2, 저장 호환, 자동검사와 실기기 승인 구분.
-
-## 핵심 기획
-
-- [학술탑 의미 방향 P1 — 03 시리즈 독립 시험판](ACADEMIC-TOWER-READING-P1-TEST-v0.1.md) — 03A·03B·03C의 무채점 관찰·실험 11개와 기존 적용 16개, 무강조 연속 독해. 시험판 코드 추가; 본편 통합·실기기 승인 전.
-
-- [학술탑 의미 방향 중심 독해 설계 원칙 v0.1](ACADEMIC-TOWER-READING-DESIGN-v0.1.md) — **2026-11-25 P0 학술탑 상위 학습 설계**. 정방향 독해, 표지어 선정, 세 의미 행동, 03A·03B·03C P1 시험 방향과 전 층 확장/검수 기준. 기존 구현 이력·해금은 유지하며 P1은 아직 미구현.
-
-- [내 글 읽기 — 정방향 읽기 표지어 표시 기획 v0.1](MY-TEXT-READER-PLAN-v0.1.md) — 되돌아 읽지 않도록 돕는 조용한 단색 강조·임시 보관·문맥이 필요한 得의 보류 기준. A1/A2 선별 규칙으로 구현·본편 배포했고 Chromium/WebKit 공개 사이트 검사를 통과했다. [구현·재측정·오픈소스 후속 후보](READER-IMPLEMENTATION-v0.1.md).
-- [내 글 읽기 — CNA 10개 기사 분석 시험 참고 자료 (2026-11-13)](READER-CNA-ANALYSIS-REFERENCE-2026-11-13.md) — 조간 요약 10개+원문 10개, 기사별 URL·가설·A0/A1/A2 비교·오탐/누락 평가·저작권 경계를 정리한다. [URL 목록 JSON](../data/reader-cna-corpus-2026-11-13.json).
-
-- [게임 전체 구조와 콘텐츠 설계 기준 v0.1](GAME-CONTENT-FRAMEWORK-v0.1.md) — 실제 학습 필요, 본편·상설 공간의 역할, 중복·재사용, 신규 콘텐츠 배치와 지역별 문서 연결을 정리한다.
-- [스토리·여정 및 분기·해금 계약 §16](STORY-JOURNEY-SYSTEM-v0.1.md#16-실제-해금과-이야기-분기-계약-2026-10-31) — **현재 공통 기준**. 장소 입장/연구 선수/이야기 경험 분기/큰비 사건/기존 저장 호환의 역할과 정확한 ID, 코드 책임, 회귀 검사를 함께 관리한다.
-- [2장 학습·스토리 초안](TIER2-CONCEPT-DRAFT-v0.1.md) — 학습 방향과 초기 검토안. 현행 서사·순서는 아래 2장 스토리라인이 우선이야.
-- [2장 스토리라인](CHAPTER2-STORYLINE-v0.1.md) — 큰비 이후 회의소·끝마을, 합동 회의·대도시행의 **확정 서사 방향**. 첫 플레이 제안보다 우선해.
-- [2장 첫 플레이 G0–G2 설계 및 P1 구현](CHAPTER2-FIRST-PLAY-SLICE-v0.1.md) — **P1 선택형 첫 풍경 3편 구현·Pages·사용자 검수 완료 보고**, 회의소/끝마을 P2 구현 사양은 §11, 출처 종합 P3는 미구현.
-- [2장 P2 새 세션 인수인계 (2026-11-02)](CHAPTER2-P2-HANDOFF-2026-11-02.md) — 다음 세션의 회의소·끝마을 독립 첫 플레이 목표, 의미 조작, 현재 코드, 저장·해금·모바일 검증, 작업 범위.
-- [2장 공통 큰비 사건과 세 갈래 첫 풍경](CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md) — **2026-10-29 승인 시간선**(1장 직후 큰비), 길목·장터·장인골의 풍경, 첫 회의 안건, 기존 04A·저장과의 충돌 방지. 큰비 도입 및 여정 표지는 구현·배포 완료, 이후 세 갈래 본편은 미구현.
-- [끝마을 컨셉·스토리](END-VILLAGE-CONCEPT-STORY-v0.1.md) — 통행 제한과 바깥세계 인물의 생활 사정. 상세 플레이는 미구현이다.
-
-- [지역·스테이지 개발 표준 v0.1](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md) — 신규 지역과 기존 지역 확장을 `범위·ID → 학습 설계 → 구현 수준 사양 → 작은 수직 slice → 자동검증 → Pages → iPhone 승인`으로 닫는 표준 절차, 사양 템플릿, Definition of Ready/Done
-- [디자인 원칙 v0.3](DESIGN-PRINCIPLES-v0.3.md) — 전체 공통 디자인의 현재 진입점이다. 랜딩·지도·방·읽기·플레이·도구를 동등하게 다루고, 디자인 DNA와 화면 역할별 다양성의 경계를 정한다.
-- [전체 디자인 감사 v0.1](DESIGN-AUDIT-v0.1.md) — 2026-10-06까지의 완료된 개선과 당시 시각 감사 이력. 과거 미완료 문구를 현재 작업 대기열로 쓰지 않아.
-- [경계 표현·여정 번호 추가 감사 v0.1](DESIGN-BORDER-NUMBERING-AUDIT-v0.1.md) — A09·A10 초기 검토와 구현 전 조건의 보존 기록.
-- [디자인 원칙 v0.2](DESIGN-PRINCIPLES-v0.2.md) — 이전 공통 기준과 상세 보충 계약을 보존한다. §5.4의 전술 예산·판 고정·정보 규칙 및 §10의 단어장 기준을 v0.3과 함께 따른다.
-- [전술 스테이지 기본 레이아웃·개별 조정 실행 계획 v0.1](TACTICAL-LAYOUT-REVISION-PLAN-v0.1.md) — 공통 전술 셸, G1·W2·M8 대표 조정, 전 스테이지 확장 순서와 Astra·Sol·Terra·Luna 역할 분배 및 acceptance gate
-- [1.0 사용자 경험 자동 검수 v0.1](UX-AUTOMATED-REVIEW-v0.1.md) — 모바일 플레이의 정보 위계와 전환 흐름을 `UX-01~UX-12`로 검사하는 자동 브라우저·스크린샷 회귀 기준
-- [1.0 UX 자동 검수 첫 기준선](UX-AUTOMATED-REVIEW-BASELINE-2026-09-12.md) — 375×812에서 개선 전 G1·W2·M8의 화면 배분과 전환 위험을 수치·스크린샷 기준으로 기록
-- [1.0 전술 화면·진행 흐름 UX 구현 기록](UX-FLOW-IMPLEMENTATION-2026-09-12.md) — 짧은 목표, 판 바로 아래 피드백, 장터 대상 패널 재배치, 인라인 완료, 완료 복귀, 구역 연속 진행과 이야기 연결 감사의 실제 구현·자동검사 결과
-- [재사용 가능한 게임 규칙·기믹 도감 v0.2](REUSABLE-MECHANICS-v0.2.md) — **현재 기본 색인**. 튜토리얼·G1~G7·W1~W7·M1~M8·F1~F8·학술탑 01~05·03A·03B·여관 방 MVP의 의미 행동, 실제 코드/검사 근거, C/R/S/P 재사용 수준과 종합·저장 경계를 정리한다.
-- [재사용 가능한 게임 규칙·기믹 도감 v0.1](REUSABLE-MECHANICS-v0.1.md) — **변경 없이 보존한 이전 구현 기록**. 초기 전술판과 학술탑 03B까지의 증분 설계·검증 이력을 담는다.
-- [월드 공간 데이터 G0~G3 설계·검증](WORLD-SPATIAL-DATA-DESIGN-v0.1.md) — G1 삽화·격자 후보, G2 출처와 미확정 정보, G3 실제 지도·이야기·의뢰 코드의 공통 읽기 연결. 지리·이동·해금 판정의 변경은 없음.
-- [v0.6 세계 구조 — 물길마을（三溪鎮）](WORLD-v0.6.md) — **현재 세계 구조 기준선**. 숲 뒤 첫 큰 정착지를 물길마을 하나로 통합하고 길목·장인골·장터·회의소·학술탑의 관계를 정의한다.
-- [세계관 및 이름짓기 원칙 v0.1](WORLD-NAMING-PRINCIPLES-v0.1.md) — 중세풍 세계의 최소 설정, 정착지/구역/스테이지 계층, 번체·한국어 작명 기준
-- [한국어 제목 및 시나리오 작성·윤문 가이드 v0.1](KOREAN-TITLE-SCENARIO-GUIDE-v0.1.md) — 구현 초안을 자연스러운 사용자 문구로 다듬는 제목·대사·용어·정답 누설 검수 기준
-- [안티그래비티 콘텐츠 감사 호출 가이드 v0.1](ANTIGRAVITY-COPY-AUDIT-GUIDE-v0.1.md) — headless 권한 거부를 피하는 읽기 전용 증거 전달, 응답 판정, 제안 재검증 절차
-- [물길마을 1차 구역 스토리라인 v0.1](TIER1-STORYLINE-v0.1.md) — 튜토리얼 이후 `세 갈래 길` 도입과 물길마을의 길목·장인골·장터 사건 흐름, 학술탑·회의소·변경 방면 연결. 구역별 최신 전용 설계가 있으면 그 문서를 우선한다.
-- [학술탑 담화 표지 후보·선수 관계 v0.1](ACADEMIC-TOWER-CANDIDATE-CURRICULUM-v0.1.md) — TBCL 4·4*·5급 단어·문법점 전수검토에서 뽑은 후보 221개, 14개 기능군, `然而 / 反而` 중심 선수 사슬과 무제한·무격파 운영 기준
-- [학술탑 재구축 실행 계획 v0.1](ACADEMIC-TOWER-REBUILD-PLAN-v0.1.md) — 01~05·03A의 R0~R5와 저장 호환·검증 기준을 보존한다. 현재 구현·검사 상태는 재구축 구현 기록을 따른다.
-- [학술탑 곁가지 연구 로드맵 v0.1](ACADEMIC-TOWER-SIDE-RESEARCH-ROADMAP-v0.1.md) — 03A·03B·04A의 구현을 확인하고 是·於·此·以 후보로 이어가는 계보. 10월 25일 04A '미구현'은 이력이야.
-- [학술탑 然 재방문 03B 목표 v0.1](ACADEMIC-TOWER-RAN-REVISIT-03B-v0.1.md) — 다섯 표현과 물길마을 향토사 테마를 확정한 상위 목표. 진입·대사·문항의 최신 초안은 다음 상세 문서를 따른다.
-- [학술탑 03B 《옛 지도, 지금의 마을》 상세 설계 v0.1](ACADEMIC-TOWER-RAN-REVISIT-03B-DETAIL-v0.1.md) — **2026-10-27 빌드 v5 (T6 빈칸 드롭다운)**: 03A 결과 뒤 해금, 도시락 방문·중간 이야기 2개, 네 의미 판단, **다섯 빈칸을 탭해 직접 표현 드롭다운에서 고르는 T6**, 저장·재플레이·자동검사·Pages 배포. 2026-10-27 사용자 검수 완료 확인으로 **03B G6 마감**. 다른 학술탑 연구의 실기기 승인은 별도 기록.
-- [학술탑 04A 첫 플레이·화면 UX 검토 v0.1](ACADEMIC-TOWER-ER-04A-FIRST-PLAY-UX-REVIEW-v0.1.md) — 현장형 04A 구현 이전의 첫 플레이 검토 보존본.
-- [학술탑 04A 현장 관찰형 개편 v5 구현·검증 기록](ACADEMIC-TOWER-ER-04A-OBSERVATION-IMPLEMENTATION-2026-10-29.md) — 2026-10-29. T1~T5 그림·관찰·판정·저장 호환·모바일 검증 348개·Pages 배포 성공. 실제 iPhone Safari G6 재검수는 별도.
-- [학술탑 04A 현장 관찰형 T1~T5 UX 보강 검토 v0.1](ACADEMIC-TOWER-ER-04A-FIELD-OBSERVATION-UX-REVIEW-v0.1.md) — 당시 사용자 피드백을 분석한 구현 전 기록. T1~T5 개선은 이미 배포됨.
-- [학술탑 04A 《비가 그친 물길》 구현·배포 기록 (2026-10-29)](ACADEMIC-TOWER-ER-04A-IMPLEMENTATION-2026-10-29.md) — **G0~G5 완료, G6 iPhone Safari 사용자 검수 대기**. 사용자 승인 모바일 배치·T1~T5·03B 친근한 인사/첫 조사 선택 결과·독립 저장/백업·344개 단위검사·4개 모바일 크기·Pages 성공 실행을 정리했다.
-- [학술탑 04A G2 통합 검토안 v0.2](ACADEMIC-TOWER-ER-04A-G2-INTEGRATED-REVIEW-v0.2.md) — 현재 구현 전의 검토안 보존본. 최신 실행 사양으로 취급하지 않아.
-- [학술탑 04A 《비가 그친 물길》 G2 현장 조사 설계 검토 초안 v0.1](ACADEMIC-TOWER-ER-04A-G2-RAIN-FIELDWORK-DRAFT-v0.1.md) — 2026-10-29 구현 전 초안. 실제 T1~T5는 현장 관찰 구현 기록을 우선해.
-- [학술탑 04A · 비가 그친 물길 현장 조사 이야기 초안](ACADEMIC-TOWER-ER-04A-RAIN-FIELDWORK-DRAFT-v0.1.md) — **2026-10-27 신규 후보·미확정**. 평소와 다른 큰비 뒤, 탑 밖 우연한 만남 → 상류 관측 → **설계도에 없는 인공수로 샛구멍 D** 발견 → 이유·행선지는 유보하고 다음 질문 선정.
-- [물길마을 수계·수문 지리 보강 초안](THREE-STREAMS-WATERWAYS-GEOGRAPHY-DRAFT-v0.1.md) — **확정된 WORLD-v0.6과 구분되는 후보**. 세 자연 물줄기와 인공 수로를 구별하고 학술탑~장인골 관측 A/B/C·추가 분기 D를 제안한다. 사람 손으로 파인 통로의 목적·종착지는 미확정.
-- [학술탑 而 곁가지 이야기 v0.1](ACADEMIC-TOWER-ER-SIDE-STORY-v0.1.md) — 「여백에 남은 길」은 10월 6일 승인된 **기존 보존안**이며, 현장 조사 새 후보가 승인되기 전까지 자동 대체하지 않는다.
-- [학술탑 而 곁가지 기믹 설계안 v0.1](ACADEMIC-TOWER-ER-SIDE-STAGES-v0.1.md) — 처음 일곱 단계의 보존안. 현재 04A는 별도 T1~T5 현장 관찰형으로 구현됐어.
-- [학술탑 첫 연구 묶음 `방향이 바뀌는 문장` v0.1](ACADEMIC-TOWER-FIRST-RESEARCH-BUNDLE-v0.1.md) — 본선 01~05의 독해·복원·전달 판단, 03A 선택 연구의 발견·적용·늦은 방문 상세 사양, 저장·오답 복구·모바일 검수 기준을 정리한다.
-- [학술탑 시작 이야기 `기록이 가리킨 방향` v0.1](ACADEMIC-TOWER-OPENING-STORY-v0.1.md) — 문지기에게 막힌 소년을 수로 기록 연구원이 공방 수리패를 근거로 자기 연구실에 들이는 첫 방문, W7 명판과 길목의 빛, 6개 이야기 ID와 한중 대사, 표식 연구의 장기 서사축
-- [학술탑 전용 UI와 01·04 MVP](ACADEMIC-TOWER-UI-MVP-v0.1.md) — 원문·메모·관계 직접 조작 원칙과 제한 구현 범위, 사용자 플레이 후 확장 조건을 정리한다.
-- [학술탑 원문 작업대 확장](ACADEMIC-TOWER-UI-EXPANSION-v0.1.md) — 02·03·05 UI 확장과 03A 선택 연구 구현, 저장·늦은 방문·회귀 검수 기준.
-- [학술탑 구현 기록 v0.1](ACADEMIC-TOWER-SLICE-A-IMPLEMENTATION-v0.1.md) — 초기 Slice A 이력과 2026-10-04 본선 01~05 개정 상태, 저장·재플레이·재진입 경계, 자동검사와 사용자 기기 검수 항목을 기록한다.
-- [물길마을 1장 결말 설계 v0.1](CHAPTER1-FINALE-DESIGN-v0.1.md) — **현재 1장 합류 기준선**. 세 구역 완료 순서와 무관한 결말, 세 core 뒤 여관 장소 문구 변화, 시간 점프 없는 여관 합류·방 결말·첫 자유 의뢰 연결을 정한다.
-- [장터 1차 묶음 설계 v0.1](MARKET-DESIGN-v0.1.md) — **장터 상위 설계 기준선**. 생활 물류, 필요·수량·교환·구매·선택·분배의 학습 흐름과 M4 여관 해금, 회의소와의 역할 분리를 정한다.
-- [장터 M1~M8 상세 설계 v0.1](MARKET-STAGES-M1-M8-DESIGN-v0.1.md) — **장터 전체 구현 기준선**. 작은 격자+상황 패널, 각 판의 맵·수량·행동·판정·피드백·저장 규칙과 `inn-unlocked / market-core`를 정한다.
-- [장터 M1~M3 구현 기록 v0.1](MARKET-M1-M3-IMPLEMENTATION-v0.1.md) — 프롤로그의 중년 행상 아주머니와 M1에서 직접 재회하고, `需求 / 足夠 / 不足` → `數量 / 剩下` → `交換 / 獲得`으로 이어지는 실제 자원 런타임과 저장 호환을 기록한다.
-- [장터 M4 구현 기록 v0.1](MARKET-M4-IMPLEMENTATION-v0.1.md) — `買 / 賣 / 價格`, 판 내부 돈, 원자적 구매, `inn-unlocked` 저장과 장터 옆 `客棧` 하위 표식 구현 기준
-- [장터 M5~M8 구현 기록 v0.1](MARKET-M5-M8-IMPLEMENTATION-v0.1.md) — `價值 / 選擇` → `放棄` → `分配 / 補充` → 종합 흐름, M5·M6 최초 선택 저장, 6열 후반판과 M8 `market-core` 구현 기준
-- [물길마을 여관 거점 설계 v0.2](INN-HUB-DESIGN-v0.2.md) — 생활어와 공간 관계의 상위 설계. C 로비·방 이동, 하단 조사·탐색 UI는 이미 구현됐어.
-- [여관 C 본편 통합 이력](INN-C-INTEGRATION-v0.1.md) — 실제 진행 상태, 두 공간·레이어, 저장·모바일 검사 및 이후 C 탐색 UI.
-- [C 화풍 제작 가이드](C-STYLE-ASSET-GUIDE-v0.1.md) — 새 공간·기물·인물의 참조 이미지와 광원·좌표·합성 규칙.
-- [물길마을 여관 거점 설계 v0.1](INN-HUB-DESIGN-v0.1.md) — 이전 여관 MVP 기준선 보존본. 방 안 사물 직접 상호작용과 생활어 루틴의 초기 설계
-- [물길마을 의뢰 게시판 설계 v0.2](QUEST-BOARD-DESIGN-v0.2.md) — **현재 의뢰 기준선**. 1장 결말 뒤 여관 주인의 첫 직접 부탁 → 수행·보고 → 게시판 설치 순서와 상태 기반 갱신 원칙을 정한다.
-- [북쪽 숲 자유 의뢰 확장 v0.1](NORTH-FOREST-QUEST-EXPANSION-v0.1.md) — **현재 북쪽 숲 구현 현황 기준선**. F1~F8, 다섯 의뢰, 실제 해금 순서, `north-forest-familiar`, 자동검사와 실기기 승인 결과를 기록한다.
-- [북쪽 숲 F2~F8 구현 수준 사양 v0.1](NORTH-FOREST-STAGES-F2-F8-SPEC-v0.1.md) — 표식·특징 비교·재료·흔적·안전 경로 판의 확정 데이터와 판정, 모바일 acceptance 기준
-- [북쪽 숲 자유 의뢰 스토리 v0.1](NORTH-FOREST-STORY-v0.1.md) — 채집인·장인·장터를 잇는 F1~F8 이야기와 물길마을 주변 생활권의 결말 기준
-- [북쪽 숲 오브젝트 아트 가이드 v0.1](NORTH-FOREST-OBJECT-ART-GUIDE-v0.1.md) — 구현된 SVG 21종의 판별 정보, 모바일 표현과 실기기 검수 기준
-- [물길마을 의뢰 게시판 설계 v0.1](QUEST-BOARD-DESIGN-v0.1.md) — 이전 게시판 설계 보존본. 세 구역 완료 즉시 이미 여러 사람이 소년을 찾는다는 가정은 v0.2에서 폐기했다.
-- [스토리 모드와 여정 시스템 v0.1](STORY-JOURNEY-SYSTEM-v0.1.md) — `월드맵 / 여정 / 단어장` 구조, story/stage/sequence, 튜토리얼의 프롤로그 편입과 다시 보기/다시 플레이 기준
-- [v0.6 스토리·여정 구현 기획](V0.6-STORY-JOURNEY-IMPLEMENTATION-PLAN.md) — 현재 코드에 storyView·journeyView·진행 저장·기존 튜토리얼 호환을 연결하는 구현 순서와 `소년 → 용사 → 대용사` 성장 기준
-- [길목 G1 `관문 안의 길표지` 설계 v0.1](GATE-TOWN-G1-DESIGN-v0.1.md) — 물길마을 관문 구역의 `進入 / 退出`, 길표지 살펴보기, 전후 이야기와 판정 규칙
-- [길목 G2 `종소리가 닿는 곳` 설계 v0.1](GATE-TOWN-G2-DESIGN-v0.1.md) — `距離 / 範圍`, 종소리 경계 탐색과 범위 공개 규칙
-- [길목 G3 `두 갈래 길` 설계 v0.1](GATE-TOWN-G3-DESIGN-v0.1.md) — `路線 / 經由`, 좌우 경로·초소 경유와 `通行牌` 이야기 흔적
-- [길목 G4~G7 통합 설계 v0.1](GATE-TOWN-G4-G7-DESIGN-v0.1.md) — 짐수레 사건으로 이어지는 `位置 / 周圍 / 障礙` → `移動 / 前進 / 後退` → `跟隨 / 帶領` → 종합 흐름
-- [월드맵 v0.5](WORLD-v0.5.md) — **이전 구현 기준선 보존본**. 길목·장인골·장터를 독립 지역으로 보던 구조이며 새 세계관 판단에는 `WORLD-v0.6.md`를 우선한다.
-- [v0.6 실행 계획과 검증](V0.6-EXECUTION-PLAN.md) — 구현 내역, 파일 책임과 자동 검사/실기기 검증 경계
-- [개발 상황판](DEVELOPMENT-STATUS.md) — 기획 / 구현 / 실기기 검수 상태와 다음 개발 순서
-
-## 디자인·자산
-
-- [아이콘 선택 확정안 v0.1](ICON-SELECTION-v0.1.md) — 승인한 A/B/C 선택과 필수 수정 조건. 개별 아이콘 형태는 이 결정을 우선한다.
-- [아이콘 자산 제작 v0.1](ICON-ASSETS-v0.1.md) — 기본형 자산과 사용 안내, 검사 범위. [실제 크기 검토 화면](../icons/preview.html)을 함께 제공한다.
-- [아이콘 시스템 v0.1](ICON-SYSTEM-v0.1.md) — 실제 코드의 아이콘 목록, 제작·교체·검수 기준
-- [용사 위험 표정 반응 v0.1](HERO-REACTION-PLAN-v0.1.md) — 가시·늑대 위험 행동을 시도했을 때 표정으로 짧게 반응하는 기능의 범위와 검수 계획
-
-## 이전·운영 기록
-
-- [이전 계획 v0.1](MIGRATION-PLAN-v0.1.md) — 독립 저장소 이전 계획 기록
+> **현행 기준 (2026-11-30):** 문서들은 **논의·진행 중인 현행 기준(`docs/` · `learning-audit-2026-11/`)**, **완료된 본편 구역 확정 스펙(`reference/`)**, **구버전·폐기 초안·과거 일지(`archive/`)**의 3계층으로 분리 관리한다.
+>
+> **읽기 순서:** [개발 상황판](DEVELOPMENT-STATUS.md) → [학습 개편 진행 로그](learning-audit-2026-11/05-PROGRESS-LOG.md) → [아키텍처 결정표(ADR-01~07)](learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md) → 아래 해당 영역 문서.
 
 ---
 
-새 의미 행동과 실제 재사용 경계는 [재사용 가능한 게임 규칙·기믹 도감 v0.2](REUSABLE-MECHANICS-v0.2.md)에 기록한다. 두 번째 실사용처가 생기면 필요한 부분만 일반화하고, 자동검사·Pages·실기기 승인 증거는 개발 상황판에 별도로 남긴다.
+## 1. 현재 진행 중 — B2 후반 직독직해 개편 (`learning-audit-2026-11/`)
 
-세계관 판단에서는 `WORLD-v0.6.md`를 우선한다. 런타임 월드 화면도 물길마을（三溪鎮） 그림지도로 전환했다. 기존 `gate-town / workshop-town / market-town` 같은 내부 식별자는 저장·여정 호환용 안정 ID로 유지하며 세계관의 실제 장소 이름과 구분한다.
+현재 주력 개발 트랙의 감사·결정·실행 로드맵이다. Step 1(`tower-reading-v03-pilot/`)과 Step 2(단어장 「혼동 비교」 + `읽기 연습` 연동)는 실기기 확인 완료, 다음 작업은 **Step 3(2장 회의소 01 · 끝마을 01 개편)**이다.
 
-장터 전체는 `MARKET-DESIGN-v0.1.md`와 `MARKET-STAGES-M1-M8-DESIGN-v0.1.md`를 상위 기준으로 삼는다. 실제 구현 세부사항은 M1~M3의 `MARKET-M1-M3-IMPLEMENTATION-v0.1.md`, M4의 `MARKET-M4-IMPLEMENTATION-v0.1.md`, M5~M8의 `MARKET-M5-M8-IMPLEMENTATION-v0.1.md`를 각각 우선한다. `公平`과 부담 분담은 장터가 아니라 후속 회의소에서 다룬다.
+- [진행 상황판 (Progress Log)](learning-audit-2026-11/05-PROGRESS-LOG.md) — **현재 세션 인계 진입점**. Step 1~4 현황, 합의 원칙, 커밋·검증 이력.
+- [아키텍처 결정표 (ADR-01~07) 및 4단계 로드맵](learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md) — B2 후반 기준선, 3대 조작 문법, 학술탑 5개 기능 층, 혼동 비교, 표지판 심상 SVG(ADR-07).
+- [취지 및 실행 계획](learning-audit-2026-11/00-CHARTER-AND-PLAN.md) — 학습자 기준선과 5대 평가 루브릭(R1~R5).
+- [Phase 1 · 학술탑 전수 감사](learning-audit-2026-11/01-ACADEMIC-TOWER-AUDIT.md) — 본선 01~05, 03 시리즈, 04A 진단.
+- [Phase 1B · 학술탑 5개 기능 층 청사진](learning-audit-2026-11/01B-ACADEMIC-TOWER-BLUEPRINT.md) — Step 4 허브 개편 설계 기준.
+- [Phase 2 · 2장 회의소·끝마을 감사](learning-audit-2026-11/02-CHAPTER2-COUNCIL-BORDER-AUDIT.md) — **Step 3 착수 기준**. 서면어 지시·재지칭(`該·本·其·此·目前·暫時·限制`) 개편안.
+- [Phase 3 · 1장 조작 및 학습 루프 감사](learning-audit-2026-11/03-CORE-UX-AND-LOOP-AUDIT.md) — 단어장 혼동 비교, `읽기 연습` 연결, 1장 조작 마찰 3곳.
 
-스토리와 스테이지는 처음 진행할 때 하나의 흐름으로 이어지고, 이미 열린 콘텐츠를 다시 볼 때는 `여정`에서 각각 찾아본다.
+---
+
+## 2. 살아있는 공통 규범 & 현행 설계 (`docs/` 루트)
+
+매 세션에서 기준으로 삼는 제품·디자인·스토리·개발 규범과, 현재 진행 중이거나 코드·데이터에서 직접 참조하는 현행 문서다.
+
+### 제품 구조 · 스토리 · 공통 규범
+- [개발 상황판](DEVELOPMENT-STATUS.md) — 전 영역 구현·검수 상태 요약과 현재 트랙.
+- [게임 전체 구조와 콘텐츠 설계 기준 v0.1](GAME-CONTENT-FRAMEWORK-v0.1.md) — 본편과 상설 공간의 역할, 중복·재사용 기준.
+- [스토리·여정 시스템 및 해금·분기 계약 v0.1](STORY-JOURNEY-SYSTEM-v0.1.md) — `월드맵 / 여정 / 단어장` 구조 및 [§16 실제 해금·분기 계약](STORY-JOURNEY-SYSTEM-v0.1.md#16-실제-해금과-이야기-분기-계약-2026-10-31).
+- [디자인 원칙 v0.3](DESIGN-PRINCIPLES-v0.3.md) — 전체 공통 디자인 진입점(화면 역할별 개성과 공통 조작 계약).
+- [디자인 원칙 v0.2](DESIGN-PRINCIPLES-v0.2.md) — v0.3과 함께 따르는 §5.4 전술 예산·판 고정 및 §10 단어장 상세 계약.
+- [지역·스테이지 개발 표준 v0.1](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md) — G0~G6 게이트, 사양 템플릿, Definition of Ready/Done.
+- [재사용 가능한 게임 규칙·기믹 도감 v0.2](REUSABLE-MECHANICS-v0.2.md) — 공용(C)·지역 공통(R)·전용(S)·미구현(P) 기믹 색인.
+- [한국어 제목 및 시나리오 작성·윤문 가이드 v0.1](KOREAN-TITLE-SCENARIO-GUIDE-v0.1.md) — 제목·대사·용어·정답 누설 검수 기준.
+- [상태 언어 UX 규범 v0.1](STATUS-LANGUAGE-UX-v0.1.md) — `tools/status-language-audit.cjs`가 검사하는 전술 상태 문구 기준.
+- [C 화풍 어셋 제작 가이드 v0.1](C-STYLE-ASSET-GUIDE-v0.1.md) — C 화풍 배경·기물·인물의 광원·좌표·모바일 변환 규칙.
+
+### 세계 · 공간 데이터 · 2장 현행
+- [v0.6 세계 구조 — 물길마을（三溪鎮）](WORLD-v0.6.md) — 현재 세계관·생활권·지리 기준선.
+- [세계관 및 이름짓기 원칙 v0.1](WORLD-NAMING-PRINCIPLES-v0.1.md) — 정착지·구역·번체/한국어 작명 기준.
+- [월드 공간 데이터 G0~G3 설계·검증 v0.1](WORLD-SPATIAL-DATA-DESIGN-v0.1.md) — G1 격자 시험판, G2 최소 사실 목록, G3 읽기 전용 조회 연결.
+- [2장 스토리라인 v0.1](CHAPTER2-STORYLINE-v0.1.md) — 큰비 이후 회의소·끝마을·합동 회의의 확정 서사 방향.
+- [2장 첫 플레이 G0~G2 설계 및 P1/P2 사양](CHAPTER2-FIRST-PLAY-SLICE-v0.1.md) — P1 세 갈래 첫 풍경 및 [§11 P2 회의소·끝마을 구현 사양](CHAPTER2-FIRST-PLAY-SLICE-v0.1.md#11-2026-11-03--p2-구현-사양).
+- [회의소 서면어 지시 표현 후보 v0.1](COUNCIL-REFERENCE-EXPRESSIONS-v0.1.md) — 2장 회의소·공문서 학습 후보(`本·該·其·此` 등).
+- [끝마을 컨셉·스토리 v0.1](END-VILLAGE-CONCEPT-STORY-v0.1.md) — 통행 제한과 바깥세계 인물 서사.
+
+### 학술탑 현행 · 읽기 연습 · 여관 C
+- [학술탑 UI 통합 기준 v0.1](ACADEMIC-TOWER-UI-GUIDE-v0.1.md) — 원본/작업 영역 위계와 연구실 공간 디자인 계약.
+- [학술탑 담화 표지 후보·선수 관계 v0.1](ACADEMIC-TOWER-CANDIDATE-CURRICULUM-v0.1.md) — TBCL 4·4*·5급 전수검토 후보 221개와 14개 기능군.
+- [학술탑 의미 방향 중심 독해 설계 원칙 v0.1](ACADEMIC-TOWER-READING-DESIGN-v0.1.md) — P0 정방향 독해 상위 원칙(장기 개편은 [ADR-01~07](learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md)과 함께 적용).
+- [학술탑 04A 현장 관찰형 구현·검증 기록](ACADEMIC-TOWER-ER-04A-OBSERVATION-IMPLEMENTATION-2026-10-29.md) — 현행 04A T1~T5 구현 및 `data/world-spatial-catalog-v0.1.json` 근거 문서.
+- [내 글 읽기 — 정방향 읽기 표지어 기획 v0.1](MY-TEXT-READER-PLAN-v0.1.md) — `읽기 연습` 기능 원칙 및 표지어 선별 기준.
+- [내 글 읽기 구현·재측정 기록 v0.1](READER-IMPLEMENTATION-v0.1.md) — A1/A2 규칙 구현 및 공개 배포 검증 기록.
+- [읽기 연습 다글자 표지어 확장 v0.2](READER-MARKER-EXPANSION-v0.2.md) — 현행 `src/reader-content.js` 확장 규칙 근거.
+- [읽기 연습 CNA 10개 기사 분석 결과](READER-CNA-ANALYSIS-RESULT-2026-11-13.md) — A0/A1/A2 정밀도·오탐 평가 결과.
+- [여관 C 본편 통합 이력 v0.1](INN-C-INTEGRATION-v0.1.md) — C 로비·소년의 방 본편 통합 계약 및 `data/world-spatial-catalog-v0.1.json` 근거 문서.
+
+---
+
+## 3. 완료된 본편 구역 확정 스펙 (`docs/reference/`)
+
+이미 본편에 완성·배포되어 살아 돌아가고 있는 구역과 시스템의 확정 설계서다. 평소에는 열어보지 않다가 **해당 구역을 수정·검수·재사용할 때** 참고한다.
+
+### 1장 · 물길마을 3구역 & 2장 큰비 도입
+- [물길마을 1차 구역 스토리라인 v0.1](reference/TIER1-STORYLINE-v0.1.md)
+- [물길마을 1장 결말 설계 v0.1](reference/CHAPTER1-FINALE-DESIGN-v0.1.md)
+- [2장 공통 큰비 도입 설계 v0.1](reference/CHAPTER2-RAIN-OPENING-DESIGN-v0.1.md)
+- [길목 G1 설계](reference/GATE-TOWN-G1-DESIGN-v0.1.md) · [G2 설계](reference/GATE-TOWN-G2-DESIGN-v0.1.md) · [G3 설계](reference/GATE-TOWN-G3-DESIGN-v0.1.md) · [G4~G7 통합 설계](reference/GATE-TOWN-G4-G7-DESIGN-v0.1.md)
+- [장인골 1차 묶음 설계 v0.1](reference/WORKSHOP-DESIGN-v0.1.md)
+- [장터 1차 묶음 설계 v0.1](reference/MARKET-DESIGN-v0.1.md) · [장터 M1~M8 상세 설계 v0.1](reference/MARKET-STAGES-M1-M8-DESIGN-v0.1.md)
+
+### 북쪽 숲 (자유 의뢰 F1~F8)
+- [북쪽 숲 자유 의뢰 확장 v0.1](reference/NORTH-FOREST-QUEST-EXPANSION-v0.1.md)
+- [북쪽 숲 F2~F8 구현 수준 사양 v0.1](reference/NORTH-FOREST-STAGES-F2-F8-SPEC-v0.1.md)
+- [북쪽 숲 자유 의뢰 스토리 v0.1](reference/NORTH-FOREST-STORY-v0.1.md)
+- [북쪽 숲 오브젝트 아트 가이드 v0.1](reference/NORTH-FOREST-OBJECT-ART-GUIDE-v0.1.md)
+
+### 여관 · 게시판 · 단어장 · 아이콘 · 학술탑 완료 구역
+- [물길마을 여관 거점 설계 v0.2](reference/INN-HUB-DESIGN-v0.2.md)
+- [물길마을 의뢰 게시판 설계 v0.2](reference/QUEST-BOARD-DESIGN-v0.2.md)
+- [단어장 설계 v0.1](reference/WORD-BOOK-DESIGN-v0.1.md) · [단어장 시각 리디자인 v0.2](reference/WORD-BOOK-VISUAL-REDESIGN-v0.2.md)
+- [스토리 어휘 강조 설계 v0.1](reference/STORY-VOCABULARY-HIGHLIGHT-DESIGN-v0.1.md)
+- [아이콘 시스템 v0.1](reference/ICON-SYSTEM-v0.1.md) · [아이콘 선택 확정안 v0.1](reference/ICON-SELECTION-v0.1.md) · [아이콘 자산 제작 v0.1](reference/ICON-ASSETS-v0.1.md)
+- [학술탑 시작 이야기 v0.1](reference/ACADEMIC-TOWER-OPENING-STORY-v0.1.md) · [첫 연구 묶음(본선 01~05·03A) v0.1](reference/ACADEMIC-TOWER-FIRST-RESEARCH-BUNDLE-v0.1.md) · [03B 《옛 지도, 지금의 마을》 상세 설계 v0.1](reference/ACADEMIC-TOWER-RAN-REVISIT-03B-DETAIL-v0.1.md)
+
+### 검수 · 평가 · 운영 참고서
+- [1.0 UX 자동 검수 기준 v0.1](reference/UX-AUTOMATED-REVIEW-v0.1.md) — `UX-01~UX-12` 모바일 회귀 기준.
+- [읽기 연습 CNA 10개 기사 참고 자료](reference/READER-CNA-ANALYSIS-REFERENCE-2026-11-13.md) — 말뭉치 출처 및 저작권 경계.
+- [안티그래비티 콘텐츠 감사 호출 가이드 v0.1](reference/ANTIGRAVITY-COPY-AUDIT-GUIDE-v0.1.md) — 읽기 전용 콘텐츠 감사 절차.
+
+---
+
+## 4. 보존 이력 (`docs/archive/`)
+
+대체된 구버전, 폐기·보존 초안, 이미 종료된 일회성 구현 일지·감사 스냅샷·구 인수인계서를 보관한다. **새 설계의 근거로 사용하지 않는다.**
+
+- **과거 개발 상황판 보존본:** [2026-09~11 누적 상황판](archive/DEVELOPMENT-STATUS-2026-09-11.md) · [v0.5 상황판](archive/DEVELOPMENT-STATUS-v0.5.md)
+- **대체된 구버전:** `DESIGN-PRINCIPLES-v0.1`, `INN-HUB-DESIGN-v0.1`, `QUEST-BOARD-DESIGN-v0.1`, `REUSABLE-MECHANICS-v0.1`, `WORLD-v0.5`
+- **학술탑 과거 초안·구현 일지:** 04A 초기 초안/G2 검토/UX 검토/구안(8편), 03B 구목표, P1 독립 시험판 문서, 구 MVP·확장·Slice A·재구축 계획/구현 기록, 구 로드맵
+- **종료된 계획·감사·일지:** `MIGRATION-PLAN`, `V0.6-*`, `CHAPTER2-P2-HANDOFF-2026-11-02`, `DOCUMENTATION-AUDIT-2026-11-02`, `DESIGN-AUDIT`, `DESIGN-BORDER-NUMBERING-AUDIT`, `UX-*-2026-09-12`, `TACTICAL-LAYOUT-*`, `VOCABULARY-LIFECYCLE-AUDIT`, `INN-LOBBY-*`, `MARKET-M*-IMPLEMENTATION`, `NORTH-FOREST-STAGES-F1-F8-DESIGN`, `TIER2-CONCEPT-DRAFT`, `THREE-STREAMS-WATERWAYS-GEOGRAPHY-DRAFT`, `HERO-REACTION-PLAN`

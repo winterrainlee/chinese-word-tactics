@@ -5,7 +5,7 @@
 > 작성·실제 코드 대조: 2026-10-27 (Asia/Taipei)
 > 범위: 튜토리얼 6판, 길목 G1~G7, 장인골 W1~W7, 장터 M1~M8, 북쪽 숲 F1~F8, 학술탑 본선 01~05·03A·03B, 여관 방 MVP
 > 성격: **실제로 구현된 의미 행동의 재사용 색인**. 이번 개정은 문서 작업이며 새로운 기능·테스트·배포·iPhone 실기기 승인을 뜻하지 않는다.
-> 이력 보존: [v0.1](REUSABLE-MECHANICS-v0.1.md)은 초기 튜토리얼/G1 및 2026-10-25~27 학술탑 추가 기록을 그대로 보존한다.
+> 이력 보존: [v0.1](archive/REUSABLE-MECHANICS-v0.1.md)은 초기 튜토리얼/G1 및 2026-10-25~27 학술탑 추가 기록을 그대로 보존한다.
 
 관련 기준: [게임 전체 구조](GAME-CONTENT-FRAMEWORK-v0.1.md), [지역·스테이지 개발 표준](REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md), [디자인 원칙 v0.3](DESIGN-PRINCIPLES-v0.3.md), [개발 상황판](DEVELOPMENT-STATUS.md).
 
@@ -36,7 +36,7 @@
 
 검증은 별도로 **코드 존재 → Node 단위검사 → 브라우저·모바일 검사 → Pages 배포 → iPhone Safari G6 실기기 승인**을 남긴다. C여도 G6가 미완료일 수 있다. S여도 해당 스테이지는 자동검사를 통과했을 수 있다.
 
-2026-10-27 학술탑 03B 빈칸 직접 드롭다운은 빌드 `2026-10-27-tower-03b-dropdown-v5`, Node **337개**와 네 모바일 뷰포트 브라우저 검사·Pages 성공 이력이 있다([v0.1 §13](REUSABLE-MECHANICS-v0.1.md), [03B 상세 설계 §13](ACADEMIC-TOWER-RAN-REVISIT-03B-DETAIL-v0.1.md)). **03B의 G6 검수는 2026-10-27 사용자 완료 확인으로 마감됐다**. 별도 실검수 수행일·세부 체크리스트는 전달되지 않았으며 학술탑 본선 01~05·선택 03A의 기기 승인과는 구분한다. 다른 지역의 기기 승인은 [개발 상황판](DEVELOPMENT-STATUS.md)과 해당 구현 기록을 따른다.
+2026-10-27 학술탑 03B 빈칸 직접 드롭다운은 빌드 `2026-10-27-tower-03b-dropdown-v5`, Node **337개**와 네 모바일 뷰포트 브라우저 검사·Pages 성공 이력이 있다([v0.1 §13](archive/REUSABLE-MECHANICS-v0.1.md), [03B 상세 설계 §13](reference/ACADEMIC-TOWER-RAN-REVISIT-03B-DETAIL-v0.1.md)). **03B의 G6 검수는 2026-10-27 사용자 완료 확인으로 마감됐다**. 별도 실검수 수행일·세부 체크리스트는 전달되지 않았으며 학술탑 본선 01~05·선택 03A의 기기 승인과는 구분한다. 다른 지역의 기기 승인은 [개발 상황판](DEVELOPMENT-STATUS.md)과 해당 구현 기록을 따른다.
 
 ### 0.3 일곱 공통 원칙
 
@@ -231,7 +231,7 @@
 | 학술탑 03B | 출처별 판단·이야기·종합 기록 복원 | LN08~LN11·PR02·PR04 |
 | 여관 방 MVP | 생활 사물 이름 확인·여행 흔적 전시 | PR06 |
 
-03B 내부 T1~T6은 **전역 스테이지 6개가 아닌 하나의 선택 연구 내부 작업**이다. 학술탑 04A 而는 [설계안](ACADEMIC-TOWER-ER-SIDE-STAGES-v0.1.md)이 있지만 미구현 상태다.
+03B 내부 T1~T6은 **전역 스테이지 6개가 아닌 하나의 선택 연구 내부 작업**이다. 학술탑 04A 而는 [설계안](archive/ACADEMIC-TOWER-ER-SIDE-STAGES-v0.1.md)이 있지만 미구현 상태다.
 
 ---
 
@@ -293,4 +293,4 @@ trigger / predicate / state delta / feedback / win:
 | 2026-10-25 구절 연결 보충 | §5 LN02와 01~05의 서로 다른 의미 행동으로 편입 |
 | §13 학술탑 03B | §5 LN08~LN11, §6 PR02·PR04. v5 직접 드롭다운과 전용 구현 구분 |
 
-이 도감은 재사용할 규칙의 **현재 색인**이다. 구버전의 당시 판단과 검사 근거는 [v0.1](REUSABLE-MECHANICS-v0.1.md)과 개별 지역 문서에 계속 남긴다.
+이 도감은 재사용할 규칙의 **현재 색인**이다. 구버전의 당시 판단과 검사 근거는 [v0.1](archive/REUSABLE-MECHANICS-v0.1.md)과 개별 지역 문서에 계속 남긴다.

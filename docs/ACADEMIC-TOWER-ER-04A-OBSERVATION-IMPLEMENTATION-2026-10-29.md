@@ -7,7 +7,7 @@
 > 코드 검증 SHA: 467e337db81d69d6f09c9c6a8923514e1801e5a7
 > G4+G5 성공: https://github.com/winterrainlee/chinese-word-tactics/actions/runs/40814977857
 > 공개 사이트: https://winterrainlee.github.io/chinese-word-tactics/
-> 설계: [T1~T5 현장 관찰 UX 보강안](ACADEMIC-TOWER-ER-04A-FIELD-OBSERVATION-UX-REVIEW-v0.1.md)
+> 설계: [T1~T5 현장 관찰 UX 보강안](archive/ACADEMIC-TOWER-ER-04A-FIELD-OBSERVATION-UX-REVIEW-v0.1.md)
 > 상태: G0~G5 완료. G6 사용자 iPhone Safari 재검수 대기.
 
 ## 1. 플레이 변경
