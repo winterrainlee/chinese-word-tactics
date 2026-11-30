@@ -17,7 +17,7 @@
 | **Phase 3** | 단어장 「혼동 비교」 도감 · `읽기 연습` 비침습 연결 · 1장 조작 마찰 3곳 핀포인트 감사 | **완료** | [03-CORE-UX-AND-LOOP-AUDIT.md](03-CORE-UX-AND-LOOP-AUDIT.md) |
 | **Phase 4** | 핵심 아키텍처 결정표(**ADR-01~06**) 및 4단계 수직 슬라이스 로드맵 **사용자 확정** | **완료** | [04-ARCHITECTURE-DECISIONS.md](04-ARCHITECTURE-DECISIONS.md) |
 | **Step 1 (파일럿)** | `tower-reading-v03-pilot/` (2층 4탭 `固然·雖然·縱然·依然` + 4층 4탭 `顯然·必然·當然·不盡然`) — **조정안 A · 소재 분리 · 답 후 도식 공개 · 스포일러/불필요 안내문 제거 완료** | **방향 합의 완료 · Step 2 전환 준비** | [tower-reading-v03-pilot/](../../tower-reading-v03-pilot/index.html) |
-| **Step 2** | 단어장 「혼동 비교」 횡단 도감 MVP (`src/flow-signs.js`, `src/lexicon-confusion-content.js`) + `읽기 연습` 표지어 비교 서랍 비침습 연결 | **구현·자동검증 완료 · 실기기 확인 대기** | `src/flow-signs.js`, `src/lexicon-confusion-content.js`, `tests/smoke_lexicon_confusion.py` |
+| **Step 2** | 단어장 「혼동 비교」 횡단 도감 (안 C 확장형 진도 연동 + `연습하러 가기/다시 연습하기` 직행) + `읽기 연습` 표지어 비교 서랍 비침습 연결 | **구현·자동검증 완료 · 실기기 확인 대기** | `src/flow-signs.js`, `src/lexicon-confusion-content.js`, `tests/smoke_lexicon_confusion.py` |
 | **Step 3** | 2장 회의소 01 · 끝마을 01 원문 직접 지목 + `本鎮/該鎮` 관점 대조 개편 | **대기** | — |
 | **Step 4** | 학술탑 5개 층 허브 개편 · 본편 순차 반영 · 1장 조작 3곳 핀포인트 패치 | **대기** | — |
 

@@ -62,7 +62,13 @@
         '可是': '然而',
         '反之': '反而',
         '則': '卻'
-      }
+      },
+      practiceStages: [
+        { stageId: 'academic-tower-turn-01-que', labelKo: '학술탑 01 · 卻', words: ['卻'] },
+        { stageId: 'academic-tower-turn-02-raner', labelKo: '학술탑 02 · 然而', words: ['然而'] },
+        { stageId: 'academic-tower-turn-04-faner', labelKo: '학술탑 04 · 反而', words: ['反而'] },
+        { stageId: 'academic-tower-turn-05-synthesis', labelKo: '학술탑 05 · 종합', words: ['卻', '然而', '反而'] }
+      ]
     },
     {
       id: 'conf-expectation',
@@ -116,6 +122,9 @@
           bZh: '這麼複雜的程序，他只看一遍居然就記住了。',
           bKo: '의미는 거의 같고 호환 가능. 말투가 조금 더 생생하다.'
         }
+      ],
+      practiceStages: [
+        { stageId: 'academic-tower-turn-03-expectation', labelKo: '학술탑 03 · 果然 · 竟然', words: ['果然', '竟然', '居然'] }
       ]
     },
     {
@@ -201,7 +210,10 @@
         '接著': '然後',
         '隨後': '然後',
         '於是': '然後'
-      }
+      },
+      practiceStages: [
+        { stageId: 'academic-tower-turn-03a-ran-family', labelKo: '학술탑 · 既然 · 不然', words: ['既然', '不然', '否則', '如果', '然後'] }
+      ]
     },
     {
       id: 'conf-concession',
@@ -283,7 +295,10 @@
         '縱使': '縱然',
         '無論': '縱然',
         '不論': '縱然'
-      }
+      },
+      practiceStages: [
+        { stageId: 'academic-tower-turn-03b-ran-village', labelKo: '학술탑 · 固然 · 仍然', words: ['固然', '仍然', '依然', '雖然', '縱然'] }
+      ]
     },
     {
       id: 'conf-epistemic',
@@ -347,6 +362,9 @@
           bZh: '但通知發出後是否人人都能及時看到，卻不盡然。',
           bKo: '전면 부정이 아니라 예외가 있음을 짚어 100% 단정을 누그러뜨린다.'
         }
+      ],
+      practiceStages: [
+        { stageId: 'academic-tower-turn-03b-ran-village', labelKo: '학술탑 · 當然 · 不盡然', words: ['當然', '不盡然', '顯然', '必然'] }
       ]
     },
     {
@@ -447,7 +465,10 @@
         '所以': '因而',
         '由於': '因而',
         '因為': '因而'
-      }
+      },
+      practiceStages: [
+        { stageId: 'academic-tower-turn-04a-er-family', labelKo: '학술탑 · 而 계열 조사', words: ['而且', '而是', '而已', '因而', '從而', '進而'] }
+      ]
     },
     {
       id: 'conf-reference',
@@ -515,7 +536,10 @@
       aliases: {
         '其中': '其',
         '其次': '其'
-      }
+      },
+      practiceStages: [
+        { stageId: 'council-stage-01-minutes', labelKo: '2장 회의소 · 該 · 本', words: ['本', '該', '其', '此'] }
+      ]
     },
     {
       id: 'conf-path-boundary',
@@ -579,6 +603,11 @@
           bZh: '申請案已經進入複審。',
           bKo: '다음 단계의 영역 안으로 들어섰음을 말한다.'
         }
+      ],
+      practiceStages: [
+        { stageId: 'stage-3', labelKo: '숲길 · 通過', words: ['通過'] },
+        { stageId: 'gate-stage-1', labelKo: '길목 1 · 進入 · 退出', words: ['進入', '退出'] },
+        { stageId: 'gate-stage-3', labelKo: '길목 3 · 經由', words: ['經由'] }
       ]
     }
   ];

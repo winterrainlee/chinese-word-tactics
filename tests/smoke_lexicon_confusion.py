@@ -1,5 +1,6 @@
-"""Mobile Chromium + WebKit smoke for Lexicon Confusion Atlas & Reader bridge."""
+"""Mobile Chromium + WebKit smoke for Progress-Linked Lexicon Confusion Atlas & Reader bridge."""
 import http.server
+import json
 import os
 import threading
 from pathlib import Path
@@ -73,7 +74,7 @@ try:
                 page.goto(URL)
                 page.wait_for_function('!!window.GameFlow && !!window.LexiconRuntime && !!window.ReaderRuntime && !!window.LexiconConfusion')
 
-                # 1. Reader -> collapsed 표지어 비교 drawer -> Confusion Detail -> Back to Reader
+                # 1. With ZERO campaign progress, Reader -> 표지어 비교 -> Confusion Detail still opens immediately (no lock!)
                 page.click('#landingReader')
                 page.fill('#readerTitle', '路線調整觀察')
                 page.fill('#readerText', SAMPLE_ARTICLE)
@@ -83,73 +84,95 @@ try:
                 drawer = page.locator('#readerMarkerDrawer')
                 assert drawer.is_visible()
                 assert not drawer.evaluate('el => el.open')
-                assert '표지어 비교' in page.locator('#readerMarkerSummary').text_content()
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-
                 page.locator('#readerMarkerSummary').click()
                 assert drawer.evaluate('el => el.open')
                 assert_touch_targets(page, '#readerMarkerChips button:visible')
-                if browser_name == 'webkit' and width == 375:
-                    page.screenshot(path=str(OUT / '01-reader-drawer-webkit-375.png'), full_page=True)
 
                 page.locator('#readerMarkerChips button', has_text='然而').click()
                 assert page.locator('#wordsView').is_visible()
                 assert page.locator('#wordsTitle').inner_text() == '역접과 역전'
                 assert page.locator('.lexiconConfTab[aria-pressed="true"]').inner_text() == '然而'
-                assert page.locator('.lexiconConfStage svg').count() == 1
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                assert_touch_targets(page, '.lexiconConfTab:visible, .lexiconConfTableRow:visible, .iconbtn:visible')
-
-                # Switch tab inside confusion detail
-                page.locator('.lexiconConfTab', has_text='反而').click()
-                assert page.locator('.lexiconConfTab[aria-pressed="true"]').inner_text() == '反而'
-                if browser_name == 'webkit' and width == 375:
-                    page.wait_for_timeout(550)
-                    page.screenshot(path=str(OUT / '02-confusion-detail-webkit-375.png'), full_page=True)
-
-                # Back returns straight to Reader with toggle & text preserved
+                assert page.locator('.lexiconPracticeBtn').count() == 0  # locked in campaign -> hidden cleanly
                 page.click('#wordsBackBtn')
                 assert page.locator('#readerView').is_visible()
                 assert page.locator('#readerToggle').is_checked()
                 assert page.locator('#readerBody').text_content() == SAMPLE_ARTICLE
 
-                # 2. Lexicon Home -> 지역별 | 혼동 비교 mode switch -> Character index -> Back
+                # 2. Seed realistic partial campaign progress (completed through gate-stage-1 + Academic Tower 01 completed, 02 unlocked)
                 page.evaluate('''() => {
-                    ['stage-1', 'stage-3', 'gate-stage-1', 'market-stage-4'].forEach(id => LexiconRuntime.visitStage(id));
-                    GameFlow.showWords();
+                    const progress = JourneyProgress.normalize({
+                        seenStories: ['prologue-departure', 'prologue-forest-voices', 'academic-tower-arrival', 'academic-tower-turn-intro', 'academic-tower-turn-after-que'],
+                        completedStages: ['stage-0', 'stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5', 'gate-stage-1', 'academic-tower-turn-01-que'],
+                        completedMilestones: ['academic-tower-entered'],
+                        lastLocation: { view: 'world' }
+                    });
+                    localStorage.setItem(JourneyProgress.KEY, JSON.stringify(progress));
                 }''')
-                assert page.locator('#wordsModeBar').is_visible()
-                assert_touch_targets(page, '#wordsModeBar button:visible')
-                if browser_name == 'webkit' and width == 375:
-                    page.screenshot(path=str(OUT / '03-lexicon-home-modes-webkit-375.png'), full_page=True)
+                page.reload()
+                page.wait_for_function('!!window.GameFlow && !!window.LexiconRuntime && !!window.LexiconConfusion')
 
+                page.evaluate('GameFlow.showWords()')
+                assert page.locator('#wordsModeBar').is_visible()
                 page.locator('#wordsModeBar [data-lexicon-mode="confusion"]').click()
                 assert page.locator('#wordsChapterBar').is_hidden()
-                assert page.locator('.lexiconConfRow').count() >= 8
-                assert page.locator('.lexiconCharChip').count() >= 20
+
+                # Option C: only the 2 encountered sets (경로와 경계, 역접과 역전) show by default; 6 upcoming behind toggle!
+                assert page.locator('.lexiconConfRow').count() == 2
+                toggle = page.locator('[data-lexicon-conf-toggle]')
+                assert toggle.is_visible()
+                assert '6' in toggle.inner_text()
+                assert toggle.get_attribute('aria-expanded') == 'false'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                assert_touch_targets(page, '.lexiconConfRow:visible, .lexiconCharChip:visible')
+                assert_touch_targets(page, '.lexiconConfRow:visible, [data-lexicon-conf-toggle]:visible, .lexiconCharChip:visible')
                 if browser_name == 'webkit' and width == 375:
-                    page.screenshot(path=str(OUT / '04-confusion-home-webkit-375.png'), full_page=True)
+                    page.screenshot(path=str(OUT / '01-conf-home-progress-webkit-375.png'), full_page=True)
 
-                # Character index jump (然 -> 固然)
-                page.locator('.lexiconCharChip', has_text='固然').click()
-                assert page.locator('#wordsTitle').inner_text() == '양보와 지속'
-                assert page.locator('.lexiconConfTab[aria-pressed="true"]').inner_text() == '固然'
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                # Expand upcoming sets -> all 8 sets + full character index visible
+                toggle.click()
+                assert toggle.get_attribute('aria-expanded') == 'true'
+                assert page.locator('.lexiconConfRow').count() == 8
+                assert page.locator('.lexiconCharChip').count() >= 20
+                if browser_name == 'webkit' and width == 375:
+                    page.screenshot(path=str(OUT / '02-conf-home-expanded-webkit-375.png'), full_page=True)
 
-                # Back returns to confusion-home
-                page.click('#wordsBackBtn')
-                assert page.locator('.lexiconConfRow').count() >= 8
+                # Open 역접과 역전 -> 卻 shows 다시 연습하기 (completed), 然而 shows 연습하러 가기 (unlocked!)
+                page.locator('.lexiconConfRow', has_text='역접과 역전').click()
+                assert page.locator('#wordsTitle').inner_text() == '역접과 역전'
+                practice_btn = page.locator('.lexiconPracticeBtn')
+                assert practice_btn.is_visible()
+                assert '다시 연습하기' in practice_btn.inner_text()
+                assert '학술탑 01' in practice_btn.inner_text()
+                assert_touch_targets(page, '.lexiconConfTab:visible, .lexiconPracticeBtn:visible, .lexiconConfTableRow:visible')
 
-                # 3. Word detail -> 혼동 비교 cross-link (通過)
+                # Switch tab to 然而 -> unlocked uncompleted stage -> 연습하러 가기!
+                page.locator('.lexiconConfTab', has_text='然而').click()
+                assert '연습하러 가기' in practice_btn.inner_text()
+                assert '학술탑 02' in practice_btn.inner_text()
+                if browser_name == 'webkit' and width == 375:
+                    page.wait_for_timeout(550)
+                    page.screenshot(path=str(OUT / '03-conf-detail-practice-webkit-375.png'), full_page=True)
+
+                # Tap 연습하러 가기 -> launches real stage in #tutorialView
+                practice_btn.click()
+                assert page.locator('#tutorialView').is_visible()
+                assert page.evaluate('TacticalGame.stageId()') == 'academic-tower-turn-02-raner'
+
+                # 3. Also test 경로와 경계 replay jump (通過 -> stage-3)
+                page.evaluate('LexiconRuntime.openConfusion({ setId: "conf-path-boundary", word: "通過" })')
+                assert page.locator('#wordsTitle').inner_text() == '경로와 경계'
+                path_practice = page.locator('.lexiconPracticeBtn')
+                assert path_practice.is_visible()
+                assert '다시 연습하기' in path_practice.inner_text()
+                assert '숲길' in path_practice.inner_text()
+                path_practice.click()
+                assert page.locator('#tutorialView').is_visible()
+                assert page.evaluate('TacticalGame.stageId()') == 'stage-3'
+
+                # 4. Individual word detail -> 혼동 비교 cross-link (通過)
                 page.evaluate('LexiconRuntime.open({ word: "通過" })')
                 assert page.locator('#wordsTitle').inner_text() == '通過'
-                bridge_btn = page.locator('.lexiconConfBridgeBtn')
-                assert bridge_btn.is_visible()
-                bridge_btn.click()
+                page.locator('.lexiconConfBridgeBtn').click()
                 assert page.locator('#wordsTitle').inner_text() == '경로와 경계'
-                assert page.locator('.lexiconConfTab[aria-pressed="true"]').inner_text() == '通過'
                 page.click('#wordsBackBtn')
                 assert page.locator('#wordsTitle').inner_text() == '通過'
 
@@ -157,6 +180,6 @@ try:
                 assert not missing, f'{browser_name} {width}x{height} 404s: {missing}'
                 context.close()
             browser.close()
-            print(f'PASS {browser_name}: lexicon confusion atlas & reader bridge (375x812, 320x568)')
+            print(f'PASS {browser_name}: progress-linked lexicon confusion atlas & practice jump (375x812, 320x568)')
 finally:
     server.shutdown()

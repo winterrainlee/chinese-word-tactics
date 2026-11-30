@@ -1,4 +1,4 @@
-/* Regional comparison-first word book + cross-cutting confusion comparison atlas.
+/* Regional comparison-first word book + progress-aware cross-cutting confusion atlas.
    The tactical word sheet remains the fast in-stage reference. */
 (() => {
   const C = globalThis.LexiconContent;
@@ -64,7 +64,10 @@
   let store = readStore();
   let discovered = new Set(store.discovered);
   let visitedStages = new Set(store.visitedStages);
-  let state = { view: 'home', chapterId: null, regionId: null, groupId: null, word: null, query: '', confusionSetId: null, confusionWord: null };
+  let state = {
+    view: 'home', chapterId: null, regionId: null, groupId: null, word: null, query: '',
+    confusionSetId: null, confusionWord: null, showAllConfusion: false
+  };
   let history = [];
   let returnContext = null;
   let mounted = false;
@@ -72,7 +75,7 @@
   function focusToken(element = document.activeElement) {
     if (!element || !$('wordsView')?.contains(element)) return null;
     if (element.id) return { kind: 'id', value: element.id };
-    for (const key of ['lexiconWord', 'lexiconRegion', 'lexiconGroup', 'lexiconAll', 'lexiconConfSet', 'lexiconConfWord', 'lexiconMode']) {
+    for (const key of ['lexiconWord', 'lexiconRegion', 'lexiconGroup', 'lexiconAll', 'lexiconConfSet', 'lexiconConfWord', 'lexiconMode', 'lexiconConfToggle', 'lexiconPracticeStage']) {
       const owner = element.closest?.(`[data-${key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}]`);
       if (!owner) continue;
       const peers = [...document.querySelectorAll(`[data-${key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}]`)]
@@ -175,6 +178,71 @@
   function visibleRelated(group) { return (group.related || []).filter(isDiscovered); }
   function groupIsComplete(group) { return group.words.every(isDiscovered); }
 
+  function setProgress(set) {
+    const seenWords = set.items.filter(item => isDiscovered(item.word)).map(item => item.word);
+    return {
+      seenCount: seenWords.length,
+      totalCount: set.items.length,
+      isEncountered: seenWords.length > 0
+    };
+  }
+
+  function introStoryForStage(stageId) {
+    const stage = STAGES.find(item => item.id === stageId);
+    if (stage?.academicTower?.introStory) return stage.academicTower.introStory;
+    const towerRoom = globalThis.AcademicTowerContent?.bundle?.rooms?.find(room => room.id === stageId);
+    if (towerRoom?.introStoryId) return towerRoom.introStoryId;
+    if (stageId === 'academic-tower-turn-03a-ran-family') return 'academic-tower-ran-intro';
+    const field = globalThis.Chapter2Fields?.byStage?.(stageId);
+    if (field) return field.prefix + '-intro';
+    return null;
+  }
+
+  function resolvePracticeAction(set, activeWord) {
+    const stages = Array.isArray(set?.practiceStages) ? set.practiceStages : [];
+    if (!stages.length || !globalThis.JourneyProgress || !globalThis.GameFlow) return null;
+    const progress = globalThis.GameFlow.progress?.();
+    if (!progress) return null;
+    const P = globalThis.JourneyProgress;
+
+    const candidates = stages.map(entry => {
+      const completed = Array.isArray(progress.completedStages) && progress.completedStages.includes(entry.stageId);
+      const stageNode = P.getNode(`stage:${entry.stageId}`);
+      const stageAvailable = Boolean(stageNode && P.isAvailable(stageNode, progress));
+      const introId = introStoryForStage(entry.stageId);
+      const introNode = introId ? P.getNode(`story:${introId}`) : null;
+      const introAvailable = Boolean(introNode && P.isAvailable(introNode, progress));
+      if (!completed && !stageAvailable && !introAvailable) return null;
+      return {
+        stageId: entry.stageId,
+        labelKo: entry.labelKo,
+        matchesWord: Array.isArray(entry.words) && entry.words.includes(activeWord),
+        mode: completed ? 'replay' : 'first-play',
+        needsIntro: !completed && !stageAvailable && introAvailable,
+        introId: !completed && !stageAvailable && introAvailable ? introId : null,
+        actionLabel: completed ? '다시 연습하기' : '연습하러 가기'
+      };
+    }).filter(Boolean);
+
+    if (!candidates.length) return null;
+    return candidates.find(item => item.matchesWord) || candidates[0];
+  }
+
+  function launchPractice(stageId, mode, introId) {
+    if (!globalThis.GameFlow) return false;
+    const practiceReturn = { viewId: 'wordsView', scrollY: window.scrollY };
+    if (mode === 'replay') {
+      return GameFlow.playStage(stageId, { mode: 'replay', skipStageIntro: true, returnContext: practiceReturn });
+    }
+    if (introId) {
+      const opts = stageId.startsWith('academic-tower-')
+        ? { stageAfterStory: stageId, returnContext: practiceReturn }
+        : { returnContext: practiceReturn };
+      return GameFlow.playStory(introId, opts);
+    }
+    return GameFlow.playStage(stageId, { mode: 'first-play', returnContext: practiceReturn });
+  }
+
   function wordButton(word, compact = false) {
     const detail = WORDS[word], meta = C.WORD_META[word] || {};
     return `<button class="${compact ? 'lexiconWordRow' : 'lexiconCompareWord'}" data-lexicon-word="${esc(word)}">
@@ -227,43 +295,78 @@
       <button class="lexiconAllButton" data-lexicon-all="chapter"${seen.length ? '' : ' disabled'}>이 구간에서 발견한 단어 전체 보기 <span>${seen.length}</span></button>`;
   }
 
+  function renderConfusionRow(set, upcoming = false) {
+    const glyph = globalThis.FlowSigns?.svg(set.glyphSign, { mini: true }) || '';
+    const prog = setProgress(set);
+    const terms = set.items.map(item =>
+      `<span class="${isDiscovered(item.word) ? 'is-seen' : 'is-unseen'}">${esc(item.word)}</span>`
+    ).join('<span class="lexiconConfSep" aria-hidden="true"> · </span>');
+    const badge = prog.seenCount > 0 ? `<span class="lexiconConfCount">${prog.seenCount}/${prog.totalCount}</span>` : '';
+    return `<button type="button" class="lexiconConfRow${upcoming ? ' is-upcoming' : ''}" data-lexicon-conf-set="${esc(set.id)}">
+      <span class="lexiconConfGlyph" aria-hidden="true">${glyph}</span>
+      <span class="lexiconConfMeta">
+        <span class="lexiconConfTitleRow"><strong>${esc(set.titleKo)}</strong>${badge}</span>
+        <span class="lexiconConfTerms" lang="zh-Hant">${terms}</span>
+        <span class="lexiconConfAxis">${esc(set.axisKo)}</span>
+      </span>
+    </button>`;
+  }
+
   function renderConfusionHome() {
     const conf = confusionApi();
     if (!conf) { state.view = 'home'; return renderHome(); }
     setHeader('단어장', '혼동 비교');
-    const setsHtml = conf.SETS.map(set => {
-      const glyph = globalThis.FlowSigns?.svg(set.glyphSign, { mini: true }) || '';
-      const words = set.items.map(item => item.word).join(' · ');
-      return `<button type="button" class="lexiconConfRow" data-lexicon-conf-set="${esc(set.id)}">
-        <span class="lexiconConfGlyph" aria-hidden="true">${glyph}</span>
-        <span class="lexiconConfMeta">
-          <strong>${esc(set.titleKo)}</strong>
-          <span class="lexiconConfTerms" lang="zh-Hant">${esc(words)}</span>
-          <span class="lexiconConfAxis">${esc(set.axisKo)}</span>
-        </span>
-      </button>`;
-    }).join('');
 
-    const charsHtml = conf.CHARACTER_INDEX.map(entry => {
-      const groupsHtml = entry.groups.map(group => {
-        const chips = group.words.map(word => {
+    const encounteredSets = conf.SETS.filter(set => setProgress(set).isEncountered);
+    const upcomingSets = conf.SETS.filter(set => !setProgress(set).isEncountered);
+    const encounteredSetIds = new Set(encounteredSets.map(set => set.id));
+
+    const encounteredHtml = encounteredSets.length
+      ? `<section class="lexiconConfSection" aria-label="만난 혼동 묶음">
+          <h2 class="lexiconConfHeading">만난 묶음</h2>
+          <div class="lexiconConfList">${encounteredSets.map(set => renderConfusionRow(set, false)).join('')}</div>
+        </section>`
+      : `<p class="lexiconEmpty lexiconConfEmpty">아직 본편에서 만난 혼동 묶음이 없어.</p>`;
+
+    const toggleLabel = encounteredSets.length
+      ? (state.showAllConfusion ? '아직 안 만난 묶음 접기' : `아직 안 만난 묶음 더 보기 (${upcomingSets.length})`)
+      : (state.showAllConfusion ? '전체 묶음 접기' : `전체 묶음 먼저 보기 (${upcomingSets.length})`);
+
+    const upcomingHtml = upcomingSets.length
+      ? `<div class="lexiconConfToggleWrap">
+          <button type="button" class="lexiconConfToggle" data-lexicon-conf-toggle="1" aria-expanded="${Boolean(state.showAllConfusion)}">${esc(toggleLabel)}</button>
+        </div>
+        ${state.showAllConfusion ? `<section class="lexiconConfSection" aria-label="아직 안 만난 묶음"><div class="lexiconConfList">${upcomingSets.map(set => renderConfusionRow(set, true)).join('')}</div></section>` : ''}`
+      : '';
+
+    const visibleCharBlocks = conf.CHARACTER_INDEX.map(entry => {
+      const visibleGroups = entry.groups.map(group => {
+        const words = state.showAllConfusion
+          ? group.words
+          : group.words.filter(word => {
+              const match = conf.findPrimaryMatch(word);
+              return match && encounteredSetIds.has(match.setId);
+            });
+        if (!words.length) return '';
+        const chips = words.map(word => {
           const match = conf.findPrimaryMatch(word);
-          return `<button type="button" class="lexiconCharChip" lang="zh-Hant" data-lexicon-conf-set="${esc(match?.setId || '')}" data-lexicon-conf-word="${esc(word)}">${esc(word)}</button>`;
+          const seenCls = isDiscovered(word) ? ' is-seen' : ' is-unseen';
+          return `<button type="button" class="lexiconCharChip${seenCls}" lang="zh-Hant" data-lexicon-conf-set="${esc(match?.setId || '')}" data-lexicon-conf-word="${esc(word)}">${esc(word)}</button>`;
         }).join('');
         return `<div class="lexiconCharGroup"><span class="lexiconCharLabel">${esc(group.labelKo)}</span><div class="lexiconCharChips">${chips}</div></div>`;
-      }).join('');
-      return `<div class="lexiconCharBlock"><h3><span lang="zh-Hant">${esc(entry.char)}</span></h3>${groupsHtml}</div>`;
-    }).join('');
+      }).filter(Boolean).join('');
+      if (!visibleGroups) return '';
+      return `<div class="lexiconCharBlock"><h3><span lang="zh-Hant">${esc(entry.char)}</span></h3>${visibleGroups}</div>`;
+    }).filter(Boolean).join('');
 
-    $('wordsContent').innerHTML = `
-      <section class="lexiconConfSection" aria-label="혼동 묶음">
-        <h2 class="lexiconConfHeading">혼동 묶음</h2>
-        <div class="lexiconConfList">${setsHtml}</div>
-      </section>
-      <section class="lexiconCharSection" aria-label="같은 한자">
-        <h2 class="lexiconConfHeading">같은 한자</h2>
-        ${charsHtml}
-      </section>`;
+    const charsSection = visibleCharBlocks
+      ? `<section class="lexiconCharSection" aria-label="같은 한자">
+          <h2 class="lexiconConfHeading">같은 한자</h2>
+          ${visibleCharBlocks}
+        </section>`
+      : '';
+
+    $('wordsContent').innerHTML = `${encounteredHtml}${upcomingHtml}${charsSection}`;
   }
 
   function renderConfusionDetail() {
@@ -274,13 +377,22 @@
     state.confusionWord = activeItem.word;
     setHeader(set.titleKo, '혼동 비교');
 
-    const tabsHtml = set.items.map(item =>
-      `<button type="button" class="lexiconConfTab" lang="zh-Hant" data-lexicon-conf-tab="${esc(item.word)}" aria-pressed="${item.word === activeItem.word}">${esc(item.word)}</button>`
-    ).join('');
+    const tabsHtml = set.items.map(item => {
+      const seenCls = isDiscovered(item.word) ? ' is-seen' : '';
+      return `<button type="button" class="lexiconConfTab${seenCls}" lang="zh-Hant" data-lexicon-conf-tab="${esc(item.word)}" aria-pressed="${item.word === activeItem.word}">${esc(item.word)}</button>`;
+    }).join('');
 
     const svg = globalThis.FlowSigns?.svg(activeItem.sign) || '';
+    const practice = resolvePracticeAction(set, activeItem.word);
+    const practiceHtml = practice
+      ? `<button type="button" class="lexiconPracticeBtn" data-lexicon-practice-stage="${esc(practice.stageId)}" data-lexicon-practice-mode="${esc(practice.mode)}"${practice.introId ? ` data-lexicon-practice-intro="${esc(practice.introId)}"` : ''}>
+          <span class="lexiconPracticeMeta"><strong>${esc(practice.actionLabel)}</strong><small>${esc(practice.labelKo)}</small></span>
+          <span class="lexiconPracticeArrow" aria-hidden="true">›</span>
+        </button>`
+      : '';
+
     const tableRows = set.items.map(item =>
-      `<button type="button" class="lexiconConfTableRow${item.word === activeItem.word ? ' is-active' : ''}" data-lexicon-conf-tab="${esc(item.word)}">
+      `<button type="button" class="lexiconConfTableRow${item.word === activeItem.word ? ' is-active' : ''}${isDiscovered(item.word) ? ' is-seen' : ''}" data-lexicon-conf-tab="${esc(item.word)}">
         <strong lang="zh-Hant">${esc(item.word)}</strong>
         <span>${esc(item.axisKo)}</span>
       </button>`
@@ -320,6 +432,7 @@
           <p class="lexiconConfExKo">${esc(activeItem.exampleKo)}</p>
         </div>
       </article>
+      ${practiceHtml}
       <section class="lexiconConfTableSection">
         <h2 class="lexiconConfHeading">한눈에 비교</h2>
         <div class="lexiconConfTable">${tableRows}</div>
@@ -491,6 +604,21 @@
       store.lastChapterId = state.chapterId; store.lastRegionId = null; saveStore(); render();
     });
     $('wordsContent').addEventListener('click', event => {
+      const practiceBtn = event.target.closest('[data-lexicon-practice-stage]');
+      if (practiceBtn) {
+        launchPractice(
+          practiceBtn.dataset.lexiconPracticeStage,
+          practiceBtn.dataset.lexiconPracticeMode,
+          practiceBtn.dataset.lexiconPracticeIntro || null
+        );
+        return;
+      }
+      const confToggle = event.target.closest('[data-lexicon-conf-toggle]');
+      if (confToggle) {
+        state.showAllConfusion = !state.showAllConfusion;
+        render({ preserveScroll: true });
+        return;
+      }
       const confTab = event.target.closest('[data-lexicon-conf-tab]');
       if (confTab) {
         const nextWord = confTab.dataset.lexiconConfTab;
@@ -502,7 +630,9 @@
       }
       const confHomeBtn = event.target.closest('[data-lexicon-conf-home]');
       if (confHomeBtn) {
-        navigate({ view: 'confusion-home', confusionSetId: null, confusionWord: null });
+        const conf = confusionApi();
+        const hasAnyEncountered = Boolean(conf?.SETS.some(set => setProgress(set).isEncountered));
+        navigate({ view: 'confusion-home', confusionSetId: null, confusionWord: null, showAllConfusion: !hasAnyEncountered });
         return;
       }
       const confSetBtn = event.target.closest('[data-lexicon-conf-set]');
@@ -548,7 +678,10 @@
     captureOrigin(options);
     syncProgress(options.progress);
     history = [];
-    state = { view: 'home', chapterId: initialChapter(), regionId: null, groupId: null, word: null, query: '', confusionSetId: null, confusionWord: null };
+    state = {
+      view: 'home', chapterId: initialChapter(), regionId: null, groupId: null, word: null, query: '',
+      confusionSetId: null, confusionWord: null, showAllConfusion: false
+    };
     if (options.word && isDiscovered(options.word)) {
       history.push({ state: { ...state }, scrollY: 0, focus: null });
       state = { ...state, view: 'word', word: options.word };
@@ -579,7 +712,8 @@
         word: null,
         query: '',
         confusionSetId: set.id,
-        confusionWord: match.word || set.items[0].word
+        confusionWord: match.word || set.items[0].word,
+        showAllConfusion: false
       };
     } else {
       state = {
@@ -590,7 +724,8 @@
         word: null,
         query: '',
         confusionSetId: null,
-        confusionWord: null
+        confusionWord: null,
+        showAllConfusion: Boolean(options.showAll)
       };
     }
     TacticalGame.closeSheet();
@@ -603,6 +738,6 @@
     KEY, open, openConfusion, visitStage, syncProgress,
     isDiscovered,
     snapshot: () => ({ discovered: [...discovered], visitedStages: [...visitedStages], lastChapterId: store.lastChapterId, lastRegionId: store.lastRegionId }),
-    __test: Object.freeze({ buildAppearanceIndex, searchWords })
+    __test: Object.freeze({ buildAppearanceIndex, searchWords, resolvePracticeAction })
   });
 })();

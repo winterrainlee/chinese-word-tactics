@@ -72,3 +72,43 @@ test('ReaderMatcher detected discourse markers resolve into LexiconConfusion com
     assert.ok(match, `expected confusion match for Reader marker: ${form}`);
   }
 });
+
+test('every practiceStages entry maps to a real main STAGES id and valid item words', () => {
+  const ctx = vm.createContext({});
+  for (const rel of [
+    'src/content.js',
+    'src/workshop-content.js',
+    'src/workshop-late-content.js',
+    'src/g7-content.js',
+    'src/market-content.js',
+    'src/market-late-content.js',
+    'src/journey-content.js',
+    'src/g7-journey-content.js',
+    'src/workshop-journey-content.js',
+    'src/workshop-late-journey-content.js',
+    'src/market-journey-content.js',
+    'src/market-late-journey-content.js',
+    'src/continuous-region-flow.js',
+    'src/chapter1-finale-content.js',
+    'src/chapter2-rain-content.js',
+    'src/first-free-quest-content.js',
+    'src/north-forest-content.js',
+    'src/academic-tower-content.js',
+    'src/chapter2-field-content.js',
+    'src/lexicon-confusion-content.js'
+  ]) {
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8'), ctx);
+  }
+  const stageIds = new Set(vm.runInContext('STAGES.map(s => s.id)', ctx));
+  for (const set of ctx.LexiconConfusion.SETS) {
+    assert.ok(Array.isArray(set.practiceStages) && set.practiceStages.length >= 1, `${set.id} must declare practiceStages`);
+    const itemWords = new Set(set.items.map(i => i.word));
+    for (const ps of set.practiceStages) {
+      assert.ok(stageIds.has(ps.stageId), `${set.id} references unknown stageId: ${ps.stageId}`);
+      assert.ok(ps.labelKo && Array.isArray(ps.words) && ps.words.length >= 1, `${set.id}/${ps.stageId} invalid practiceStage`);
+      for (const w of ps.words) {
+        assert.ok(itemWords.has(w), `${set.id}/${ps.stageId} word not in set.items: ${w}`);
+      }
+    }
+  }
+});
