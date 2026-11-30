@@ -24,10 +24,12 @@ with sync_playwright() as p:
                     kind = task['kind']
                     if kind == 'contrast-lab':
                         assert page.locator('.lesson').is_visible()
+                        assert page.locator('.learn-tabs button').count() == 4
                         for v in task['variants']:
                             page.locator(f'[data-action="explore"][data-id="{v["id"]}"]').click()
-                            assert page.locator('.source-text').inner_text() == v['sentence']
+                            assert page.locator('.meaning-bar .meaning').is_visible()
                             assert page.locator('.flow-stage svg').count() == 1
+                            assert page.locator('.source-text').inner_text() == v['sentence']
                             assert page.locator('.feedback').count() == 0
                             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                         page.locator('.vocab-drawer summary').click()
@@ -37,28 +39,35 @@ with sync_playwright() as p:
                         continue
 
                     if kind == 'forward-clause':
-                        assert page.locator('.flow-stage svg').count() == 1
+                        # Text-only before answer; flow sign reveals after clicking an option
+                        assert page.locator('.flow-stage').count() == 0
                         wrong = next(o for o in task['options'] if o['id'] != task['answer'])
                         page.locator(f'[data-action="answer"][data-id="{wrong["id"]}"]').click()
                         assert page.locator('.feedback.wrong').is_visible()
+                        assert page.locator('.flow-stage svg').count() == 1
                         assert page.locator('.source-text').inner_text().endswith('……')
                         page.locator(f'[data-action="answer"][data-id="{task["answer"]}"]').click()
                         assert page.locator('.tail-revealed').is_visible()
-                    elif kind == 'in-text-scope':
                         assert page.locator('.flow-stage svg').count() == 1
+                    elif kind == 'in-text-scope':
+                        # Text-only before check; flow sign reveals after checking
+                        assert page.locator('.flow-stage').count() == 0
                         assert page.locator('[data-action="check-clause"]').is_disabled()
                         wrong_seg = next(seg for seg in task['segments'] if seg.get('id') and seg['id'] != task['answer'])
                         page.locator(f'[data-action="select-clause"][data-id="{wrong_seg["id"]}"]').click()
                         page.locator('[data-action="check-clause"]').click()
                         assert page.locator('.feedback.wrong').is_visible()
+                        assert page.locator('.flow-stage svg').count() == 1
                         page.locator(f'[data-action="select-clause"][data-id="{task["answer"]}"]').click()
                         page.locator('[data-action="check-clause"]').click()
                         assert page.locator('.role-legend').is_visible()
+                        assert page.locator('.flow-stage svg').count() == 1
                     elif kind == 'reading':
                         assert page.locator('.flow-stage').count() == 0
                         assert page.locator('.source-text mark').count() == 0
                         page.locator(f'[data-action="answer"][data-id="{task["answer"]}"]').click()
                         assert page.locator('.feedback').is_visible()
+                        assert page.locator('.flow-stage').count() == 0
 
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                     page.locator('[data-action="next"]').click()

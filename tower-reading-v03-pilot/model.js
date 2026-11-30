@@ -1,6 +1,9 @@
 'use strict';
 
 /* Step 1 Pilot (v0.3): B2+ Forward-Reading Architecture + Semantic Flow Sign (Image Schema)
+   - Contrast Lab uses modern everyday Taiwanese Mandarin scenes (completely separate from Apply)
+   - Apply & Reading use Three Streams Town (三溪鎮) fieldwork/map records for genuine transfer
+   - 4 words per room <-> 4 contrast tabs 1:1 parity
    Pure state model; isolated from main game storage and tower-reading-p1-test. */
 const buildPilotStudies = function buildPilotStudies() {
   const opt = (id, textZh, feedbackKo = '') => ({ id, textZh, feedbackKo });
@@ -13,12 +16,12 @@ const buildPilotStudies = function buildPilotStudies() {
       sign: 'guran',
       title: '양보와 지속',
       zh: '固然 · 雖然 · 縱然 · 依然',
-      summary: '흐르던 문장이 양보·가정 표지어를 만날 때 어떤 힘으로 꺾이거나 버티는지 도식과 원문으로 체감한다.',
+      summary: '일상 예문으로 4개 표지판의 심상을 익힌 뒤, 전혀 다른 삼계진 기록에서 표지판 없이 판단하고 확인한다.',
       tasks: [
         {
           id: 'f2-lab-concession',
           kind: 'contrast-lab',
-          title: '의미 흐름 표지판 · 固然 / 雖然 / 縱然',
+          title: '의미 흐름 표지판 · 固然 / 雖然 / 縱然 / 依然',
           variants: [
             {
               id: 'guran',
@@ -26,14 +29,13 @@ const buildPilotStudies = function buildPilotStudies() {
               label: '固然',
               pron: 'ㄍㄨˋ ㄖㄢˊ',
               meaning: '물론 ~이기는 하지만',
-              flowTag: '장점 인정 → 더 무거운 반전',
-              sentence: '這份舊圖固然把早年三溪鎮的幾條主要水道都標得很清楚，但經過這幾年的改建，有些支流早就改道了。',
+              sentence: '這家巷口的老書店固然藏書豐富、氣氛也很安靜，但這幾年房租連年調漲，老闆恐怕很難再撐下去。',
               markers: ['固然', '但'],
-              note: '저울 왼쪽에 앞의 가치를 먼저 올려 인정하고, 오른쪽에 더 무거운 한계를 얹어 흐름을 기울인다.',
+              note: '저울 왼쪽에 앞의 가치를 먼저 인정해 올리고, 오른쪽에 더 무거운 한계를 얹어 흐름을 기울인다.',
               glosses: [
-                gloss('改建', 'ㄍㄞˇ ㄐㄧㄢˋ', '개조·재건축', '改(고치다) + 建(짓다) — 물길과 시설을 새로 고친 맥락'),
-                gloss('支流', 'ㄓ ㄌㄧㄡˊ', '지류, 갈래 물줄기', '主要水道(주 수로)와 대비되는 작은 갈래'),
-                gloss('改道', 'ㄍㄞˇ ㄉㄠˋ', '물길·경로가 바뀌다', '道(길)가 改(바뀌다)')
+                gloss('藏書', 'ㄘㄤˊ ㄕㄨ', '장서, 보유한 책', '서점이 갖춘 책의 양'),
+                gloss('調漲', 'ㄊㄧㄠˊ ㄓㄤˇ', '인상되다, 오르다', '대만 뉴스·일상에서 임대료·물가 인상에 자주 쓰임'),
+                gloss('撐下去', 'ㄔㄥ ㄒㄧㄚˋ ㄑㄩˋ', '버텨 나가다', '어려운 상황에서 가게를 계속 유지함')
               ]
             },
             {
@@ -42,14 +44,13 @@ const buildPilotStudies = function buildPilotStudies() {
               label: '雖然',
               pron: 'ㄙㄨㄟ ㄖㄢˊ',
               meaning: '비록 ~이지만',
-              flowTag: '이미 있는 사실 → 그대로 두고 넘어감',
-              sentence: '這份舊圖雖然已經泛黃破損，但圖上標記的幾處舊橋位置，現在仍然能拿來核對。',
-              markers: ['雖然', '但', '仍然'],
-              note: '길 위 바위(사실)를 지우지 않고 옆으로 돌아 넘어간다. 泛黃破損 같은 결함을 받을 때도 자연스럽다.',
+              sentence: '這台二手相機雖然外殼有些刮痕，但鏡頭保養得相當仔細，拿來拍街景還是非常清晰。',
+              markers: ['雖然', '但'],
+              note: '길 위 바위(사실)를 지우지 않고 옆으로 돌아 넘어간다. 刮痕(흠집) 같은 결함을 받을 때도 자연스럽다.',
               glosses: [
-                gloss('泛黃', 'ㄈㄢˋ ㄏㄨㄤˊ', '누렇게 바래다', '오래된 종이(舊圖)가 黃(누런빛)을 띠는 상태'),
-                gloss('破損', 'ㄆㄛˋ ㄙㄨㄣˇ', '훼손되다, 낡아 망가지다', '破(찢어지다) + 損(손상되다)'),
-                gloss('核對', 'ㄏㄜˊ ㄉㄨㄟˋ', '대조해 확인하다', '지도를 현장과 맞춰 보는 행동')
+                gloss('二手', 'ㄦˋ ㄕㄡˇ', '중고', '남이 쓰던 물건'),
+                gloss('外殼', 'ㄨㄞˋ ㄎㄜˊ', '외관 껍데기, 바디', '카메라의 겉면'),
+                gloss('刮痕', 'ㄍㄨㄚ ㄏㄣˊ', '긁힌 자국, 스크래치', '중고 외관에 남은 흠집')
               ]
             },
             {
@@ -58,13 +59,28 @@ const buildPilotStudies = function buildPilotStudies() {
               label: '縱然',
               pron: 'ㄗㄨㄥˋ ㄖㄢˊ',
               meaning: '설령 ~하더라도',
-              flowTag: '가상의 파도 → 흔들리지 않는 결론 기둥',
-              sentence: '縱然將來鎮上新建了大路，沒人再走這條舊石道，這份早年的地圖也依然值得留存。',
-              markers: ['縱然', '也', '依然'],
-              note: '아직 안 일어난 점선 파도(극단적 가정)가 밀려와도, 뒤의 실선 결론 기둥은 꿈쩍 않고 서 있다.',
+              sentence: '縱然將來捷運一路延伸到郊區，往返市區方便得多，老街裡那家手工茶行也會有熟客特地造訪。',
+              markers: ['縱然', '也'],
+              note: '아직 안 일어난 점선 파도(극단적 가정)가 밀려와도, 뒤의 실선 결론 기둥은 흔들리지 않고 서 있다.',
               glosses: [
-                gloss('依然', 'ㄧ ㄖㄢˊ', '여전히 (문어체 결)', '仍然과 뜻은 같으나 문어체 기록에 잘 어울림'),
-                gloss('留存', 'ㄌㄧㄡˊ ㄘㄨㄣˊ', '남겨 보관하다', '留(남기다) + 存(보존하다)')
+                gloss('延伸', 'ㄧㄢˊ ㄕㄣ', '연장되다, 뻗어 나가다', '지하철 노선이 교외까지 이어짐'),
+                gloss('熟客', 'ㄕㄨˊ ㄎㄜˋ', '단골손님', '熟(익숙한) + 客(손님)'),
+                gloss('造訪', 'ㄗㄠˋ ㄈㄤˇ', '방문하다, 찾아가다', '먼 길을 일부러(特地) 들르는 동작')
+              ]
+            },
+            {
+              id: 'yiran',
+              sign: 'yiran',
+              label: '依然',
+              pron: 'ㄧ ㄖㄢˊ',
+              meaning: '여전히 (문어·서사 결)',
+              sentence: '這十年來夜市入口換了好幾輪招牌，連原本的騎樓都重新整修過，那攤賣豆花的老夫妻依然每天傍晚準時出攤。',
+              markers: ['依然'],
+              note: '위아래 배경(간판·건물)은 계속 바뀌지만 가운데 한 줄기만 끊기지 않고 이어진다. 仍然과 뜻은 같고 문어·서사 어감이 조금 더 부드럽다.',
+              glosses: [
+                gloss('騎樓', 'ㄑㄧˊ ㄌㄡˊ', '대만 특유의 1층 아케이드 보행로', '건물 1층 안쪽으로 비를 피하며 걷는 통로'),
+                gloss('整修', 'ㄓㄥˇ ㄒㄧㄡ', '보수·리모델링하다', '낡은 곳을 새로 고쳐 단장함'),
+                gloss('出攤', 'ㄔㄨ ㄊㄢ', '노점을 열다, 장사를 시작하다', '야시장 좌판을 차림')
               ]
             }
           ]
@@ -76,7 +92,7 @@ const buildPilotStudies = function buildPilotStudies() {
           flowTag: '인정 뒤 더 무거운 한계로 기울기',
           prefix: '舊圖上的標記固然能幫我們找出三十年前的水道走向，不過',
           markers: ['固然', '不過'],
-          question: '표지판의 흐름을 따라, 자연스럽게 이어질 중국어 구절은?',
+          question: '앞의 인정(固然)과 전환(不過)을 받아, 자연스럽게 이어질 중국어 구절은?',
           options: [
             opt('skip-check', '因此我們根本不必親自去現場查看現在的河道。', '앞의 장점만으로 현장 확인을 생략하는 결론이야. 固然…不過… 뒤에는 앞 가치를 인정하되 한계나 주의점을 짚는 내용이 와야 해.'),
             opt('same-dir', '而且它也詳細記錄了當年每一座石橋的建造年份。', '그건 앞의 장점을 같은 방향으로 더 보태는 말(而且)이야. 不過로 방향을 꺾은 뒤에는 달라진 한계가 이어져야 해.'),
@@ -162,12 +178,12 @@ const buildPilotStudies = function buildPilotStudies() {
       sign: 'xianran',
       title: '근거 · 필연 · 확신',
       zh: '顯然 · 必然 · 當然 · 不盡然',
-      summary: '빛 투사(顯然) · 경사로 궤도(必然) · 화자 프레임(當然) · 일부 깨기(不盡然) 심상으로 판단의 결을 가른다.',
+      summary: '일상 장면으로 4개 판단 표지판의 심상을 익힌 뒤, 삼계진 현장 보고서에서 표지판 없이 구별하고 확인한다.',
       tasks: [
         {
           id: 'f4-lab-epistemic',
           kind: 'contrast-lab',
-          title: '의미 흐름 표지판 · 顯然 / 必然 / 當然',
+          title: '의미 흐름 표지판 · 顯然 / 必然 / 當然 / 不盡然',
           variants: [
             {
               id: 'xianran',
@@ -175,13 +191,13 @@ const buildPilotStudies = function buildPilotStudies() {
               label: '顯然',
               pron: 'ㄒㄧㄢˇ ㄖㄢˊ',
               meaning: '명백히, 분명히',
-              flowTag: '눈앞 단서 → 빛이 비춰 윤곽이 드러남',
-              sentence: '這片石壁的苔蘚已經乾透，高處卻還卡著新鮮草葉。顯然，前天夜裡的水位一度漲得非常高。',
+              sentence: '客廳的窗台積了一層雨水，陽台上的衣服卻還沒收進來。顯然，出門前屋主根本沒料到午後會突然變天。',
               markers: ['卻', '顯然'],
-              note: '바닥의 단서(마른 이끼·높은 풀잎)에서 빛이 비춰져 숨은 상황이 선명히 드러나는 추론이다.',
+              note: '눈앞 단서(빗물 고인 창틀·안 걷은 빨래)에서 빛이 비춰져 숨은 상황이 선명히 드러나는 추론이다.',
               glosses: [
-                gloss('苔蘚', 'ㄊㄞˊ ㄒㄧㄢˇ', '이끼', '돌벽(石壁)에 붙어 마른 것'),
-                gloss('一度', 'ㄧˊ ㄉㄨˋ', '한때, 일시적으로', '지금은 낮지만 그날 밤 한때 올라갔던 시점')
+                gloss('窗台', 'ㄔㄨㄤ ㄊㄞˊ', '창틀, 창턱', '빗물이 고인 창문 아래턱'),
+                gloss('沒料到', 'ㄇㄟˊ ㄌㄧㄠˋ ㄉㄠˋ', '미처 예상하지 못하다', '料(짐작하다) + 到'),
+                gloss('變天', 'ㄅㄧㄢˋ ㄊㄧㄢ', '날씨가 갑자기 바뀌다', '맑던 하늘이 급변해 비가 옴')
               ]
             },
             {
@@ -190,14 +206,13 @@ const buildPilotStudies = function buildPilotStudies() {
               label: '必然',
               pron: 'ㄅㄧˋ ㄖㄢˊ',
               meaning: '필연적으로, 반드시',
-              flowTag: '조건 개방 → 피할 수 없는 낙하 궤도',
-              sentence: '水門主軸已經出現一道深裂縫；如果在汛期來臨前仍不更換，水量暴漲時齒輪必然會斷裂。',
+              sentence: '這條山區公路的邊坡已經出現鬆動；如果在颱風登陸前仍不加固，豪雨一來必然會發生坍方。',
               markers: ['如果', '仍', '必然'],
-              note: '조건 게이트가 열리면 경사로 위의 구슬처럼 인과 법칙상 피할 수 없이 귀결되는 단선 궤도다.',
+              note: '조건 문이 열리면 경사로 위 구슬처럼 인과 법칙상 피할 수 없이 굴러떨어지는 단선 귀결이다.',
               glosses: [
-                gloss('汛期', 'ㄒㄩㄣˋ ㄑㄧˊ', '홍수기, 장마·범람기', '뒤의 水量暴漲(수량 폭증)으로 시기를 추론 가능'),
-                gloss('暴漲', 'ㄅㄠˋ ㄓㄤˇ', '갑자기 불어나다', '暴(갑자기 거세게) + 漲(물이 불다)'),
-                gloss('斷裂', 'ㄉㄨㄢˋ ㄌㄧㄝˋ', '부러져 갈라지다', '深裂縫(깊은 균열)이 끝내 부러지는 결과')
+                gloss('邊坡', 'ㄅㄧㄢ ㄆㄛ', '도로 옆 비탈면', '산악 도로 가장자리의 경사면'),
+                gloss('鬆動', 'ㄙㄨㄥ ㄉㄨㄥˋ', '느슨해지다, 지반이 약해지다', '단단하던 흙·돌이 풀어진 상태'),
+                gloss('坍方', 'ㄊㄢ ㄈㄤ', '산사태, 도로 붕괴', '대만 뉴스에서 비탈면 붕괴를 가리키는 핵심 어휘')
               ]
             },
             {
@@ -206,13 +221,26 @@ const buildPilotStudies = function buildPilotStudies() {
               label: '當然',
               pron: 'ㄉㄤ ㄖㄢˊ',
               meaning: '당연히, 물론',
-              flowTag: '화자 프레임 안의 확신 (외부 검증은 별개)',
-              sentence: '那張泛黃的舊圖旁寫著一行小字：「水道既已通暢，鎮上所有買賣當然都離不開這條水路。」',
-              markers: ['既', '當然'],
-              note: '외부 궤도가 아니라 화자의 말풍선 프레임 안에 찍힌 확신이다. 프레임 밖 사실 여부와는 따로 읽는다.',
+              sentence: '網路評論裡有人寫道：「這家餐廳開在車站正對面，平日中午當然一位難求。」',
+              markers: ['當然'],
+              note: '외부 궤도가 아니라 화자의 말풍선 프레임 안에 찍힌 확신이다. 실제 만석 여부는 프레임 밖에서 따로 본다.',
               glosses: [
-                gloss('通暢', 'ㄊㄨㄥ ㄔㄤˋ', '막힘없이 잘 통하다', '수로가 막히지 않고 순조로운 상태'),
-                gloss('離不開', 'ㄌㄧˊ ㄅㄨˋ ㄎㄞ', '~을 떠날 수 없다, 필수적으로 의존하다', '거래가 수로에 전적으로 매여 있다는 주장')
+                gloss('網路評論', 'ㄨㄤˇ ㄌㄨˋ ㄆㄧㄥˊ ㄌㄨㄣˋ', '온라인 리뷰·댓글', '누군가의 주관적 평가 출처'),
+                gloss('一位難求', 'ㄧˊ ㄨㄟˋ ㄋㄢˊ ㄑㄧㄡˊ', '자리 잡기가 하늘의 별 따기다', '손님이 몰려 빈자리를 구하기 매우 어려움')
+              ]
+            },
+            {
+              id: 'bujinran',
+              sign: 'bujinran',
+              label: '不盡然',
+              pron: 'ㄅㄨˋ ㄐㄧㄣˋ ㄖㄢˊ',
+              meaning: '꼭 그렇지만은 않다',
+              sentence: '朋友說：「現在大家都在手機上看新聞，紙本雜誌早就完全沒人買了。」我搖搖頭說：「這話倒也不盡然，至少幾本專題刊物還是有固定讀者。」',
+              markers: ['不盡然', '至少'],
+              note: '100% 주장("完全沒人買")을 전부 뒤집지 않고, 반례 한 조각만 떼어내 지나친 단정을 깨는 심상이다.',
+              glosses: [
+                gloss('紙本', 'ㄓˇ ㄅㄣˇ', '종이책·인쇄본', '手機(디지털)와 대비되는 종이 매체'),
+                gloss('專題刊物', 'ㄓㄨㄢ ㄊㄧˊ ㄎㄢ ㄨˋ', '기획 특집 간행물', '특정 주제를 깊게 다루는 잡지')
               ]
             }
           ]
@@ -407,6 +435,10 @@ const buildPilotModel = function buildPilotModel(studies) {
       if (!st.id || !st.tasks.length) throw Error('invalid study ' + st.id);
       if (st.tasks[0].kind !== 'contrast-lab') throw Error('study must start with contrast-lab ' + st.id);
       if (st.tasks.at(-1).kind !== 'reading') throw Error('study must end with reading ' + st.id);
+      const headerTerms = st.zh.split('·').map(x => x.trim()).filter(Boolean);
+      if (st.tasks[0].variants.length !== headerTerms.length) {
+        throw Error('contrast-lab variant count must match room words ' + st.id);
+      }
       for (const t of st.tasks) {
         if (ids.has(t.id)) throw Error('duplicate task ' + t.id);
         ids.add(t.id);
