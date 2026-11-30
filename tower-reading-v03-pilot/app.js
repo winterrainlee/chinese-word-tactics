@@ -159,10 +159,10 @@
       '<button type="button" class="vocab-chip" lang="zh-Hant" data-action="gloss" data-id="' + esc(g.word) + '" aria-pressed="' + (picked?.word === g.word) + '">' + esc(g.word) + '</button>'
     ).join('');
     const detail = picked
-      ? '<p class="vocab-gloss"><strong lang="zh-Hant">' + esc(picked.word) + '</strong><small>' + esc(picked.pron) + '</small> ' + esc(picked.meaningKo) + (picked.inferHintKo ? '<br><small>추론 단서: ' + esc(picked.inferHintKo) + '</small>' : '') + '</p>'
-      : '<p class="vocab-gloss"><small>궁금한 단어만 눌러서 확인해 봐. (무료 · 판정 영향 없음)</small></p>';
+      ? '<p class="vocab-gloss"><strong lang="zh-Hant">' + esc(picked.word) + '</strong><small>' + esc(picked.pron) + '</small> ' + esc(picked.meaningKo) + (picked.inferHintKo ? '<br><small>' + esc(picked.inferHintKo) + '</small>' : '') + '</p>'
+      : '';
     return '<details class="vocab-drawer"' + (glossOpen ? ' open' : '') + '>' +
-      '<summary><span>어휘 힌트 · 먼저 문맥으로 추론해 보기 (' + glosses.length + ')</span><span>' + (glossOpen ? '접기' : '열기') + '</span></summary>' +
+      '<summary><span>어휘 힌트 (' + glosses.length + ')</span><span>' + (glossOpen ? '접기' : '열기') + '</span></summary>' +
       '<div class="vocab-chips">' + chips + '</div>' + detail +
     '</details>';
   }
@@ -173,7 +173,7 @@
     const tabs = t.variants.map(item =>
       '<button type="button" lang="zh-Hant" data-action="explore" data-id="' + esc(item.id) + '" aria-pressed="' + (item.id === v.id) + '">' + esc(item.label) + '</button>'
     ).join('');
-    return header(st.title, st.floorLabel + ' · 의미 흐름 표지판', (state.index + 1) + ' / ' + st.tasks.length) +
+    return header(st.title, st.floorLabel, (state.index + 1) + ' / ' + st.tasks.length) +
       '<section class="lesson">' +
         '<div class="learn-tabs" role="group" aria-label="표지어 비교">' + tabs + '</div>' +
         '<article class="study-card">' +
@@ -183,12 +183,11 @@
             '<p class="flow-note" aria-live="polite">' + esc(v.note) + '</p>' +
           '</div>' +
           '<div class="paper-body">' +
-            '<span class="caption">일상 예문에서 느끼기</span>' +
             '<p class="source-text" lang="zh-Hant">' + highlight(v.sentence, v.markers) + '</p>' +
           '</div>' +
         '</article>' +
         renderGlossDrawer(v.glosses) +
-        '<button type="button" class="primary" data-action="next">적용으로 넘어가기</button>' +
+        '<button type="button" class="primary" data-action="next">다음으로</button>' +
       '</section>';
   }
 
@@ -206,21 +205,14 @@
       '</button>';
     }).join('');
     const signPanel = state.attempted
-      ? '<div class="flow-stage reveal-panel">' +
-          '<div class="flow-stage-top">' +
-            '<span class="flow-badge"><span class="zh-pill" lang="zh-Hant">' + esc(t.markers.join(' · ')) + '</span></span>' +
-            '<span class="flow-tag">' + esc(t.flowTag) + '</span>' +
-          '</div>' +
-          flowSignSvg(t.sign, { pending: !state.solved }) +
-        '</div>'
+      ? '<div class="flow-stage reveal-panel">' + flowSignSvg(t.sign, { pending: !state.solved }) + '</div>'
       : '';
     const fb = state.last
-      ? '<div role="status" class="feedback ' + (state.last.correct ? '' : 'wrong') + '"><strong>' + (state.last.correct ? '✓ 흐름이 자연스럽게 이어졌어' : '표지판의 방향을 다시 살펴보자') + '</strong>' + esc(state.last.feedback) + '</div>'
+      ? '<div role="status" class="feedback ' + (state.last.correct ? '' : 'wrong') + '"><strong>' + (state.last.correct ? '✓' : '다시 살펴보자') + '</strong>' + esc(state.last.feedback) + '</div>'
       : '';
-    return header(st.title, st.floorLabel + ' · 전방 이어 읽기', (state.index + 1) + ' / ' + st.tasks.length) +
+    return header(st.title, st.floorLabel, (state.index + 1) + ' / ' + st.tasks.length) +
       '<article class="study-card">' +
         '<div class="paper-body">' +
-          '<span class="caption">삼계진 기록 · 앞에서부터 이어 읽기</span>' +
           '<p class="source-text" lang="zh-Hant">' + sourceHtml + '</p>' +
         '</div>' +
         signPanel +
@@ -229,7 +221,7 @@
         '<h2>' + esc(t.question) + '</h2>' +
         '<div class="options">' + optionsHtml + '</div>' +
         fb +
-        (state.solved ? '<button type="button" class="primary" data-action="next">다음 단계로</button>' : '') +
+        (state.solved ? '<button type="button" class="primary" data-action="next">다음으로</button>' : '') +
         renderGlossDrawer(t.glosses) +
       '</section>';
   }
@@ -247,20 +239,13 @@
         ).join('') + '</div>'
       : '';
     const signPanel = state.attempted
-      ? '<div class="flow-stage reveal-panel">' +
-          '<div class="flow-stage-top">' +
-            '<span class="flow-badge">원문 흐름 확인</span>' +
-            '<span class="flow-tag">' + esc(t.flowTag) + '</span>' +
-          '</div>' +
-          flowSignSvg(t.sign) +
-        '</div>'
+      ? '<div class="flow-stage reveal-panel">' + flowSignSvg(t.sign) + '</div>'
       : '';
     const fb = state.last
-      ? '<div role="status" class="feedback ' + (state.last.correct ? '' : 'wrong') + '"><strong>' + (state.last.correct ? '✓ 원문 흐름을 정확히 짚었어' : '표지판 흐름을 보고 다시 짚어 보자') + '</strong>' + esc(state.last.feedback) + '</div>'
+      ? '<div role="status" class="feedback ' + (state.last.correct ? '' : 'wrong') + '"><strong>' + (state.last.correct ? '✓' : '다시 살펴보자') + '</strong>' + esc(state.last.feedback) + '</div>'
       : '';
-    return header(st.title, st.floorLabel + ' · 원문 직접 지목', (state.index + 1) + ' / ' + st.tasks.length) +
-      '<section class="work"><h2>' + esc(t.question) + '</h2>' +
-      (state.solved ? '' : '<p class="scope-hint">' + esc(t.promptHint) + '</p>') + '</section>' +
+    return header(st.title, st.floorLabel, (state.index + 1) + ' / ' + st.tasks.length) +
+      '<section class="work"><h2>' + esc(t.question) + '</h2></section>' +
       '<article class="study-card">' +
         '<div class="paper-body">' +
           '<p class="scope-paragraph" lang="zh-Hant">' + paragraphHtml + '</p>' +
@@ -268,9 +253,9 @@
         '</div>' +
         signPanel +
       '</article>' +
-      (!state.solved ? '<button type="button" class="primary" data-action="check-clause"' + (state.selected ? '' : ' disabled') + '>이 구절로 확인</button>' : '') +
+      (!state.solved ? '<button type="button" class="primary" data-action="check-clause"' + (state.selected ? '' : ' disabled') + '>확인</button>' : '') +
       fb +
-      (state.solved ? '<button type="button" class="primary" data-action="next">무강조 연속 독해로</button>' : '') +
+      (state.solved ? '<button type="button" class="primary" data-action="next">다음으로</button>' : '') +
       renderGlossDrawer(t.glosses);
   }
 
@@ -280,12 +265,11 @@
       return '<button type="button" lang="zh-Hant" data-action="answer" data-id="' + esc(o.id) + '" class="' + cls + '"' + (state.solved ? ' disabled' : '') + '>' + esc(o.textZh) + '</button>';
     }).join('');
     const fb = state.last
-      ? '<div role="status" class="feedback ' + (state.last.correct ? '' : 'wrong') + '"><strong>' + (state.last.correct ? '✓ 무강조 연속 독해 완료' : '앞뒤 전환을 다시 확인해 보자') + '</strong>' + esc(state.last.feedback) + '</div>'
+      ? '<div role="status" class="feedback ' + (state.last.correct ? '' : 'wrong') + '"><strong>' + (state.last.correct ? '✓' : '다시 살펴보자') + '</strong>' + esc(state.last.feedback) + '</div>'
       : '';
-    return header(st.title, st.floorLabel + ' · 무강조 연속 독해', (state.index + 1) + ' / ' + st.tasks.length) +
+    return header(st.title, st.floorLabel, (state.index + 1) + ' / ' + st.tasks.length) +
       '<article class="study-card">' +
         '<div class="paper-body">' +
-          '<span class="caption">표지판 없는 B2 후반 원문</span>' +
           '<p class="source-text final" lang="zh-Hant">' + esc(t.paragraph) + '</p>' +
         '</div>' +
       '</article>' +
@@ -293,7 +277,7 @@
         '<h2>' + esc(t.question) + '</h2>' +
         '<div class="options">' + optionsHtml + '</div>' +
         fb +
-        (state.solved ? '<button type="button" class="primary" data-action="next">파일럿 마치기</button>' : '') +
+        (state.solved ? '<button type="button" class="primary" data-action="next">마치기</button>' : '') +
         renderGlossDrawer(t.glosses) +
       '</section>';
   }
@@ -302,29 +286,20 @@
     const cards = M.studies.map(st =>
       '<button type="button" class="room" data-action="start" data-study="' + esc(st.id) + '">' +
         '<span class="glyph" aria-hidden="true">' + flowSignSvg(st.sign, { mini: true }) + '</span>' +
-        '<span><span class="floor-tag">' + esc(st.floorLabel) + '</span><strong>' + esc(st.title) + '</strong><span class="terms" lang="zh-Hant">' + esc(st.zh) + '</span><small>' + esc(st.summary) + '</small></span>' +
+        '<span><span class="floor-tag">' + esc(st.floorLabel) + '</span><strong>' + esc(st.title) + '</strong><span class="terms" lang="zh-Hant">' + esc(st.zh) + '</span></span>' +
       '</button>'
     ).join('');
     root.innerHTML =
-      '<header><div class="head"><small>學術塔 · B2 후반 직독직해 파일럿 v0.3</small><h1>의미의 흐름 표지판</h1></div></header>' +
-      '<p class="lead">학습에서는 <strong>뜻 → 표지판 도식 → 일상 예문</strong>으로 심상을 익히고, 적용에서는 <strong>문장만으로 먼저 판단한 뒤 도식으로 확인</strong>합니다.</p>' +
-      '<div class="rooms">' + cards + '</div>' +
-      '<p class="quiet">본편 저장·해금·기존 v0.2 시험판에 영향을 주지 않아.</p>' +
-      '<p style="text-align:center"><a class="compare-link" href="../tower-reading-p1-test/">기존 v0.2 시험판과 비교해 보기 →</a></p>';
+      '<header><div class="head"><small>學術塔</small><h1>문장의 방향</h1></div></header>' +
+      '<div class="rooms">' + cards + '</div>';
   }
 
   function renderDone(st) {
     root.innerHTML = header(st.title, st.floorLabel) +
       '<section class="complete">' +
-        '<h2>파일럿 한 묶음을 마쳤어.</h2>' +
-        '<p>도식 없이 문장만으로 먼저 판단하고, 선택 뒤 도식으로 확인한 흐름이 어땠는지 돌아보자.</p>' +
-        '<ul class="checklist">' +
-          '<li>뜻 → 도식+설명 → 일상 예문 순서가 자연스럽게 읽혔나?</li>' +
-          '<li>적용에서 답을 고른 뒤 도식이 열리는 리듬이 직독직해 확인에 도움이 됐나?</li>' +
-          '<li>일상 예문(학습)에서 삼계진 기록(적용)으로 소재가 바뀌어도 심상이 이어졌나?</li>' +
-        '</ul>' +
-        '<button type="button" class="primary" data-action="home">파일럿 목록으로</button>' +
-        '<button type="button" class="secondary" data-action="start" data-study="' + esc(st.id) + '">같은 묶음 다시 해 보기</button>' +
+        '<h2>마쳤어.</h2>' +
+        '<button type="button" class="primary" data-action="home">목록으로</button>' +
+        '<button type="button" class="secondary" data-action="start" data-study="' + esc(st.id) + '">다시 하기</button>' +
       '</section>';
   }
 

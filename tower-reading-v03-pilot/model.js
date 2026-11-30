@@ -134,8 +134,8 @@ const buildPilotStudies = function buildPilotStudies() {
           kind: 'in-text-scope',
           sign: 'yiran',
           flowTag: '변화하는 배경 속 관통하는 한 줄',
-          question: '시간이 지나도 달라지지 않고 계속 이어지는 내용을 원문에서 직접 눌러 보자.',
-          promptHint: '원문 속 점선 구절 중 하나를 눌러 확인해 봐.',
+          question: '시간이 지나도 이어지는 내용을 원문에서 눌러 보자.',
+          promptHint: '',
           segments: [
             { text: '雖然這十幾年來' },
             { id: 's-shops', text: '市集兩旁的攤位換了好幾批主人', role: 'changed', roleLabel: '변화 1 (雖然)', feedbackKo: '이 구절은 雖然 안에서 주인이 여러 번 바뀌었다는 「변화」야. 아직 결론이 나오지 않았어.' },
@@ -157,7 +157,7 @@ const buildPilotStudies = function buildPilotStudies() {
           id: 'f2-reading-final',
           kind: 'reading',
           paragraph: '雖然近幾年鎮外修了比較寬闊的新路，不少商隊改走新路以節省時間，老一輩的車夫依然偏愛河邊那條舊道。新路固然平整好走，但每逢連日豪雨，低窪處容易積水，反而耽誤行程。縱然舊道彎路較多、坡度也陡，只要路基穩固，依然是雨季裡最可靠的選擇。',
-          question: '표지판 없이 끝까지 읽고, 원문의 논지를 가장 정확하게 담은 중국어 문장을 골라 보자.',
+          question: '원문의 내용과 맞는 문장은?',
           options: [
             opt('always-new', '新路既然寬闊平整，在任何天氣下都比舊道省時又可靠。', '固然平整好走만 읽고, 연일 호우 때 저지대 침수(低窪處積水)로 오히려 지체된다는 但…反而… 전환을 놓쳤어.'),
             opt('balanced', '新路平時固然省時好走，但遇豪雨容易積水；舊道雖多彎坡，雨季裡依然較為可靠。'),
@@ -295,8 +295,8 @@ const buildPilotStudies = function buildPilotStudies() {
           kind: 'in-text-scope',
           sign: 'biran',
           flowTag: '관찰 → 顯然 추론 → 必然 필연 궤도',
-          question: '아직 일어나지 않았지만 조건이 겹치면 피할 수 없다고 보는 결과를 원문에서 직접 눌러 보자.',
-          promptHint: '원문 속 점선 구절 중 하나를 눌러 확인해 봐.',
+          question: '조건이 겹치면 피할 수 없다고 보는 결과를 원문에서 눌러 보자.',
+          promptHint: '',
           segments: [
             { text: '研究員在檢修閘門時，發現' },
             { id: 'e-obs', text: '門板底部已經滲水，木栓也有明顯腐蝕', role: 'observed', roleLabel: '직접 관찰', feedbackKo: '이건 연구원이 현장에서 눈으로 직접 확인한 「관찰 사실」이야.' },
@@ -320,7 +320,7 @@ const buildPilotStudies = function buildPilotStudies() {
           id: 'f4-reading-final',
           kind: 'reading',
           paragraph: '原本大家以為那座荒廢多年的老水閘早已卡死，前幾天試著轉動把手時，閘門竟然還能勉強開合。不過，工匠細看後發現底部石槽已有裂縫，而且水流從旁滲出。顯然，光靠還能開合並不能證明結構安全；如果豪雨再次來襲，裂縫必然會進一步擴大。有人說老水閘已毫無留用價值，這倒也不盡然，至少它的引水位置仍值得新工程參考。',
-          question: '표지판 없이 끝까지 읽고, 관리자에게 전달할 가장 정확한 중국어 요약은?',
+          question: '관리자에게 전달할 알맞은 보고는?',
           options: [
             opt('safe-now', '老水閘既然還能開合，表示結構依然安全，不必急著處理底部的裂縫。', '竟然還能開合만 보고, 그 뒤의 不過·顯然·如果…必然… 경고를 전부 놓쳤어.'),
             opt('balanced-report', '水閘雖仍能勉強開合，但已有裂縫滲水，遇豪雨恐惡化；雖須防範風險，其引水位置仍有參考價值。'),
