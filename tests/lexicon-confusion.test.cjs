@@ -100,12 +100,23 @@ test('every practiceStages entry maps to a real main STAGES id and valid item wo
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8'), ctx);
   }
   const stageIds = new Set(vm.runInContext('STAGES.map(s => s.id)', ctx));
+  const towerCodeById = new Map(
+    vm.runInContext('AcademicTowerContent.bundle.rooms.map(r => [r.id, r.floorCode])', ctx)
+  );
   for (const set of ctx.LexiconConfusion.SETS) {
     assert.ok(Array.isArray(set.practiceStages) && set.practiceStages.length >= 1, `${set.id} must declare practiceStages`);
     const itemWords = new Set(set.items.map(i => i.word));
     for (const ps of set.practiceStages) {
       assert.ok(stageIds.has(ps.stageId), `${set.id} references unknown stageId: ${ps.stageId}`);
       assert.ok(ps.labelKo && Array.isArray(ps.words) && ps.words.length >= 1, `${set.id}/${ps.stageId} invalid practiceStage`);
+      if (towerCodeById.has(ps.stageId)) {
+        const expectedCode = towerCodeById.get(ps.stageId);
+        assert.ok(
+          ps.labelKo.startsWith(`학술탑 ${expectedCode} · `),
+          `${set.id}/${ps.stageId} labelKo "${ps.labelKo}" must start with "학술탑 ${expectedCode} · "`
+        );
+        assert.doesNotMatch(ps.labelKo, /03A|03B|04A|3-3|3-4/);
+      }
       for (const w of ps.words) {
         assert.ok(itemWords.has(w), `${set.id}/${ps.stageId} word not in set.items: ${w}`);
       }

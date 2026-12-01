@@ -50,6 +50,17 @@ test('valid backup produces a safe summary before restore', () => {
   assert.equal(checked.summary.completedStages, 1);
   assert.equal(checked.summary.discoveredWords, 1);
   assert.equal(checked.summary.chapter1Complete, false);
+  assert.equal(checked.summary.chapter2Complete, false);
+
+  const seed2 = validSeed();
+  seed2[K.journey] = JSON.stringify({
+    ...JSON.parse(seed2[K.journey]),
+    completedMilestones: ['chapter1-complete', 'chapter2-complete']
+  });
+  const checked2 = SaveData.validateBackup(SaveData.createBackup(storage(seed2), { createdAt: '2026-12-01T12:00:00.000Z' }));
+  assert.equal(checked2.ok, true);
+  assert.equal(checked2.summary.chapter1Complete, true);
+  assert.equal(checked2.summary.chapter2Complete, true);
 });
 
 test('restore replaces only known game keys and leaves unrelated same-origin data alone', () => {

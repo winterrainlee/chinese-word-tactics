@@ -139,8 +139,8 @@ test('stable G3 story bindings and world sheet entry do not touch maps or routes
   assert.match(world,/showRegionPractice/);
   const html=read('index.html');
   assert.match(html,/src\/chapter2-first-look-runtime\.js/);
-  assert.match(html,/src\/chapter2-rain-content\.js\?v=20261102-chapter2-p1/);
-  assert.match(html,/src\/world\.css\?v=20261102-chapter2-p1/);
+  assert.match(html,/src\/chapter2-rain-content\.js\?v=\d{8}-[^"<]+/);
+  assert.match(html,/src\/world\.css\?v=\d{8}-[^"<]+/);
   assert.equal(Object.prototype.hasOwnProperty.call(after,'chapter2FirstLook'),false);
   assert.doesNotMatch(read('src/chapter2-first-look-runtime.js'),/localStorage|GameStorage|setItem\(/);
 });

@@ -25,27 +25,44 @@
 #innRoomView .innDeskKeepsakeHole{display:none}
 #innRoomView .innDeskKeepsake.observation-card .innDeskKeepsakeMark{background:#f9f1df;border-color:#b4a38b;color:#554e42}
 #innRoomView .innDeskKeepsake.observation-card::after{display:none}
+#innRoomView .innDeskKeepsake.journey-receipt .innDeskKeepsakeMark{position:relative;background:#fbf4e4;border-color:#b49d7e;color:#544230}
+#innRoomView .innDeskKeepsake.journey-receipt .innDeskKeepsakeMark::after{content:"";position:absolute;right:2px;bottom:2px;width:5px;height:5px;border-radius:1px;background:#b64c3a;opacity:.82}
+#innRoomView .innDeskKeepsake.journey-receipt::after{display:none}
 #innRoomView .innDeskKeepsake.west-pass{left:13%;top:64%}
 #innRoomView .innDeskKeepsake.east-pass{left:27%;top:65%}
 #innRoomView .innDeskKeepsake.pass-single{left:21%;top:64%}
 #innRoomView .innDeskKeepsake.guide-plaque{left:33%;top:17%}
 #innRoomView .innDeskKeepsake.repair-plaque{left:48%;top:17%}
-#innRoomView .innDeskKeepsake.observation-card{left:80%;top:30%}
+#innRoomView .innDeskKeepsake.observation-card{left:85.5%;top:29%}
+#innRoomView .innDeskKeepsake.journey-receipt{left:72.5%;top:28%}
 .innRoomAssetStatus{position:absolute;bottom:8px;left:8px;right:8px;background:#fff8e9ec;z-index:300;padding:8px;font-size:13px;border-radius:6px}
 .innRoomAssetStatus button{min-height:44px;min-width:44px}
 .innSceneTarget:focus-visible span{display:block}
-.innSceneFooter{box-sizing:border-box;align-items:flex-start;width:100%;height:190px;padding:12px 8px 12px 12px;gap:4px;font-size:14px;line-height:1.5}
-.innInfo{flex:1;min-width:0;height:100%;overflow:auto;overscroll-behavior:contain;color:#514739;text-align:left}
+.innSceneTarget.has-notice{overflow:visible}
+.innKeeperNotice{position:absolute;right:10%;top:8%;width:10px;height:10px;border-radius:50%;pointer-events:none;background:#f4d47c;border:1.5px solid #8c6228;box-shadow:0 0 0 2px rgba(255,248,227,.72),0 0 8px 2px rgba(240,202,110,.78);animation:innNoticePulse 2.4s ease-in-out infinite}
+@keyframes innNoticePulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.16);opacity:1}}
+.innSceneFooter{box-sizing:border-box;align-items:flex-start;width:100%;min-height:190px;padding:12px 8px 16px 12px;gap:4px;font-size:14px;line-height:1.5}
+.innInfo{flex:1;min-width:0;color:#514739;text-align:left}
 .innInfo:focus-visible{outline:2px solid #315a70;outline-offset:2px}
-.innWord{font-size:27px;line-height:1.25;font-weight:650;color:#372e25}
-.innPronunciation{font-size:16px;margin-top:4px;color:#71614c}
-.innMeaning{font-size:16px;margin-top:6px;color:#40372d}
-.innNote{font-size:14px;margin-top:5px;color:#6a5d4d}
-.innDialogue{font-size:21px;line-height:1.55;color:#372e25}
+.innWord{font-size:26px;line-height:1.2;font-weight:650;color:#372e25}
+.innPronunciation{font-size:15px;margin-top:2px;color:#71614c}
+.innMeaning{font-size:16px;margin-top:4px;color:#40372d}
+.innNote{font-size:14px;margin-top:4px;color:#6a5d4d}
+.innDialogue{font-size:21px;line-height:1.55;color:#372e25;overflow-wrap:anywhere}
+.innDialogue[data-pronunciation="true"]{line-height:2.05;padding-top:.25em}
+.innDialogue .innRubyKeep{white-space:nowrap}
+.innDialogue ruby{display:inline-block;position:relative;width:1em;height:1em;line-height:1;vertical-align:baseline;ruby-position:over;ruby-align:center;white-space:nowrap}
+.innDialogue rb{display:block;width:1em;line-height:1;text-align:center}
+.innDialogue rt{display:contents;margin:0;padding:0;font-size:.34em;line-height:0;white-space:nowrap;user-select:none;pointer-events:none}
+.innDialogue .storyPronunciation{display:block;position:absolute;left:50%;bottom:100%;min-width:100%;width:max-content;margin:0;padding:0;transform:translateX(-50%);font-family:"PingFang TC","Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;font-size:1em;line-height:1.2;text-align:center;color:#6b655d;font-weight:650;letter-spacing:0;white-space:nowrap}
+.innInfoActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.innSceneFooter .innActionBtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #a89578;background:#f7efe0;color:#4a3d2e;font-size:13px;font-weight:650;line-height:1.25;touch-action:manipulation}
+.innSceneFooter .innActionBtn:active{background:#efe3cc}
+.innSceneFooter .innActionBtn:focus-visible{outline:3px solid #315a70;outline-offset:2px}
 .innSceneFooter .innHelp{flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:50%;font-size:17px;color:#78674f;box-shadow:none}
 .innSceneFooter .innTranslation{border:0;padding:6px 0;text-decoration:underline;font-size:13px;min-height:44px}
 .innSceneLayer[data-hint-for],.innDeskKeepsakeMark{transition:filter .45s ease-out}
 .innSceneLayer.innHalo,.innDeskKeepsakeMark.innHalo{filter:drop-shadow(0 0 3px #fff2ccaa) drop-shadow(0 0 7px #fff2cc99)}
 .innHintPoint{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:#fff4d5aa;box-shadow:0 0 9px 5px #fff2cc77;transition:opacity .45s ease-out}
 .innHintPoint.innHalo{opacity:1}
-@media(prefers-reduced-motion:reduce){.innSceneLayer[data-hint-for],.innDeskKeepsakeMark,.innHintPoint{transition:none}}
+@media(prefers-reduced-motion:reduce){.innSceneLayer[data-hint-for],.innDeskKeepsakeMark,.innHintPoint{transition:none}.innKeeperNotice{animation:none}}

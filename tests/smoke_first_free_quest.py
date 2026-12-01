@@ -86,8 +86,8 @@ try:
         page.locator('#worldView').wait_for(state='visible')
 
         # The request can be postponed without changing progress or installing a marker.
+        # Returning to the visited inn enters the lobby directly in 1 tap.
         page.locator('.worldInnMarker').click()
-        page.locator('#worldInnEnter').click()
         page.locator('#innLobbyView').wait_for(state='visible')
         page.locator('#innLobbyTargets [data-interaction="keeper"]').click()
         assert page.locator('#sheet h2').inner_text() == '여관 주인의 부탁'
@@ -269,7 +269,6 @@ try:
         assert page.evaluate("GameFlow.progress().completedStages.includes('first-free-quest-forest')")
         assert page.locator('.worldForestQuestMarker.completed').count() == 1
         page.locator('.worldInnMarker').click()
-        page.locator('#worldInnEnter').click()
         page.locator('#innLobbyView').wait_for(state='visible')
         page.locator('#innLobbyTargets [data-interaction="keeper"]').click()
         assert page.locator('#firstQuestReport').is_visible()
@@ -291,9 +290,16 @@ try:
         assert 'first-free-quest-report' in saved['seenStories']
         assert 'quest-board-installed' in saved['seenStories']
 
+        # With 0 active forest quests, tapping the North Forest marker goes directly to practice in 1 tap.
+        page.locator('.worldForestQuestMarker').click()
+        page.locator('#journeyView').wait_for(state='visible')
+        assert page.locator('.journeyRegion[data-journey-region-id="north-forest"]').is_visible()
+        page.locator('[data-journey-filter="all"]').click()
+        page.evaluate('GameFlow.showWorld()')
+        page.locator('#worldView').wait_for(state='visible')
+
         # The board becomes a real scene object after reporting, not a button in the map sheet.
         page.locator('.worldInnMarker').click()
-        page.locator('#worldInnEnter').click()
         page.locator('#innLobbyView').wait_for(state='visible')
         board_target = page.locator('#innLobbyTargets [data-interaction="board"]')
         board_target.wait_for(state='visible')
@@ -335,7 +341,6 @@ try:
             ('north-forest-materials', 'north-forest-stage-4')
         ]:
             page.locator('.worldInnMarker').click()
-            page.locator('#worldInnEnter').click()
             page.locator('#innLobbyView').wait_for(state='visible')
             page.locator('#innLobbyTargets [data-interaction="board"]').click()
             page.locator(f'[data-quest-id="{quest_id}"]').click()
@@ -431,7 +436,14 @@ try:
         page.locator('.worldForestQuestMarker').click()
         forest_text = page.locator('#sheet').inner_text()
         assert '진행할 수 있는 의뢰가 2개' in forest_text
-        assert page.locator('#northForestGo').inner_text() == '진행 의뢰 들어가기\n북쪽 숲에서 이어갈 일을 선택해.\n→'
+        assert page.locator('#northForestGo').count() == 0
+        forest_choices = page.locator('.northForestQuestChoice')
+        assert forest_choices.count() == 2
+        assert forest_choices.evaluate_all('(items) => items.map(item => item.dataset.forestQuestId)') == [
+            'north-forest-signs', 'north-forest-materials'
+        ]
+        assert all(box['height'] >= 44 for box in forest_choices.evaluate_all(
+            '(items) => items.map(item => item.getBoundingClientRect().toJSON())'))
         assert page.locator('#northForestPractice').inner_text() == '의뢰 보기 · 다시 하기'
         assert '첫 자유 의뢰에서 다녀온 북쪽 숲이야' not in forest_text
         assert '지금은 새로 맡은 일이 없어' not in forest_text

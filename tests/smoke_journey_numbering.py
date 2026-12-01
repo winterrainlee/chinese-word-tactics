@@ -141,12 +141,12 @@ def assert_number_layout(page, width, height):
     assert all_numbers['stage:stage-5'] == '06'
     assert all_numbers['stage:first-free-quest-forest'] == '01'
     assert all_numbers['stage:north-forest-stage-8'] == '08'
-    assert all_numbers['stage:academic-tower-turn-03a-ran-family'] == '03A'
+    assert all_numbers['stage:academic-tower-turn-03a-ran-family'] == '2-2'
     assert page.locator('.journeyNode[data-node-id^="story:"] .journeyNodeNumber').count() == 0
 
     tower_optional = page.locator('[data-node-id="stage:academic-tower-turn-03a-ran-family"]')
     assert tower_optional.locator('.journeyType').inner_text() == '선택 연구'
-    assert '방향이 바뀌는 문장 03A' in tower_optional.get_attribute('aria-label')
+    assert '방향이 바뀌는 문장 2-2' in tower_optional.get_attribute('aria-label')
 
     page.locator('[data-journey-filter="stage"]').click()
     page.evaluate("document.querySelectorAll('#journeyList details').forEach(item => item.open = true)")

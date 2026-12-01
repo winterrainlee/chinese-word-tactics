@@ -73,10 +73,12 @@
     const storage = backup.storage || {};
     const journey = storage[STORAGE_KEYS.journey] || {};
     const lexicon = storage[STORAGE_KEYS.lexicon] || {};
+    const milestones = Array.isArray(journey.completedMilestones) ? journey.completedMilestones : [];
     return Object.freeze({
       createdAt: backup.createdAt || null,
       build: backup.build || null,
-      chapter1Complete: Array.isArray(journey.completedMilestones) && journey.completedMilestones.includes('chapter1-complete'),
+      chapter1Complete: milestones.includes('chapter1-complete'),
+      chapter2Complete: milestones.includes('chapter2-complete'),
       completedStages: Array.isArray(journey.completedStages) ? journey.completedStages.length : 0,
       seenStories: Array.isArray(journey.seenStories) ? journey.seenStories.length : 0,
       discoveredWords: Array.isArray(lexicon.discovered) ? lexicon.discovered.length : 0

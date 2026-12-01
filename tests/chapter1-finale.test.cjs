@@ -90,3 +90,33 @@ test('C06 runtime points the player to the inn and returns the ending to the act
   assert.ok(html.indexOf('chapter1-finale-content.js') < html.indexOf('journey-progress.js'));
   assert.ok(html.indexOf('world-inn-runtime.js') < html.indexOf('chapter1-finale-runtime.js'));
 });
+
+test('C06 finale sheet uses 이야기하기 inside the lobby and 들어가기 from the world map', () => {
+  const vm = require('node:vm');
+  let sheetHtml = '';
+  const lobbyView = { hidden: true };
+  const readyProgress = {
+    completedMilestones: ['gate-core', 'workshop-core', 'market-core', 'inn-unlocked'],
+    seenStories: ['gate-after-convoy', 'workshop-finale', 'market-after-m8']
+  };
+  const sandbox = {
+    GameFlow: { progress: () => readyProgress, enterRegion() {} },
+    TacticalGame: { openSheet: html => { sheetHtml = html; }, closeSheet() {} },
+    WorldInn: { preloadRoomBackground() {} },
+    document: { getElementById: id => id === 'innLobbyView' ? lobbyView : null },
+    window: { addEventListener() {} },
+    setTimeout: () => 1,
+    console
+  };
+  vm.runInNewContext(read('src/chapter1-finale-runtime.js'), sandbox, { filename: 'chapter1-finale-runtime.js' });
+
+  assert.equal(sandbox.Chapter1Finale.openFinaleInnSheet(), true);
+  assert.match(sheetHtml, /id="chapter1FinaleEnter">들어가기</);
+
+  assert.equal(sandbox.Chapter1Finale.openFinaleInnSheet({ fromLobby: true }), true);
+  assert.match(sheetHtml, /id="chapter1FinaleEnter">이야기하기</);
+
+  lobbyView.hidden = false;
+  assert.equal(sandbox.Chapter1Finale.openFinaleInnSheet(), true);
+  assert.match(sheetHtml, /id="chapter1FinaleEnter">이야기하기</);
+});

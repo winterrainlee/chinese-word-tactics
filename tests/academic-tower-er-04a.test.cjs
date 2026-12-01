@@ -146,6 +146,8 @@ test('T1 accepts both observations without treating current water as a wrong fac
   const c=setup(),er=c.AcademicTowerEr04A;
   let s=er.createState();
   const first=er.renderWorkbench(null,s);
+  assert.match(first,/3-2 · 1 \/ 5/);
+  assert.doesNotMatch(first,/04A/);
   assert.match(first,/academicErUpstream/);
   assert.match(first,/data-academic-action="er-observe"/);
   assert.doesNotMatch(first,/水門壞了|data-academic-action="er-select"/);

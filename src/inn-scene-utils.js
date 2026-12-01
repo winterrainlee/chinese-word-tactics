@@ -17,7 +17,45 @@
     const text=document.createElement('span');text.textContent=label.replace(/살펴보기|과 이야기하기/g,'');el.append(text);
     el.onclick=activate;return el;
   }
-  const timers=new WeakMap(), seen=new Set();
+  const timers=new WeakMap(), seen=new Set(), lastDialogue=new WeakMap();
+  const isHan=ch=>/\p{Script=Han}/u.test(ch);
+  const isTrailingPunct=ch=>/[，。！？；：、」』）】]/.test(ch);
+  function renderDialogueChinese(el,text,pronunciation) {
+    const enabled=globalThis.SettingsRuntime?.showPronunciation?.()===true;
+    const syllables=enabled&&typeof pronunciation==='string'&&pronunciation.trim()
+      ? pronunciation.trim().split(/\s+/) : null;
+    const chars=[...text];
+    const hanCount=chars.filter(isHan).length;
+    const valid=syllables&&syllables.length===hanCount ? syllables : null;
+    el.dataset.pronunciation=valid?'true':'false';
+    el.setAttribute('aria-label',text);
+    if(!valid){el.textContent=text;return;}
+    const fragment=document.createDocumentFragment();
+    let idx=0;
+    for(let i=0;i<chars.length;i++){
+      const ch=chars[i];
+      if(!isHan(ch)){fragment.append(document.createTextNode(ch));continue;}
+      const ruby=document.createElement('ruby');
+      const base=document.createElement('rb');
+      const reading=document.createElement('rt');
+      const readingText=document.createElement('span');
+      base.textContent=ch;
+      readingText.className='storyPronunciation';
+      readingText.textContent=valid[idx++]||'';
+      reading.setAttribute('aria-hidden','true');
+      reading.append(readingText);
+      ruby.append(base,reading);
+      if(i+1<chars.length&&isTrailingPunct(chars[i+1])){
+        const keep=document.createElement('span');
+        keep.className='innRubyKeep';
+        keep.append(ruby,document.createTextNode(chars[++i]));
+        fragment.append(keep);
+      }else{
+        fragment.append(ruby);
+      }
+    }
+    el.replaceChildren(fragment);
+  }
   function panel(scene,host) {
     if(host.dataset.innPanel)return;
     host.dataset.innPanel='true';host.className='innSceneFooter';
@@ -28,23 +66,50 @@
     const help=document.createElement('button');help.type='button';help.className='innHelp';help.textContent='?';
     help.setAttribute('aria-label','조사할 수 있는 위치 잠깐 보기');help.onclick=()=>hints(scene);
     host.append(content,help);reset(scene);
+    const view=scene.closest?.('.appView');
+    if(view&&typeof MutationObserver==='function'){
+      new MutationObserver(()=>{
+        if(view.hidden)return;
+        const saved=lastDialogue.get(scene);
+        const el=content.querySelector('.innDialogue');
+        if(saved&&el)renderDialogueChinese(el,saved.zh,saved.pronunciation);
+      }).observe(view,{attributes:true,attributeFilter:['hidden']});
+    }
   }
-  function info(sceneId,{zh='',pronunciation='',ko='',note='',dialogue=false}={}) {
+  function info(sceneId,{zh='',pronunciation='',ko='',note='',dialogue=false,actions=[]}={}) {
     const scene=document.getElementById(sceneId),content=scene?.parentElement.querySelector('.innInfo');
     if(!content)return;
     content.replaceChildren();
     function line(text,cls,lang){if(!text)return;const el=document.createElement('div');el.className=cls;el.textContent=text;if(lang)el.lang=lang;content.append(el);return el;}
-    line(zh,dialogue?'innDialogue':'innWord','zh-Hant');line(pronunciation,'innPronunciation','zh-Bopo');
     if(dialogue){
+      const el=line(zh,'innDialogue','zh-Hant');
+      if(el)renderDialogueChinese(el,zh,pronunciation);
+      lastDialogue.set(scene,{zh,pronunciation});
       const button=document.createElement('button');button.type='button';button.className='innTranslation';button.textContent='한국어 뜻 보기';button.setAttribute('aria-expanded','false');
       const meaning=line(ko,'innMeaning','ko');meaning.hidden=true;
       button.onclick=()=>{meaning.hidden=!meaning.hidden;button.setAttribute('aria-expanded',String(!meaning.hidden));button.textContent=meaning.hidden?'한국어 뜻 보기':'한국어 뜻 숨기기';};
       content.append(button);
-    }else line(ko,'innMeaning','ko');
-    line(note,'innNote','ko');content.scrollTop=0;
+    }else{
+      lastDialogue.delete(scene);
+      line(zh,'innWord','zh-Hant');line(pronunciation,'innPronunciation','zh-Bopo');
+      line(ko,'innMeaning','ko');
+    }
+    line(note,'innNote','ko');
+    if(Array.isArray(actions)&&actions.length){
+      const row=document.createElement('div');row.className='innInfoActions';
+      for(const action of actions){
+        if(!action||!action.label||typeof action.onClick!=='function')continue;
+        const btn=document.createElement('button');btn.type='button';btn.className=action.className||'innActionBtn';
+        if(action.id)btn.id=action.id;
+        btn.textContent=action.label;btn.onclick=action.onClick;
+        row.append(btn);
+      }
+      if(row.childNodes.length)content.append(row);
+    }
+    content.scrollTop=0;
     content.scrollIntoView({block:'nearest',behavior:'instant'});
   }
-  function reset(scene){const content=scene.parentElement.querySelector('.innInfo');if(content){content.textContent='물건이나 사람을 눌러봐.';content.scrollTop=0;}}
+  function reset(scene){lastDialogue.delete(scene);const content=scene.parentElement.querySelector('.innInfo');if(content){content.textContent='물건이나 사람을 눌러봐.';content.scrollTop=0;}}
   function point(target,x=50,y=50){const dot=document.createElement('i');dot.className='innHintPoint';dot.setAttribute('aria-hidden','true');dot.style.left=x+'%';dot.style.top=y+'%';target.append(dot);}
   function hints(scene,representatives) {
     clearTimeout(timers.get(scene));

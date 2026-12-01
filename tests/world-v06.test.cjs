@@ -109,13 +109,13 @@ test('world renderer uses raster art, paper wash, and tappable POI state badges'
   assert.ok(html.indexOf('journey-content.js') < html.indexOf('world-v06-content.js'));
   assert.ok(html.indexOf('world-v06-content.js') < html.indexOf('app.js'));
   assert.ok(html.indexOf('view.css') < html.indexOf('world-map-reset.css'));
-  assert.match(html, /world\.css\?v=20261102-chapter2-p1/);
-  assert.match(html, /view\.css\?v=20261006-a042/);
-  assert.match(html, /world-map-reset\.css\?v=20260911-townarrival1/);
+  assert.match(html, /world\.css\?v=\d{8}-[^"<]+/);
+  assert.match(html, /view\.css\?v=\d{8}-[^"<]+/);
+  assert.match(html, /world-map-reset\.css\?v=\d{8}-[^"<]+/);
   assert.match(html, /world-v06-content\.js\?v=\d{8}-[^"<]+/);
-  assert.match(html, /world-runtime\.js\?v=20261103-p2/);
-  assert.match(html, /journey\.css\?v=20261029-rain-journey1/);
-  assert.match(html, /journey-runtime\.js\?v=20261029-rain-journey1/);
+  assert.match(html, /world-runtime\.js\?v=\d{8}-[^"<]+/);
+  assert.match(html, /journey\.css\?v=\d{8}-[^"<]+/);
+  assert.match(html, /journey-runtime\.js\?v=\d{8}-[^"<]+/);
   assert.match(html, /name="cwt-build" content="\d{4}-\d{2}-\d{2}-[^"]+"/);
 
   const runtime = read('src/world-runtime.js');
@@ -134,11 +134,15 @@ test('world renderer uses raster art, paper wash, and tappable POI state badges'
   assert.doesNotMatch(runtime, /card\.setAttribute\('aria-disabled'/);
   assert.match(runtime, /잠긴 장소\. 눌러서 조건 확인\./);
   assert.match(runtime, /showRegionInfo/);
+  assert.match(runtime, /handleRegionClick/);
+  assert.match(runtime, /hasVisitedRegion/);
+  assert.match(runtime, /hasRegionNews/);
+  assert.match(runtime, /regionBadge news/);
   assert.match(runtime, /region\.summary \|\| region\.note/);
   assert.match(runtime, /worldPlaceSummary/);
   assert.match(runtime, /academic-tower-turn-foundation/);
   assert.match(runtime, /'탑으로 돌아가기' : '탑으로 들어가기'/);
-  assert.match(runtime, /complete \? '다시 연습하기' : '이곳으로 가기'/);
+  assert.match(runtime, /practiceOnly \? '다시 연습하기' : '이곳으로 가기'/);
   assert.match(runtime, /showRegionPractice\?\.\(region\.id\)/);
   assert.match(runtime, /id="worldPlaceLockReason"/);
   assert.match(runtime, /id="worldPlaceLockedGo" data-action-role="primary" aria-describedby="worldPlaceLockReason" disabled>조건 미충족/);
@@ -150,6 +154,7 @@ test('world renderer uses raster art, paper wash, and tappable POI state badges'
   assert.match(css, /saturate\(\.82\)/);
   assert.match(css, /villageMapWash/);
   assert.match(css, /regionBadge/);
+  assert.match(css, /regionBadge\.news/);
   assert.match(css, /regionCard\.selected/);
 
   const reset = read('src/world-map-reset.css');

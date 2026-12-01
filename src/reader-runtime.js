@@ -111,6 +111,7 @@
   function open(options = {}) {
     if (options.returnContext?.viewId === 'readerView') { TacticalGame.closeSheet(); return true; }
     origin = options.returnContext || GameFlow.captureViewContext();
+    $('readerBack').setAttribute('aria-label', origin?.viewId === 'innRoomView' ? '소년의 방으로 돌아가기' : '이전 화면으로');
     TacticalGame.showView('reader');
     if (!loaded) {
       loaded = true;
@@ -157,7 +158,12 @@
   };
   $('readerBack').onclick = () => {
     if (reading) readingScroll = window.scrollY;
-    save(); if (!GameFlow.restoreViewContext(origin)) GameFlow.showLanding();
+    save();
+    if (origin?.viewId === 'innRoomView' && !document.getElementById('innRoomView') && globalThis.WorldInn?.openRoom) {
+      globalThis.WorldInn.openRoom();
+      return;
+    }
+    if (!GameFlow.restoreViewContext(origin)) GameFlow.showLanding();
   };
   $('readerDelete').onclick = () => {
     $('readerDeleteConfirm').hidden = false; $('readerDeleteCancel').focus();

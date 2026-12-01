@@ -61,8 +61,8 @@
         themeKo: '전개와 정정',
         noteKo: '서류상의 추정을 확인하고 원인과 다음 단계를 정리하는 층.',
         plannedSlots: [
-          { code: '3-1', titleKo: '첨가와 초점 정정', expressions: ['而且', '不是…而是'] },
-          { code: '3-2', titleKo: '범위 한정과 제한', expressions: ['而已', '只是', '不過'] }
+          { code: '3-3', titleKo: '첨가와 초점 정정', expressions: ['而且', '不是…而是'] },
+          { code: '3-4', titleKo: '범위 한정과 제한', expressions: ['而已', '只是', '不過'] }
         ]
       },
       {
@@ -88,31 +88,31 @@
     ],
     rooms: [
       {
-        id: 'academic-tower-turn-01-que', number: '01', floor: 1, floorCode: '1-1', roomKind: 'story',
+        id: 'academic-tower-turn-01-que', number: '1-1', floor: 1, floorCode: '1-1', roomKind: 'story',
         introStoryId: 'academic-tower-turn-intro',
         titleKo: '수로 이용 검토',
         titleZh: '卻要重新判斷', expressions: ['卻'], implemented: true, requires: []
       },
       {
-        id: 'academic-tower-turn-02-raner', number: '02', floor: 1, floorCode: '1-2', roomKind: 'story',
+        id: 'academic-tower-turn-02-raner', number: '1-2', floor: 1, floorCode: '1-2', roomKind: 'story',
         titleKo: '장치 복구 검토',
         titleZh: '然而，記錄還沒結束', expressions: ['然而'], implemented: true,
         requires: ['academic-tower-turn-01-que']
       },
       {
-        id: 'academic-tower-turn-03-expectation', number: '03', floor: 1, floorCode: '1-3', roomKind: 'story',
+        id: 'academic-tower-turn-03-expectation', number: '1-3', floor: 1, floorCode: '1-3', roomKind: 'story',
         titleKo: '예상과 실제',
         titleZh: '果然，還是竟然？', expressions: ['果然', '竟然'], implemented: true,
         requires: ['academic-tower-turn-01-que']
       },
       {
-        id: 'academic-tower-turn-04-faner', number: '04', floor: 1, floorCode: '1-4', roomKind: 'story',
+        id: 'academic-tower-turn-04-faner', number: '1-4', floor: 1, floorCode: '1-4', roomKind: 'story',
         titleKo: '예상 대신 생긴 결과',
         titleZh: '沒有更快，反而停下來', expressions: ['反而'], implemented: true,
         requires: ['academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation']
       },
       {
-        id: 'academic-tower-turn-05-synthesis', number: '05', floor: 1, floorCode: '1-5', roomKind: 'story',
+        id: 'academic-tower-turn-05-synthesis', number: '1-5', floor: 1, floorCode: '1-5', roomKind: 'story',
         titleKo: '접속어 복원',
         titleZh: '把褪色的連接詞補回去', expressions: ['卻', '然而', '果然', '竟然', '反而'], implemented: true,
         requires: ['academic-tower-turn-04-faner']
@@ -127,7 +127,7 @@
     id: 'academic-tower-turn-01-que',
     title: '卻',
     subtitle: '수로 이용 검토',
-    kicker: '학술탑 · 방향이 바뀌는 문장 01',
+    kicker: '학술탑 · 1층 수로 기록대 1-1',
     grid: ['S'],
     goal: '找出句中轉折後的關鍵事實，保留前後兩端再作判斷。',
     rule: '앞 사실을 지우지 말고, 문장 안에서 방향이 꺾인 뒤 내용까지 함께 읽어.',
@@ -256,7 +256,7 @@
     id: 'academic-tower-turn-03-expectation',
     title: '果然／竟然',
     subtitle: '예상과 실제',
-    kicker: '학술탑 · 방향이 바뀌는 문장 03',
+    kicker: '학술탑 · 1층 수로 기록대 1-3',
     grid: ['S'],
     goal: '比較事前預計與實際結果，不以好壞誤判兩者關係。',
     rule: '결과의 좋고 나쁨이 아니라, 앞서 세운 예상과 실제 결과가 맞았는지 어긋났는지 비교해.',
@@ -409,7 +409,7 @@
     id: 'academic-tower-turn-02-raner',
     title: '然而',
     subtitle: '장치 복구 검토',
-    kicker: '학술탑 · 방향이 바뀌는 문장 02',
+    kicker: '학술탑 · 1층 수로 기록대 1-2',
     grid: ['S'],
     goal: '讀完兩份記錄，辨清局部改善與整體判斷的界線。',
     rule: '앞 기록의 성과를 지우지 말고, 뒤 기록으로 판단 범위를 어디까지 제한해야 하는지 읽어.',
@@ -540,7 +540,7 @@
     id: 'academic-tower-turn-04-faner',
     title: '反而',
     subtitle: '예상 대신 생긴 결과',
-    kicker: '학술탑 · 방향이 바뀌는 문장 04',
+    kicker: '학술탑 · 1층 수로 기록대 1-4',
     grid: ['S'],
     goal: '看清未發生的期待與反方向出現的替代結果。',
     rule: '단순한 놀람이나 대조를 넘어, 기대한 방향 대신 정반대 결과가 되튀어 나타난 역전을 읽어.',
@@ -703,7 +703,7 @@
     id: 'academic-tower-turn-05-synthesis',
     title: '接續詞',
     subtitle: '접속어 복원',
-    kicker: '학술탑 · 방향이 바뀌는 문장 05',
+    kicker: '학술탑 · 1층 수로 기록대 1-5',
     grid: ['S'],
     goal: '讀完整句子，選回褪色的連接詞。',
     rule: '빈칸만 보지 말고 앞뒤 문장을 끝까지 읽어. 순서·결과·덧붙임과 예상·대조·대체 관계를 구별해.',
@@ -816,9 +816,9 @@
     '既然': { p: 'ㄐㄧˋ ㄖㄢˊ', k: '이미 그러한 이상; 확인된 상황을 뒤 판단의 전제로 삼다', ex: '既然已經確認齒輪損壞，就先修復它。', rule: '아직 모르는 조건이 아니라 이미 성립한 사실에서 다음 판단을 시작해.' },
     '不然': { p: 'ㄅㄨˋ ㄖㄢˊ', k: '그렇지 않으면; 앞 행동을 하지 않을 경우의 귀결을 잇다', ex: '先把記錄綁好，不然紙張會散開。', rule: '앞 행동 다음에 일어난다는 순서가 아니라, 그렇게 하지 않을 경우를 읽어.' }
   });
-  bundle.rooms.push({ id: 'academic-tower-turn-03a-ran-family', number: '03A', floor: 2, floorCode: '2-2', roomKind: 'story', titleKo: '색인 옆의 메모', titleZh: '索引旁的筆記', expressions: [], implemented: true, optional: true, sideGroup: 'branch', requires: ['academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation'] });
+  bundle.rooms.push({ id: 'academic-tower-turn-03a-ran-family', number: '2-2', floor: 2, floorCode: '2-2', roomKind: 'story', titleKo: '색인 옆의 메모', titleZh: '索引旁的筆記', expressions: [], implemented: true, optional: true, sideGroup: 'branch', requires: ['academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation'] });
   STAGES.push({
-    id: 'academic-tower-turn-03a-ran-family', title: '색인 옆의 메모', subtitle: '색인 옆의 메모', kicker: '학술탑 · 선택 연구 03A',
+    id: 'academic-tower-turn-03a-ran-family', title: '색인 옆의 메모', subtitle: '색인 옆의 메모', kicker: '학술탑 · 2층 옛 지도·연혁실 2-2',
     grid: ['S'], goal: '比較字形和句子的關係。', rule: '같은 글자가 보여도 문장 속 역할은 따로 읽어.', words: ['既然', '不然'], win: [],
     story: '일곱 표현의 문장 관계를 비교하고, 확인된 손상과 흩어질 기록에 맞는 두 문장을 완성했다.', completionTitle: '✓ 같은 흔적, 다른 쓰임', completionAction: '관찰 메모 남기기',
     academicTower: {
@@ -929,7 +929,7 @@
   });
 
   bundle.rooms.push({
-    id:'academic-tower-turn-03b-ran-village', number:'03B', floor:2, floorCode:'2-3', roomKind:'story',
+    id:'academic-tower-turn-03b-ran-village', number:'2-3', floor:2, floorCode:'2-3', roomKind:'story',
     titleKo:'옛 지도, 지금의 마을', titleZh:'舊地圖上的三溪鎮',
     expressions:[], implemented:true, optional:true, sideGroup:'branch',
     introStoryId:'academic-tower-ran-village-intro',
@@ -1096,7 +1096,7 @@
 
   STAGES.push({
     id:'academic-tower-turn-03b-ran-village', title:'옛 지도, 지금의 마을',
-    subtitle:'옛 지도, 지금의 마을', kicker:'학술탑 · 선택 연구 03B',
+    subtitle:'옛 지도, 지금의 마을', kicker:'학술탑 · 2층 옛 지도·연혁실 2-3',
     grid:['S'], goal:'舊地圖與現在的三溪鎮。', rule:'옛 기록·소년의 경험·작성자 미상의 주장을 구별해 읽어.',
     words:['仍然','突然','當然','固然','不盡然'], win:[],
     story:'연구원과 옛 지도에 지금의 마을에 관한 해설을 덧붙이고 함께 도시락을 나눠 먹었다.',
@@ -1128,7 +1128,7 @@
       rule:'단순한 시간 순서가 아니라 앞 단계의 확인에서 다음 조사로 나아가는 이유가 중요해.' }
   });
   bundle.rooms.push({
-    id:'academic-tower-turn-04a-er-family', number:'04A', floor:3, floorCode:'3-4', roomKind:'fieldwork',
+    id:'academic-tower-turn-04a-er-family', number:'3-2', floor:3, floorCode:'3-2', roomKind:'fieldwork',
     titleKo:'비가 그친 물길', titleZh:'雨後的水道',
     expressions:[], implemented:true, optional:true, sideGroup:'synthesis',
     sideParentId:'academic-tower-turn-04-faner',
@@ -1137,7 +1137,7 @@
   });
   STAGES.push({
     id:'academic-tower-turn-04a-er-family', title:'비가 그친 물길',
-    subtitle:'남은 흔적', kicker:'학술탑 · 선택 연구 04A',
+    subtitle:'남은 흔적', kicker:'학술탑 · 3층 현장 답사·검증실 3-2',
     grid:['S'], goal:'現場的觀察和原圖上的記錄。', rule:'확인한 사실과 아직 모르는 것을 구별하며 조사해.',
     words:['而且','然而','反而','而是','而已','從而','因而','進而'], win:[],
     story:'설계도에 없던 물의 갈래를 발견하고, 직접 관찰한 사실과 다음 조사 질문을 나누어 남겼다.',
@@ -1592,9 +1592,9 @@
 
   bundle.rooms.push({
     id: 'academic-tower-turn-04b-er-progression',
-    number: '3-3',
+    number: '3-1',
     floor: 3,
-    floorCode: '3-3',
+    floorCode: '3-1',
     roomKind: 'reading-v03',
     titleKo: '원인·방법·진전',
     titleZh: '因而、從而、進而',
@@ -1610,7 +1610,7 @@
     id: 'academic-tower-turn-04b-er-progression',
     title: '원인·방법·진전',
     subtitle: '원인·방법·진전',
-    kicker: '학술탑 · 3층 현장 답사·검증실 3-3',
+    kicker: '학술탑 · 3층 현장 답사·검증실 3-1',
     grid: ['S'],
     goal: '在檢修與調查報告裡分辨原因、方法與進一步推進。',
     rule: '앞의 원인이 낳은 결과인지, 조치로 달성한 성과인지, 다음 단계로의 확장인지 흐름을 가려 읽어.',

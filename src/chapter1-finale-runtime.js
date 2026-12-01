@@ -19,8 +19,11 @@
       !stories.includes(ROOM_STORY_ID);
   }
 
-  function openFinaleInnSheet() {
+  function openFinaleInnSheet(options = {}) {
     if (!isReady()) return false;
+    const lobbyView = $('innLobbyView');
+    const inLobby = Boolean(options?.fromLobby || (lobbyView && !lobbyView.hidden));
+    const actionLabel = inLobby ? '이야기하기' : '들어가기';
     globalThis.WorldInn?.preloadRoomBackground?.();
     globalThis.TacticalGame?.openSheet?.(`
       <h2>여관</h2>
@@ -28,7 +31,7 @@
       <div class="meaning">돌아와서 할 이야기가 생겼다.</div>
       <div class="worldInnPlaceState">세 갈래 길을 모두 돌아본 뒤</div>
       <div class="gamerule">길목과 장인골, 장터에서 있었던 일을 여관 주인에게 아직 이야기하지 않았다.</div>
-      <div class="sheetactions"><button class="secondary" id="chapter1FinaleClose">닫기</button><button id="chapter1FinaleEnter">들어가기</button></div>
+      <div class="sheetactions"><button class="secondary" id="chapter1FinaleClose">닫기</button><button id="chapter1FinaleEnter">${actionLabel}</button></div>
     `);
     const close = $('chapter1FinaleClose');
     if (close) close.onclick = () => globalThis.TacticalGame?.closeSheet?.();

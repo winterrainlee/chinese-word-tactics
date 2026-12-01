@@ -1006,8 +1006,8 @@
       ["innkeeper", "那我知道怎麼回他了。等他下樓，我就跟他說，貨是晚了，原因還在打聽。謝謝你跑這一趟。", "그럼 뭐라고 답할지 알겠다. 그 손님이 내려오면 짐은 늦었고 까닭은 아직 알아보는 중이라고 해야겠네. 다녀와 줘서 고마워."]
     ].map(beat)
   };
-  chapter.sections.push({id:reportId,hiddenFromJourney:true,sequence:[
-    {id:reportId,type:'story',chooseOnMap:true,requires:['story:chapter2-council-first-result'],returnToRegionHubAfter:'inn-lobby'}
+  chapter.sections.push({id:reportId,revealAfterRain:true,sequence:[
+    {id:reportId,type:'story',chooseOnMap:true,requiresRainPassed:true,requires:['story:chapter2-council-first-result'],returnToRegionHubAfter:'inn-lobby'}
   ]});
   Object.assign(WORDS,{
     '該':{p:'ㄍㄞ',k:'앞서 말한 그, 해당하는',ex:'先確認該批貨的運送情況。',rule:'앞에서 특정한 물자를 찾아 회의록에 연결해.'},

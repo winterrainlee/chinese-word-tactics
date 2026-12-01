@@ -56,15 +56,17 @@ try:
         for engine in (pw.chromium,pw.webkit):
             browser=engine.launch(**({'args':['--no-sandbox']} if engine==pw.chromium else {}))
             for viewport in ({'width':375,'height':812},{'width':360,'height':640}):
-                # Pre-rain means no optional first looks; 1st chapter practice survives.
+                # Pre-rain means no optional first looks; completed Ch1 regions go directly to practice in 1 tap.
                 context,page,errors=open_game(browser,BASE,viewport)
                 assert page.evaluate('Chapter2Rain.statusFor(GameFlow.progress())')=='pending'
                 assert page.evaluate('Chapter2FirstLook.statusFor("gate-town")') is None
                 for region in IDS:
-                    button=place_sheet(page,region)
-                    assert button.count()==0
-                    assert page.locator('#worldPlaceGo').inner_text()=='다시 연습하기'
-                    page.locator('#worldPlaceClose').click()
+                    assert page.locator(f'.regionCard[data-region-id="{region}"] .regionBadge.news').count()==0
+                    page.locator(f'.regionCard[data-region-id="{region}"]').click()
+                    page.locator('#journeyView').wait_for(state='visible')
+                    assert page.locator(f'[data-journey-region-id="{region}"]').count()>=1
+                    page.evaluate('GameFlow.showWorld()')
+                    page.locator('#worldView').wait_for(state='visible')
                 assert not errors,errors
                 context.close()
 
@@ -76,6 +78,7 @@ try:
                 order=['market-town','workshop-town','gate-town']
                 for index,region in enumerate(order):
                     storyId=IDS[region]
+                    assert page.locator(f'.regionCard[data-region-id="{region}"] .regionBadge.news').count()==1
                     button=place_sheet(page,region)
                     assert button.count()==1
                     assert '달라진 풍경 살펴보기' in button.inner_text()
@@ -96,6 +99,7 @@ try:
                     assert page.locator('#storyKo').is_visible()
                     for _ in range(beats): page.locator('#storyNext').click()
                     page.locator('#worldView').wait_for(state='visible')
+                    assert page.locator(f'.regionCard[data-region-id="{region}"] .regionBadge.news').count()==0
                     progress=page.evaluate('GameFlow.progress()')
                     assert storyId in progress['seenStories']
                     assert set(progress['completedStages'])==set(before['completedStages'])

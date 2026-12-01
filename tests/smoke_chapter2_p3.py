@@ -89,10 +89,8 @@ def exercise_playtest_p3(browser, url, height):
     assert page.locator('#worldPlaceGo').inner_text() == '다시 연습하기'
     page.locator('#worldPlaceClose').tap()
 
-    # 1. Enter Council 02 from World Map.
+    # 1. Enter Council 02 from World Map (1-tap direct entry since Council 01 was already visited).
     page.locator('.regionCard[data-region-id="council-town"]').tap()
-    assert page.locator('#worldPlaceGo').inner_text() == '이곳으로 가기'
-    page.locator('#worldPlaceGo').tap()
     read_story(page, 7)
 
     view = page.locator('#fieldView')
@@ -120,10 +118,8 @@ def exercise_playtest_p3(browser, url, height):
     page.evaluate('GameFlow.showWorld()')
     page.locator('#worldView').wait_for(state='visible')
 
-    # 3. Enter Border 02 from World Map -> 4 steps -> 6-beat epilogue -> chapter2-complete.
+    # 3. Enter Border 02 from World Map (1-tap direct entry) -> 4 steps -> 6-beat epilogue -> chapter2-complete.
     page.locator('.regionCard[data-region-id="border-village"]').tap()
-    assert page.locator('#worldPlaceGo').inner_text() == '이곳으로 가기'
-    page.locator('#worldPlaceGo').tap()
     read_story(page, 4)
 
     view.wait_for(state='visible')
@@ -136,13 +132,17 @@ def exercise_playtest_p3(browser, url, height):
     page.locator('#worldView').wait_for(state='visible')
     assert page.evaluate("GameFlow.progress().completedMilestones.includes('chapter2-complete')")
     assert page.evaluate("['其','此','因此','前者','後者','此外'].every(w => LexiconRuntime.snapshot().discovered.includes(w))")
+    assert page.locator('#worldView .worldHeading .stagekicker').inner_text() == '2장 완결 · 떠날 채비'
 
-    # Both regions now offer free replay without waiting notes.
+    # Both completed Chapter 2 regions show ✓ on the map and go directly to practice in 1 tap.
     for region in ('council-town', 'border-village'):
-        page.locator(f'.regionCard[data-region-id="{region}"]').tap()
-        assert page.locator('#worldPlaceGo').inner_text() == '다시 연습하기'
-        assert page.locator('#sheet .worldAdvice').count() == 0
-        page.locator('#worldPlaceClose').tap()
+        card = page.locator(f'.regionCard[data-region-id="{region}"]')
+        assert card.locator('.regionBadge.complete').inner_text() == '✓'
+        card.tap()
+        page.locator('#journeyView').wait_for(state='visible')
+        assert page.locator(f'.journeyRegion[data-journey-region-id="{region}"]').is_visible()
+        page.evaluate('GameFlow.showWorld()')
+        page.locator('#worldView').wait_for(state='visible')
 
     # Real localStorage sentinel stayed untouched in playtest mode.
     assert json.loads(page.evaluate("k => localStorage.getItem(k)", KEY)) == {'completedStages': ['stage-0']}
@@ -177,9 +177,8 @@ def exercise_seeded_resume_and_replay(browser, url):
     page.reload()
     page.evaluate('GameFlow.showWorld()')
 
-    # Start Council 02, complete steps 1-2, verify backup/restore & reload resume at step 3/4.
+    # Start Council 02 (1-tap direct entry), complete steps 1-2, verify backup/restore & reload resume at step 3/4.
     page.locator('.regionCard[data-region-id="council-town"]').tap()
-    page.locator('#worldPlaceGo').tap()
     read_story(page, 7)
     view = page.locator('#fieldView')
     view.wait_for(state='visible')
@@ -225,7 +224,6 @@ def exercise_seeded_resume_and_replay(browser, url):
     page.locator('#worldView').wait_for(state='visible')
 
     page.locator('.regionCard[data-region-id="border-village"]').tap()
-    page.locator('#worldPlaceGo').tap()
     read_story(page, 4)
     view.wait_for(state='visible')
     for kind, answer, _, expect_signs in BORDER_02_STEPS:
@@ -234,10 +232,9 @@ def exercise_seeded_resume_and_replay(browser, url):
     page.locator('#worldView').wait_for(state='visible')
     assert page.evaluate("GameFlow.progress().completedMilestones.includes('chapter2-complete')")
 
-    # Replay Council 02 from World Map -> Journey practice list and assert all 5 save keys stay identical.
+    # Replay Council 02 from World Map -> Journey practice list (1-tap) and assert all 5 save keys stay identical.
     before = page.evaluate("Object.fromEntries(SaveData.KEY_LIST.map(k => [k, localStorage.getItem(k)]))")
     page.locator('.regionCard[data-region-id="council-town"]').tap()
-    page.locator('#worldPlaceGo').tap()
     page.locator('#journeyView').wait_for(state='visible')
     page.locator('.journeyNode[data-node-id="stage:council-stage-02-joint"]').tap()
     view.wait_for(state='visible')

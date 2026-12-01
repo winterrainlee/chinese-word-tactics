@@ -18,10 +18,16 @@
 .innDeskKeepsake.observation-card .innDeskKeepsakeHole{display:none}
 .innDeskKeepsake.observation-card .innDeskKeepsakeMark{font-size:clamp(13px,3.8vw,18px);font-weight:650;text-shadow:none}
 .innDeskKeepsake.observation-card::after{content:"";position:absolute;left:12%;right:12%;bottom:19%;height:1px;background:rgba(99,91,79,.28);box-shadow:0 -6px 0 rgba(99,91,79,.18)}
+/* 路程回執: stamped departure receipt from Border Village, resting on the desk beside 觀察卡. */
+.innDeskKeepsake.journey-receipt{left:67%;top:31.5%;width:clamp(44px,12vw,68px);height:clamp(29px,8vw,43px);transform:translate(-50%,-50%) rotate(-3deg);border-color:#b49d7e;background:linear-gradient(160deg,#fcf6e8,#eee3cc);box-shadow:0 2px 5px rgba(45,30,18,.20),inset 0 0 0 1px rgba(255,255,255,.45);color:#544230}
+.innDeskKeepsake.journey-receipt .innDeskKeepsakeHole{display:none}
+.innDeskKeepsake.journey-receipt .innDeskKeepsakeMark{font-size:clamp(13px,3.8vw,18px);font-weight:650;text-shadow:none}
+.innDeskKeepsake.journey-receipt::after{content:"";position:absolute;right:12%;bottom:16%;width:7px;height:7px;border-radius:1px;background:#b64c3a;opacity:.82}
 .innDeskKeepsake.west-pass:active{transform:translate(-50%,-50%) rotate(-8deg) scale(.96)}
 .innDeskKeepsake.east-pass:active{transform:translate(-50%,-50%) rotate(5deg) scale(.96)}
 .innDeskKeepsake.pass-single:active{transform:translate(-50%,-50%) rotate(-5deg) scale(.96)}
 .innDeskKeepsake.guide-plaque:active{transform:translate(-50%,-50%) rotate(-3deg) scale(.96)}
 .innDeskKeepsake.repair-plaque:active{transform:translate(-50%,-50%) rotate(-4deg) scale(.96)}
 .innDeskKeepsake.observation-card:active{transform:translate(-50%,-50%) rotate(3deg) scale(.96)}
+.innDeskKeepsake.journey-receipt:active{transform:translate(-50%,-50%) rotate(-3deg) scale(.96)}
 @media(max-width:360px){.innDeskKeepsake{border-radius:4px}.innDeskKeepsakeHole{width:4px;height:4px;margin-top:-2px}}

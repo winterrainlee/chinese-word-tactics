@@ -20,7 +20,59 @@
     return (value.completedMilestones || []).includes(requires);
   };
   const isLocked = region => region.status === 'locked' && !worldRequirementMet(region.requires);
-  const isComplete = region => !!region.completionMilestone && milestones().includes(region.completionMilestone);
+  const regionFields = regionId => (globalThis.Chapter2Fields?.entries || []).filter(item => item.region === regionId);
+  const isComplete = (region, progress = globalThis.GameFlow?.progress?.() || {}) => {
+    const ms = Array.isArray(progress.completedMilestones) ? progress.completedMilestones : [];
+    if (region.completionMilestone && ms.includes(region.completionMilestone)) return true;
+    const fields = regionFields(region.id);
+    const seen = Array.isArray(progress.seenStories) ? progress.seenStories : [];
+    if (fields.length && fields.every(item => seen.includes(item.prefix + '-result'))) return true;
+    return region.id === 'border-village' && ms.includes('chapter2-complete');
+  };
+  const hasVisitedRegion = (region, progress = globalThis.GameFlow?.progress?.() || {}) => {
+    const seen = Array.isArray(progress.seenStories) ? progress.seenStories : [];
+    const stages = Array.isArray(progress.completedStages) ? progress.completedStages : [];
+    const ms = Array.isArray(progress.completedMilestones) ? progress.completedMilestones : [];
+    if (region.id === 'academic-tower') {
+      return ms.includes('academic-tower-entered') || globalThis.AcademicTowerRuntime?.canEnter?.(progress) === true;
+    }
+    if (isComplete(region, progress)) return true;
+    const fields = regionFields(region.id);
+    const locId = progress.lastLocation?.nodeId;
+    if (fields.length) {
+      const drafts = progress.fieldDrafts || {};
+      return fields.some(item =>
+        seen.includes(item.prefix + '-intro') ||
+        seen.includes(item.prefix + '-result') ||
+        stages.includes(item.id) ||
+        Boolean(drafts[item.id]) ||
+        locId === 'story:' + item.prefix + '-intro' ||
+        locId === 'stage:' + item.id ||
+        locId === 'story:' + item.prefix + '-result'
+      );
+    }
+    const seq = regionSection(region.id)?.sequence || [];
+    if (seq.some(node =>
+      (node.type === 'story' ? seen.includes(node.id) : stages.includes(node.id)) ||
+      locId === `${node.type}:${node.id}`
+    )) return true;
+    const allNodes = globalThis.JourneyProgress?.allNodes?.() || [];
+    return allNodes.some(node =>
+      node.entryRegionId === region.id && !node.optionalFirstLook &&
+      (globalThis.JourneyProgress.isComplete(node, progress) || locId === node.nodeId)
+    );
+  };
+  const hasRegionNews = (region, progress = globalThis.GameFlow?.progress?.() || {}) => {
+    if (isLocked(region)) return false;
+    const firstLook = globalThis.Chapter2FirstLook?.statusFor?.(region.id, progress);
+    if (!firstLook) return false;
+    if (!firstLook.seen) return true;
+    if (region.id === 'market-town' && !progress.heardCouncilNotice) {
+      const intro = globalThis.JourneyProgress?.getNode?.('story:chapter2-council-first-intro');
+      if (intro && !globalThis.JourneyProgress?.isAvailable?.(intro, progress)) return true;
+    }
+    return false;
+  };
   const recommendationNeeded = region => !!region.recommendation && (!region.recommendationMilestone || !milestones().includes(region.recommendationMilestone));
   const regionSection = regionId => globalThis.JourneyContent?.JOURNEY?.flatMap(chapter => chapter.sections || []).find(section => section.regionId === regionId) || null;
   const hasJourneyContent = region => (regionSection(region.id)?.sequence?.length || 0) > 0;
@@ -29,6 +81,7 @@
   function worldChapterKicker(value = globalThis.GameFlow?.progress?.() || {}) {
     const milestones = Array.isArray(value.completedMilestones) ? value.completedMilestones : [];
     if (!milestones.includes('chapter1-complete')) return '1장 · 세 갈래 길';
+    if (milestones.includes('chapter2-complete')) return '2장 완결 · 떠날 채비';
     const rainStatus = globalThis.Chapter2Rain?.statusFor?.(value);
     return rainStatus === 'complete' || rainStatus === 'legacy'
       ? '2장 · 비가 그친 뒤'
@@ -119,25 +172,38 @@
     });
   }
 
-  function showRegionInfo(region) {
-    selectMarker(region.id);
+  function analyzeRegion(region, progress = globalThis.GameFlow?.progress?.() || {}) {
     const locked = isLocked(region);
-    const fields = (globalThis.Chapter2Fields?.entries || []).filter(item => item.region === region.id);
+    const fields = regionFields(region.id);
     const firstField = fields[0] || null;
-    const progress = globalThis.GameFlow?.progress?.() || {};
-    const seenStories = progress.seenStories || [];
-    const beforeRain = Boolean(firstField) && !globalThis.JourneyProgress.hasRainPassed(progress);
+    const seenStories = Array.isArray(progress.seenStories) ? progress.seenStories : [];
+    const beforeRain = Boolean(firstField) && !globalThis.JourneyProgress?.hasRainPassed?.(progress);
     const firstIntroLocked = Boolean(firstField) && !beforeRain &&
-      !JourneyProgress.isAvailable(JourneyProgress.getNode('story:' + firstField.prefix + '-intro'), progress);
+      !globalThis.JourneyProgress?.isAvailable?.(globalThis.JourneyProgress?.getNode?.('story:' + firstField.prefix + '-intro'), progress);
     const activeField = fields.find(item => {
-      const introNode = JourneyProgress.getNode('story:' + item.prefix + '-intro');
-      return introNode && JourneyProgress.isAvailable(introNode, progress) && !seenStories.includes(item.prefix + '-result');
+      const introNode = globalThis.JourneyProgress?.getNode?.('story:' + item.prefix + '-intro');
+      return introNode && globalThis.JourneyProgress?.isAvailable?.(introNode, progress) && !seenStories.includes(item.prefix + '-result');
     }) || null;
     const allFieldsDone = Boolean(fields.length) && fields.every(item => seenStories.includes(item.prefix + '-result'));
     const waitingNextField = Boolean(fields.length) && !beforeRain && !firstIntroLocked && !activeField && !allFieldsDone;
-    const complete = isComplete(region) || (Boolean(fields.length) && !activeField && (allFieldsDone || waitingNextField));
+    const complete = isComplete(region, progress);
+    const practiceOnly = complete || waitingNextField;
+    const firstLook = !locked ? globalThis.Chapter2FirstLook?.statusFor?.(region.id, progress) : null;
+    const visited = hasVisitedRegion(region, progress);
+    return {
+      progress, locked, fields, firstField, seenStories, beforeRain, firstIntroLocked,
+      activeField, allFieldsDone, waitingNextField, complete, practiceOnly, firstLook, visited
+    };
+  }
+
+  function showRegionInfo(region) {
+    selectMarker(region.id);
+    const state = analyzeRegion(region);
+    const {
+      progress, locked, seenStories, beforeRain, firstIntroLocked,
+      waitingNextField, practiceOnly, firstLook
+    } = state;
     const recommendation = recommendationNeeded(region) ? region.recommendation : '';
-    const firstLook = !locked ? globalThis.Chapter2FirstLook?.statusFor?.(region.id) : null;
     const overview = `<div class="meaning worldPlaceSummary">${region.summary || region.note}</div>`;
     const advice = recommendation ? `<div class="gamerule worldAdvice"><strong>권장</strong><br>${recommendation}</div>` : '';
     const waitingCopy = !waitingNextField ? ''
@@ -148,7 +214,7 @@
     const lock = locked ? `<div class="gamerule worldLockReason" id="worldPlaceLockReason"><strong>아직 갈 수 없어</strong><br>${region.lockHint || '앞선 의뢰를 마치면 이곳으로 이어지는 길이 열려.'}</div>` : '';
     const actionLabel = region.id === 'academic-tower'
       ? (milestones().includes('academic-tower-turn-foundation') ? '탑으로 돌아가기' : '탑으로 들어가기')
-      : (complete ? '다시 연습하기' : '이곳으로 가기');
+      : (practiceOnly ? '다시 연습하기' : '이곳으로 가기');
     const action = beforeRain
       ? '<button id="worldPlaceClose">닫기</button><button disabled>큰비가 지난 뒤</button>'
       : firstIntroLocked
@@ -177,7 +243,7 @@
     const go = document.getElementById('worldPlaceGo');
     if (go) go.onclick = () => {
       globalThis.TacticalGame?.closeSheet?.();
-      if (complete) {
+      if (practiceOnly) {
         globalThis.GameFlow?.showRegionPractice?.(region.id);
         return;
       }
@@ -189,6 +255,71 @@
     };
   }
 
+  function handleRegionClick(region) {
+    selectMarker(region.id);
+    const {
+      locked, beforeRain, firstIntroLocked, waitingNextField, complete, firstLook, visited
+    } = analyzeRegion(region);
+
+    // ① Locked, waiting for next phase, unimplemented, or first visit ever → info sheet.
+    // ③ Two or more branches (post-rain Ch1 region with first-look + practice) → single choice sheet.
+    if (locked || beforeRain || firstIntroLocked || waitingNextField || !hasJourneyContent(region) || !visited || firstLook) {
+      showRegionInfo(region);
+      return;
+    }
+
+    // ② Already visited with a single destination (or hub) → 1-tap direct entry.
+    if (region.id === 'academic-tower') {
+      if (globalThis.AcademicTowerRuntime?.showHub?.()) return;
+      if (globalThis.GameFlow?.enterRegion?.(region.id)) return;
+      showRegionInfo(region);
+      return;
+    }
+    if (complete) {
+      globalThis.GameFlow?.showRegionPractice?.(region.id);
+      return;
+    }
+    if (!globalThis.GameFlow?.enterRegion?.(region.id)) {
+      showRegionInfo(region);
+    }
+  }
+
+  function syncRegionCardState(card, region) {
+    const progress = globalThis.GameFlow?.progress?.() || {};
+    const locked = isLocked(region);
+    const complete = isComplete(region, progress);
+    const news = hasRegionNews(region, progress);
+    const mapName = region.mapNameKo || region.nameKo || region.name;
+    const iconWrap = card.querySelector('.regionIconWrap');
+    if (iconWrap) {
+      iconWrap.querySelectorAll('.regionBadge').forEach(el => el.remove());
+      if (complete || locked) {
+        const badge = document.createElement('span');
+        badge.className = `regionBadge ${complete ? 'complete' : 'locked'}`;
+        badge.textContent = complete ? '✓' : '🔒';
+        badge.setAttribute('aria-hidden', 'true');
+        iconWrap.append(badge);
+      }
+      if (news) {
+        const newsBadge = document.createElement('span');
+        newsBadge.className = 'regionBadge news';
+        newsBadge.textContent = '✦';
+        newsBadge.setAttribute('aria-hidden', 'true');
+        iconWrap.append(newsBadge);
+      }
+    }
+    card.classList.toggle('locked', locked);
+    card.classList.toggle('completed', complete);
+    card.classList.toggle('has-news', news);
+    card.classList.toggle('selected', selectedRegionId === region.id);
+    const stateLabel = locked
+      ? '잠긴 장소. 눌러서 조건 확인.'
+      : complete
+        ? (news ? '핵심 의뢰 완료. 새 이야기 있음.' : '핵심 의뢰 완료.')
+        : (news ? '새 이야기 있음.' : '눌러서 살펴보기.');
+    card.setAttribute('aria-label', `${mapName}, ${region.name}. ${stateLabel}`);
+  }
+
   function enhanceRegionCards() {
     document.querySelectorAll('#worldRegions .regionCard:not([data-world-presented])').forEach(card => {
       const title = card.querySelector('strong');
@@ -197,8 +328,6 @@
       const region = regionByChineseName.get(chineseNameFromLabel(title.textContent));
       if (!region) return;
 
-      const locked = isLocked(region);
-      const complete = isComplete(region);
       const mapName = region.mapNameKo || region.nameKo || region.name;
 
       const icon = document.createElement('img');
@@ -210,13 +339,6 @@
       const iconWrap = document.createElement('span');
       iconWrap.className = 'regionIconWrap';
       iconWrap.append(icon);
-      if (complete || locked) {
-        const badge = document.createElement('span');
-        badge.className = `regionBadge ${complete ? 'complete' : 'locked'}`;
-        badge.textContent = complete ? '✓' : '🔒';
-        badge.setAttribute('aria-hidden', 'true');
-        iconWrap.append(badge);
-      }
 
       const koName = document.createElement('strong');
       koName.textContent = mapName;
@@ -230,9 +352,6 @@
       card.replaceChildren(iconWrap, names);
       card.disabled = false;
       card.classList.remove('recommended');
-      card.classList.toggle('locked', locked);
-      card.classList.toggle('completed', complete);
-      card.classList.toggle('selected', selectedRegionId === region.id);
       card.dataset.worldPresented = 'true';
       card.dataset.regionId = region.id;
       // Additive G3 metadata only: confirmed place ID, never routing or unlock authority.
@@ -241,11 +360,16 @@
       card.style.setProperty('--map-x', `${region.map?.x ?? 50}%`);
       card.style.setProperty('--map-y', `${region.map?.y ?? 50}%`);
       card.removeAttribute('aria-disabled');
-      card.setAttribute('aria-label', `${mapName}, ${region.name}. ${locked ? '잠긴 장소. 눌러서 조건 확인.' : complete ? '핵심 의뢰 완료.' : '눌러서 살펴보기.'}`);
       card.onclick = event => {
         event.preventDefault();
-        showRegionInfo(region);
+        handleRegionClick(region);
       };
+      syncRegionCardState(card, region);
+    });
+
+    document.querySelectorAll('#worldRegions .regionCard[data-world-presented]').forEach(card => {
+      const region = WORLD.regions.find(item => item.id === card.dataset.regionId);
+      if (region) syncRegionCardState(card, region);
     });
   }
 

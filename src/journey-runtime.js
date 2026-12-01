@@ -293,28 +293,51 @@
 
   function guidanceFor(progress, action, activeQuest) {
     const milestones = progress.completedMilestones || [];
+    const seenStories = progress.seenStories || [];
+    const completedStages = progress.completedStages || [];
     const towerReferences = globalThis.JourneyStageReference?.all().filter(reference =>
       reference.groupId === 'academic-tower-turning-directions' && !reference.optional) || [];
-    const towerDone = towerReferences.filter(reference => progress.completedStages.includes(reference.stageId)).length;
+    const towerDone = towerReferences.filter(reference => completedStages.includes(reference.stageId)).length;
     const towerStarted = milestones.includes('academic-tower-entered') || towerDone > 0 ||
-      progress.seenStories.some(id => id.startsWith('academic-tower-'));
+      seenStories.some(id => id.startsWith('academic-tower-'));
+    const towerFoundationDone = milestones.includes('academic-tower-turn-foundation');
+    const chapter2Complete = milestones.includes('chapter2-complete');
+    const rainPassed = globalThis.JourneyProgress?.hasRainPassed?.(progress) === true;
+    const chapter2Started = rainPassed ||
+      seenStories.some(id => id.startsWith('chapter2-')) ||
+      completedStages.some(id => /^(council|border)-stage-/.test(id));
     const chapterComplete = milestones.includes('chapter1-complete');
-    const chapterStarted = progress.seenStories.includes('chapter1-roadside-merchant') ||
-      progress.completedStages.some(id => /^(gate|workshop|market)-stage-/.test(id));
+    const chapterStarted = seenStories.includes('chapter1-roadside-merchant') ||
+      completedStages.some(id => /^(gate|workshop|market)-stage-/.test(id));
     const mainAction = action.kind === 'world' ? '' : '본편은 위 버튼으로 이어갈 수 있어.';
     const withMainAction = text => [mainAction, text].filter(Boolean).join(' ');
 
+    if (chapter2Complete) {
+      if (activeQuest) {
+        return withMainAction('2장의 이야기를 마쳤어. 진행 중인 자유 의뢰는 아래 의뢰의 ‘계속’에서 이어갈 수 있어.');
+      }
+      if (towerStarted && !towerFoundationDone) {
+        return withMainAction(`2장의 이야기를 마쳤어. 학술탑 본선 연구 ${towerDone}/5는 아래 현재 연구의 ‘계속’에서 이어갈 수 있어.`);
+      }
+      return '2장의 이야기를 모두 마쳤어. 물길마을의 여관·학술탑과 지나온 기록을 언제든 다시 둘러볼 수 있어.';
+    }
     if (activeQuest && towerStarted) {
       return withMainAction('진행 중인 자유 의뢰와 학술탑 연구는 아래 각 기록의 ‘계속’에서 이어갈 수 있어.');
     }
     if (activeQuest) {
       return withMainAction('진행 중인 자유 의뢰는 아래 의뢰의 ‘계속’에서 이어갈 수 있어.');
     }
-    if (towerStarted) {
-      const towerState = milestones.includes('academic-tower-turn-foundation')
-        ? '학술탑의 첫 연구 묶음을 마쳤어.'
-        : towerDone > 0 ? `학술탑 본선 연구 ${towerDone}/5를 마쳤어.` : '학술탑 연구가 시작됐어.';
+    if (towerStarted && !towerFoundationDone) {
+      const towerState = towerDone > 0 ? `학술탑 본선 연구 ${towerDone}/5를 마쳤어.` : '학술탑 연구가 시작됐어.';
       return withMainAction(`${towerState} 아래 현재 연구의 ‘계속’에서 이어갈 수 있어.`);
+    }
+    if (chapter2Started) {
+      return action.kind === 'world'
+        ? '큰비가 그친 뒤의 2장이 진행 중이야. 월드맵에서 회의소와 끝마을, 각 구역을 둘러봐.'
+        : '진행 중인 2장 이야기를 위 버튼으로 이어갈 수 있어.';
+    }
+    if (towerStarted) {
+      return withMainAction('학술탑의 첫 연구 묶음을 마쳤어. 아래 현재 연구의 ‘계속’에서 이어갈 수 있어.');
     }
     if (chapterComplete) {
       return '1장의 여행을 마쳤어. 새 의뢰와 연구는 월드맵에서 장소를 골라 시작할 수 있어.';
@@ -441,5 +464,5 @@
   document.querySelectorAll('[data-journey-filter]').forEach(button => {
     button.onclick = () => { filter = button.dataset.journeyFilter; render(); };
   });
-  globalThis.JourneyRuntime = Object.freeze({ render, captureContext, restoreContext });
+  globalThis.JourneyRuntime = Object.freeze({ render, captureContext, restoreContext, guidanceFor });
 })();

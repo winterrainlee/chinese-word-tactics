@@ -369,7 +369,7 @@
     (state.lastCheck ? html(state.lastCheck.feedbackKo) : '') + '</div>';
   const question = text => '<h2 class="academicTaskTitle">' + html(text) + '</h2>';
   const tentative = text => '<p class="academicErPreview" lang="zh-Hant">' + html(text) + '</p>';
-  const taskLabel = state => '<div class="academicCaseProgress">04A · ' + (state.taskIndex+1) + ' / 5</div>';
+  const taskLabel = state => '<div class="academicCaseProgress">3-2 · ' + (state.taskIndex+1) + ' / 5</div>';
 
   function renderWorkbench(config, state) {
     const s=normalizeState(state);

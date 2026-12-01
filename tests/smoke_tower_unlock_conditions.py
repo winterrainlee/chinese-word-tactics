@@ -124,8 +124,14 @@ try:
         ctx,page,errors=open_seed(browser,after_rain)
         assert page.evaluate("GameFlow.enterRegion('academic-tower')")
         page.locator('.academicFloorTab[data-floor="3"]').click()
+        f3_nums = page.locator('[data-group="floor-rooms"] .academicTowerRoomNumber').all_text_contents()
+        assert f3_nums == ['3-1', '3-2'], f3_nums
         er=page.locator('[data-room-id="academic-tower-turn-04a-er-family"]')
         assert er.get_attribute('data-state')=='available'
+        assert er.locator('.academicTowerRoomNumber').inner_text()=='3-2'
+        assert '04A' not in er.inner_text()
+        planned_nums = page.locator('[data-group="planned"] .academicTowerRoomNumber').all_text_contents()
+        assert planned_nums == ['3-3', '3-4'], planned_nums
         page.evaluate('GameFlow.showJourney()')
         assert page.locator('[data-node-id="story:academic-tower-er-intro"]').count()==1
         page.screenshot(path=str(OUT / 'tower-04a-after-rain-375x812.png'),full_page=True)

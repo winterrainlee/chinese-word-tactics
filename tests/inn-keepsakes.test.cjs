@@ -82,29 +82,65 @@ test('Academic Tower observation card appears only after the first research resu
   assert.equal(items[0].pronunciation, 'ㄍㄨㄢ ㄔㄚˊ ㄎㄚˇ');
 });
 
+test('Chapter 2 journey receipt appears on chapter2-complete milestone or departure result story', () => {
+  const before = { seenStories: ['chapter2-inn-departure-prep'], completedMilestones: ['chapter1-complete'] };
+  assert.deepEqual(Array.from(loadKeepsakes(before).keepsakes(before), item => item.id), []);
+
+  const byMilestone = { completedMilestones: ['chapter2-complete'] };
+  const itemsByMilestone = loadKeepsakes(byMilestone).keepsakes(byMilestone);
+  assert.deepEqual(Array.from(itemsByMilestone, item => item.id), ['journey-receipt']);
+  assert.equal(itemsByMilestone[0].zh, '路程回執');
+  assert.equal(itemsByMilestone[0].ko, '여정 확인증');
+  assert.equal(itemsByMilestone[0].pronunciation, 'ㄌㄨˋ ㄔㄥˊ ㄏㄨㄟˊ ㄓˊ');
+  assert.equal(itemsByMilestone[0].mark, '執');
+
+  const byStory = { seenStories: ['chapter2-border-departure-result'] };
+  const itemsByStory = loadKeepsakes(byStory).keepsakes(byStory);
+  assert.deepEqual(Array.from(itemsByStory, item => item.id), ['journey-receipt']);
+});
+
+test('every keepsake carries exact Han-matched Zhuyin pronunciation', () => {
+  const hanCount = text => [...text].filter(ch => /\p{Script=Han}/u.test(ch)).length;
+  const { KEEPERS } = loadKeepsakes();
+  assert.deepEqual(Object.keys(KEEPERS).sort(), [
+    'east-pass', 'guide-plaque', 'journey-receipt', 'observation-card', 'repair-plaque', 'west-pass'
+  ]);
+  for (const [id, item] of Object.entries(KEEPERS)) {
+    assert.ok(item.pronunciation, `${id} missing pronunciation`);
+    assert.equal(item.pronunciation.trim().split(/\s+/).length, hanCount(item.zh), `${id} syllable count`);
+  }
+});
+
 test('all earned keepsakes can share the inn room without inventing a new save key', () => {
   const progress = {
-    seenStories: ['gate-after-route', 'gate-after-convoy', 'workshop-finale'],
+    seenStories: ['gate-after-route', 'gate-after-convoy', 'workshop-finale', 'academic-tower-turn-result', 'chapter2-border-departure-result'],
+    completedMilestones: ['chapter2-complete'],
     stageOutcomes: { 'gate-stage-3': { viaIds: ['east-post'] } }
   };
   const runtime = read('src/inn-keepsakes-runtime.js');
   const css = read('src/inn-keepsakes.css');
+  const scenesCss = read('src/inn-scenes.css');
   const html = read('index.html');
   const items = loadKeepsakes(progress).keepsakes(progress);
 
-  assert.deepEqual(Array.from(items, item => item.id), ['east-pass', 'guide-plaque', 'repair-plaque']);
+  assert.deepEqual(Array.from(items, item => item.id), ['east-pass', 'guide-plaque', 'repair-plaque', 'observation-card', 'journey-receipt']);
   assert.doesNotMatch(runtime, /localStorage|setItem|removeItem/);
   assert.match(runtime, /seenStories/);
+  assert.match(runtime, /completedMilestones/);
   assert.match(runtime, /stageOutcomes/);
   assert.match(runtime, /GUIDE_STORY_ID = 'gate-after-convoy'/);
   assert.match(runtime, /ACADEMIC_OBSERVATION_STORY_ID = 'academic-tower-turn-result'/);
+  assert.match(runtime, /CHAPTER2_COMPLETE_MILESTONE = 'chapter2-complete'/);
+  assert.match(runtime, /CHAPTER2_DEPARTURE_STORY_ID = 'chapter2-border-departure-result'/);
   assert.doesNotMatch(runtime, /소년이 여행 중 실제로 받아 방에 남겨 둔 물건/);
   assert.match(css, /\.innDeskKeepsakes\{position:absolute;inset:0/);
   assert.match(css, /\.innDeskKeepsake\.guide-plaque/);
   assert.match(css, /\.innDeskKeepsake\.repair-plaque/);
   assert.match(css, /\.innDeskKeepsake\.observation-card/);
-  assert.match(html, /inn-keepsakes\.css\?v=20261005-roomplacement1/);
-  assert.match(html, /inn-keepsakes-runtime\.js\?v=20261005-observationcard1/);
+  assert.match(css, /\.innDeskKeepsake\.journey-receipt/);
+  assert.match(scenesCss, /#innRoomView \.innDeskKeepsake\.journey-receipt/);
+  assert.match(html, /inn-keepsakes\.css\?v=/);
+  assert.match(html, /inn-keepsakes-runtime\.js\?v=/);
 });
 
 test('travel passes live on the clothes chest, plaques on the wall, and paper keepsakes on the desk', () => {

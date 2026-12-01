@@ -66,7 +66,8 @@ test('world header follows the one Chapter 2 rain event without changing the set
     [{ completedMilestones: ['chapter1-complete'], seenStories: ['academic-tower-er-intro'] }, '2장 · 비가 그친 뒤'],
     [{ completedMilestones: ['chapter1-complete'], completedStages: ['academic-tower-turn-04a-er-family'] }, '2장 · 비가 그친 뒤'],
     [{ completedMilestones: ['chapter1-complete'], seenStories: ['first-free-quest-accepted'] }, '2장 · 비가 그친 뒤'],
-    [{ completedMilestones: ['chapter1-complete'], seenStories: ['chapter1-room-finale'] }, '2장 · 새로운 이야기']
+    [{ completedMilestones: ['chapter1-complete'], seenStories: ['chapter1-room-finale'] }, '2장 · 새로운 이야기'],
+    [{ completedMilestones: ['chapter1-complete', 'chapter2-rain-passed', 'chapter2-complete'] }, '2장 완결 · 떠날 채비']
   ];
   for (const [state, expected] of cases) {
     t.setProgress(state);

@@ -67,9 +67,20 @@
     return roomAssetPromise;
   }
 
+  function syncRoomKeyHeading(view = document.getElementById('innRoomView'), value = progress()) {
+    const keyEl = view?.querySelector?.('.innRoomKey');
+    if (!keyEl) return;
+    const owned = hasRoomKey(value);
+    keyEl.textContent = owned ? '⌑' : '';
+    keyEl.hidden = !owned;
+  }
+
   function ensureRoomView() {
     let view = document.getElementById('innRoomView');
-    if (view) return view;
+    if (view) {
+      syncRoomKeyHeading(view);
+      return view;
+    }
     view = document.createElement('main');
     view.id = 'innRoomView';
     view.className = 'innRoomShell appView';
@@ -78,7 +89,7 @@
     view.innerHTML = `
       <header class="innRoomTopbar globalNavHeader">
         <button class="iconbtn" id="innRoomBack" type="button" aria-label="여관 로비로 내려가기">←</button>
-        <div class="innRoomHeading"><div class="stagekicker">여관 · 客棧</div><h1>내 방 <span class="innRoomKey" aria-hidden="true">⌑</span></h1></div>
+        <div class="innRoomHeading"><div class="stagekicker">여관 · 客棧</div><h1>내 방 <span class="innRoomKey" aria-hidden="true" hidden></span></h1></div>
         <button id="innRoomMenu" class="iconbtn" type="button" data-flow-menu aria-label="여행 메뉴">☰</button>
       </header>
       <section class="innRoomScene" id="innRoomScene" aria-label="문을 열고 바라본 작은 방">
@@ -89,6 +100,7 @@
       <div id="innRoomHint" class="innRoomHint"></div>
     `;
     document.getElementById('app')?.appendChild(view);
+    syncRoomKeyHeading(view);
     const back = view.querySelector('#innRoomBack');
     if (back) back.onclick = () => (globalThis.InnLobby?.open || globalThis.GameFlow?.showWorld)?.();
     const menu = view.querySelector('#innRoomMenu');
@@ -158,7 +170,8 @@
 
   function openRoom() {
     globalThis.GameFlow?.visitInn?.();
-    ensureRoomView();
+    const view = ensureRoomView();
+    syncRoomKeyHeading(view);
     globalThis.TacticalGame?.closeSheet?.();
     globalThis.TacticalGame?.showView?.('innRoom');
     loadRoomHotspots();
@@ -181,13 +194,22 @@
     if (enter) enter.onclick = enterInn;
   }
 
+  function onInnMarkerClick() {
+    const value = progress();
+    if (value.innVisited && globalThis.InnLobby?.open) {
+      globalThis.InnLobby.open();
+      return;
+    }
+    openInnSheet();
+  }
+
   function createMarker() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'worldSubplace worldInnMarker';
     button.dataset.subplaceId = 'inn';
     button.innerHTML = '<span class="worldInnIcon" aria-hidden="true"><span class="worldInnWarmth"></span><img class="worldInnBuilding" src="./icons/world/regions/subplace-inn.svg" alt=""><img class="worldInnKeyCharm" src="./icons/world/regions/subplace-room-key.svg" alt=""><span class="worldInnQuestBadge">▤</span></span><span class="worldInnNames"><strong>여관</strong><small lang="zh-Hant">客棧</small></span>';
-    button.onclick = openInnSheet;
+    button.onclick = onInnMarkerClick;
     return button;
   }
 
@@ -202,6 +224,7 @@
   }
 
   function syncInnMarker() {
+    syncRoomKeyHeading();
     const map = document.getElementById('worldRegions');
     if (!map) return;
     const value = progress();
@@ -224,6 +247,6 @@
 
   globalThis.WorldInn = Object.freeze({
     MILESTONE, ROOM_KEY_MILESTONE, unlocked, hasRoomKey, preloadRoomBackground,
-    showRoomWord, syncMarkerState, syncInnMarker, openInnSheet, openRoom, enterInn, openLobby: () => globalThis.InnLobby?.open?.()
+    showRoomWord, syncMarkerState, syncRoomKeyHeading, syncInnMarker, openInnSheet, openRoom, enterInn, openLobby: () => globalThis.InnLobby?.open?.()
   });
 })();

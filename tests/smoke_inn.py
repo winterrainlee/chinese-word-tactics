@@ -80,7 +80,25 @@ try:
         assert not page.locator('#sheet').is_visible()
         assert page.locator('#innRoomView .innWord').inner_text() == '床'
         assert '침대' in page.locator('#innRoomView .innInfo').inner_text()
+        assert page.locator('#innRoomView .innNote').inner_text().strip() != ''
         assert '여관 방에서 발견한 생활 단어' not in page.locator('#sheet').inner_text()
+
+        # Desk shows word + note + 44px shortcut into Reader, and Back returns to the room.
+        page.locator('#hotspot-desk').click()
+        assert not page.locator('#sheet').is_visible()
+        assert page.locator('#innRoomView .innWord').inner_text() == '桌子'
+        assert 'ㄓㄨㄛ ㄗ˙' in page.locator('#innRoomView .innPronunciation').inner_text()
+        assert page.locator('#innRoomView .innNote').inner_text().strip() != ''
+        desk_reader = page.locator('#innDeskReader')
+        desk_reader.wait_for(state='visible')
+        assert desk_reader.inner_text() == '책상에서 글 읽기'
+        desk_reader_box = desk_reader.bounding_box()
+        assert desk_reader_box['height'] >= 44 and desk_reader_box['width'] >= 44, desk_reader_box
+        desk_reader.click()
+        page.locator('#readerView').wait_for(state='visible')
+        page.locator('#readerBack').click()
+        page.locator('#innRoomView').wait_for(state='visible')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
         page.screenshot(path=str(OUT / 'ux-inn-room-375x812.png'), full_page=True)
@@ -116,10 +134,14 @@ try:
         finale_page.locator('#innRoomView').wait_for(state='visible')
         finale_page.locator('#innRoomHotspots [data-action="leave-room"]').click()
         finale_page.locator('#innLobbyView').wait_for(state='visible')
-        finale_page.locator('#innLobbyTargets [data-interaction="keeper"]').click()
+        keeper_target = finale_page.locator('#innLobbyTargets [data-interaction="keeper"]')
+        keeper_target.wait_for(state='visible')
+        assert keeper_target.locator('.innKeeperNotice').count() == 1
+        keeper_target.click()
         sheet_text = finale_page.locator('#sheet').inner_text()
         assert '돌아와서 할 이야기가 생겼다' in sheet_text
         assert '여관 주인에게 아직 이야기하지 않았다' in sheet_text
+        assert finale_page.locator('#chapter1FinaleEnter').inner_text() == '이야기하기'
 
         finale_page.locator('#chapter1FinaleEnter').click()
         finale_page.locator('#storyView').wait_for(state='visible')
@@ -169,6 +191,83 @@ try:
         tower_page.screenshot(path=str(OUT / 'ux-inn-observation-card-375x812.png'), full_page=True)
         assert not tower_errors, tower_errors
         tower_context.close()
+
+        # Chapter 2 complete: sunny lobby (rain cleared), ruby dialogue when pronunciation enabled,
+        # lobby object Zhuyin, and 路程回執 keepsake beside 觀察卡 without overlap or desk blocking.
+        ch2_progress = {
+            'innVisited': True,
+            'seenStories': [
+                'chapter1-room-finale', 'chapter2-rain-opening', 'first-free-quest-accepted',
+                'first-free-quest-report', 'quest-board-installed',
+                'academic-tower-turn-result', 'chapter2-council-first-result',
+                'chapter2-council-inn-report', 'chapter2-council-joint-result',
+                'chapter2-inn-departure-prep', 'chapter2-border-departure-result'
+            ],
+            'completedStages': ['stage-5', 'first-free-quest-mushrooms', 'border-stage-02-departure'],
+            'completedMilestones': [
+                'inn-unlocked', 'market-core', 'chapter1-complete', 'chapter2-rain-passed',
+                'first-free-quest-complete', 'quest-board-unlocked', 'chapter2-complete'
+            ],
+            'acknowledgedNodes': [],
+            'stageOutcomes': {},
+            'lastLocation': {'view': 'world'}
+        }
+        ch2_context = browser.new_context(viewport={'width': 375, 'height': 812}, device_scale_factor=1, is_mobile=True, has_touch=True)
+        ch2_context.add_init_script(
+            "localStorage.setItem('chinese-word-tactics-journey-v1', JSON.stringify(%s));"
+            "localStorage.setItem('chinese-word-tactics-preferences-v1', JSON.stringify({showPronunciation: true}));"
+            % json.dumps(ch2_progress, ensure_ascii=False)
+        )
+        ch2_page = ch2_context.new_page()
+        ch2_errors, ch2_missing = [], []
+        ch2_page.on('pageerror', lambda error: ch2_errors.append(str(error)))
+        ch2_page.on('response', lambda response: ch2_missing.append(response.url) if response.status >= 400 and 'favicon' not in response.url else None)
+        ch2_page.goto(url)
+        ch2_page.wait_for_function('!!window.WorldInn && !!window.InnLobby && !!window.InnKeepsakes')
+
+        ch2_page.evaluate('InnLobby.open()')
+        ch2_page.locator('#innLobbyView').wait_for(state='visible')
+        ch2_page.wait_for_function("document.querySelector('#innLobbyTargets [data-interaction=\"keeper\"]') !== null")
+        assert ch2_page.locator('#innLobbyScene').get_attribute('data-state')[1] == '0'
+        assert ch2_page.locator('#innLobbyLayers img[data-object-id="inn.lobby.rain.water"]').count() == 0
+        assert ch2_page.locator('#innLobbyLayers img[data-object-id="inn.lobby.rain.belongings"]').count() == 0
+        assert ch2_page.locator('#innLobbyTargets [data-interaction="keeper"] .innKeeperNotice').count() == 0
+
+        # Lobby object Zhuyin
+        ch2_page.locator('#innLobbyTargets [data-interaction="table"]').click()
+        assert ch2_page.locator('#innLobbyView .innWord').inner_text() == '餐桌'
+        assert ch2_page.locator('#innLobbyView .innPronunciation').inner_text() == 'ㄘㄢ ㄓㄨㄛ'
+
+        # Chapter 2 complete sunny dialogue with ruby Zhuyin + toggleable Korean meaning
+        ch2_page.locator('#innLobbyTargets [data-interaction="keeper"]').click()
+        dialogue_el = ch2_page.locator('#innLobbyView .innDialogue')
+        assert dialogue_el.get_attribute('data-pronunciation') == 'true'
+        assert dialogue_el.locator('ruby').count() > 20
+        assert '大城' in (dialogue_el.get_attribute('aria-label') or '')
+        assert ch2_page.locator('#innLobbyView .innMeaning').is_hidden()
+        ch2_page.locator('#innLobbyView .innTranslation').click()
+        assert ch2_page.locator('#innLobbyView .innMeaning').is_visible()
+        ch2_page.screenshot(path=str(OUT / 'ux-inn-ch2-lobby-375x812.png'), full_page=True)
+
+        # Room keepsakes: both 路程回執 and 觀察卡 on desk with no overlap, desk still tappable
+        ch2_page.locator('#innLobbyTargets [data-interaction="stairs"]').click()
+        ch2_page.locator('#innRoomView').wait_for(state='visible')
+        receipt = ch2_page.locator('[data-keepsake-id="journey-receipt"]')
+        obs = ch2_page.locator('[data-keepsake-id="observation-card"]')
+        receipt.wait_for(state='visible')
+        obs.wait_for(state='visible')
+        rbox, obox = receipt.bounding_box(), obs.bounding_box()
+        assert rbox['x'] + rbox['width'] <= obox['x'] + 1 or obox['x'] + obox['width'] <= rbox['x'] + 1, (rbox, obox)
+        receipt.click()
+        receipt_text = ch2_page.locator('#innRoomView .innInfo').inner_text()
+        assert '路程回執' in receipt_text and 'ㄌㄨˋ ㄔㄥˊ ㄏㄨㄟˊ ㄓˊ' in receipt_text and '여정 확인증' in receipt_text
+        ch2_page.screenshot(path=str(OUT / 'ux-inn-ch2-room-375x812.png'), full_page=True)
+        ch2_page.locator('#hotspot-desk').click()
+        assert ch2_page.locator('#innRoomView .innWord').inner_text() == '桌子'
+        assert ch2_page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert not ch2_errors, ch2_errors
+        assert not ch2_missing, ch2_missing
+        ch2_context.close()
 
         browser.close()
 finally:

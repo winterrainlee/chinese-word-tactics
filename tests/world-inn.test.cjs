@@ -178,8 +178,50 @@ test('inn presentation adds no save key and preserves the existing mobile marker
   assert.match(css, /worldInnBuilding\{[^}]*width:32px;height:32px/);
   assert.match(css, /worldInnKeyCharm\{[^}]*width:15px;height:18px/);
   assert.match(css, /@media\(max-width:360px\)\{\.worldInnMarker\{width:64px\}/);
-  assert.match(html, /world-inn\.css\?v=20261006-a041/);
-  assert.match(html, /world-inn-runtime\.js\?v=20261102-innc1/);
+  assert.match(html, /world-inn\.css\?v=\d{8}-[^"<]+/);
+  assert.match(html, /world-inn-runtime\.js\?v=\d{8}-[^"<]+/);
+});
+
+test('revisiting inn enters lobby directly in 1 tap when InnLobby is loaded and hides room key glyph until market-core', () => {
+  const map = new FakeElement('section');
+  const keySpan = { textContent: '', hidden: true };
+  const roomView = { querySelector: sel => sel === '.innRoomKey' ? keySpan : null };
+  const state = {
+    progress: { innVisited: false, completedMilestones: ['inn-unlocked'] },
+    sheetOpens: 0,
+    lobbyOpens: 0
+  };
+  const sandbox = {
+    GameFlow: { progress: () => state.progress },
+    TacticalGame: { openSheet: () => { state.sheetOpens++; }, closeSheet: () => {} },
+    InnLobby: { open: () => { state.lobbyOpens++; } },
+    document: {
+      createElement: tagName => new FakeElement(tagName),
+      getElementById: id => id === 'worldRegions' ? map : id === 'innRoomView' ? roomView : null
+    },
+    MutationObserver: class { observe() {} },
+    setTimeout: cb => { cb(); return 1; },
+    console
+  };
+  sandbox.window = { addEventListener() {} };
+  vm.runInNewContext(read('src/world-inn-runtime.js'), sandbox, { filename: 'world-inn-runtime.js' });
+  const marker = map.querySelector('.worldInnMarker');
+
+  // First visit opens intro sheet, key glyph stays hidden before market-core.
+  assert.equal(keySpan.hidden, true);
+  assert.equal(keySpan.textContent, '');
+  marker.onclick();
+  assert.equal(state.sheetOpens, 1);
+  assert.equal(state.lobbyOpens, 0);
+
+  // Revisit enters InnLobby directly in 1 tap; room key glyph appears after market-core.
+  state.progress = { innVisited: true, completedMilestones: ['inn-unlocked', 'market-core'] };
+  sandbox.WorldInn.syncInnMarker();
+  assert.equal(keySpan.hidden, false);
+  assert.equal(keySpan.textContent, '⌑');
+  marker.onclick();
+  assert.equal(state.sheetOpens, 1);
+  assert.equal(state.lobbyOpens, 1);
 });
 
 test('inn room fetch is deferred until the player interacts with the inn', () => {

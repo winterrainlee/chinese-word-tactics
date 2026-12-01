@@ -92,6 +92,7 @@ try:
 
         page.wait_for_function("TacticalGame.stageId() === 'academic-tower-turn-01-que'")
         assert page.locator("#tutorialView").is_visible()
+        assert page.locator("#stageKicker").inner_text() == "학술탑 · 1층 수로 기록대 1-1"
         assert "그런데" in page.locator(".v03MeaningBar").inner_text()
         assert page.locator('[data-academic-action="v03-explore"]').count() == 2
         assert page.locator('.fs-svg').count() >= 1
@@ -259,9 +260,12 @@ try:
         page.locator('.academicFloorTab[data-floor="4"]').click()
         assert page.locator('[data-room-id="academic-tower-turn-03c-epistemic"]').get_attribute('data-state') == 'complete'
 
-        # Floor 3 before rain hides 04A completely
+        # Floor 3 before rain hides 04A completely; 3-1 is open and planned slots are 3-3, 3-4
         page.locator('.academicFloorTab[data-floor="3"]').click()
+        assert page.locator('[data-room-id="academic-tower-turn-04b-er-progression"] .academicTowerRoomNumber').inner_text() == '3-1'
         assert page.locator('[data-room-id="academic-tower-turn-04a-er-family"]').count() == 0
+        planned_f3 = page.locator('[data-group="planned"] .academicTowerRoomNumber').all_text_contents()
+        assert planned_f3 == ['3-3', '3-4'], planned_f3
 
         # Return to Floor 1 & check Journey synchronization
         page.locator('.academicFloorTab[data-floor="1"]').click()
@@ -275,6 +279,7 @@ try:
         assert '4층 · 보고서 위의 선' in tower_groups, tower_groups
         assert tower.locator('[data-node-id="story:academic-tower-turn-result"]').is_visible()
         assert '두 갈래 연구' in tower.inner_text()
+        assert '1-2와 1-3은 어느 쪽부터 살펴봐도 좋아.' in tower.inner_text()
         page.screenshot(path=str(OUT / 'academic-tower-journey-375x812.png'), full_page=True)
         page.evaluate('AcademicTowerRuntime.showHub()')
         assert page.locator('#academicTowerRooms').evaluate('el => el.scrollTop') == 0
@@ -285,8 +290,7 @@ try:
         page.evaluate('GameFlow.showWorld()')
         page.locator('#worldView').wait_for(state='visible')
         page.locator('.regionCard[data-region-id="academic-tower"]').click()
-        assert page.locator('#worldPlaceGo').inner_text() == '탑으로 돌아가기'
-        page.locator('#worldPlaceGo').click()
+        # After arrival, tapping the Academic Tower marker enters the 5-floor hub directly (1 tap).
         page.locator('#academicTowerView').wait_for(state='visible')
 
         before_replay = json.loads(page.evaluate(

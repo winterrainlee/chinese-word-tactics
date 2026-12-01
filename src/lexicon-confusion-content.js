@@ -64,10 +64,10 @@
         '則': '卻'
       },
       practiceStages: [
-        { stageId: 'academic-tower-turn-01-que', labelKo: '학술탑 1층 · 卻', words: ['卻'] },
-        { stageId: 'academic-tower-turn-02-raner', labelKo: '학술탑 1층 · 然而', words: ['然而'] },
-        { stageId: 'academic-tower-turn-04-faner', labelKo: '학술탑 1층 · 反而', words: ['反而'] },
-        { stageId: 'academic-tower-turn-05-synthesis', labelKo: '학술탑 1층 · 종합', words: ['卻', '然而', '反而'] }
+        { stageId: 'academic-tower-turn-01-que', labelKo: '학술탑 1-1 · 卻', words: ['卻'] },
+        { stageId: 'academic-tower-turn-02-raner', labelKo: '학술탑 1-2 · 然而', words: ['然而'] },
+        { stageId: 'academic-tower-turn-04-faner', labelKo: '학술탑 1-4 · 反而', words: ['反而'] },
+        { stageId: 'academic-tower-turn-05-synthesis', labelKo: '학술탑 1-5 · 종합', words: ['卻', '然而', '反而'] }
       ]
     },
     {
@@ -124,7 +124,7 @@
         }
       ],
       practiceStages: [
-        { stageId: 'academic-tower-turn-03-expectation', labelKo: '학술탑 1층 · 果然 · 竟然', words: ['果然', '竟然', '居然'] }
+        { stageId: 'academic-tower-turn-03-expectation', labelKo: '학술탑 1-3 · 果然 · 竟然', words: ['果然', '竟然', '居然'] }
       ]
     },
     {
@@ -212,7 +212,7 @@
         '於是': '然後'
       },
       practiceStages: [
-        { stageId: 'academic-tower-turn-03a-ran-family', labelKo: '학술탑 2층 · 既然 · 不然', words: ['既然', '不然', '否則', '如果', '然後'] }
+        { stageId: 'academic-tower-turn-03a-ran-family', labelKo: '학술탑 2-2 · 既然 · 不然', words: ['既然', '不然', '否則', '如果', '然後'] }
       ]
     },
     {
@@ -297,8 +297,8 @@
         '不論': '縱然'
       },
       practiceStages: [
-        { stageId: 'academic-tower-turn-03d-concession', labelKo: '학술탑 2층 · 固然 · 雖然 · 縱然 · 依然', words: ['固然', '雖然', '縱然', '依然'] },
-        { stageId: 'academic-tower-turn-03b-ran-village', labelKo: '학술탑 2층 · 옛 지도 (仍然 · 固然)', words: ['仍然', '固然'] }
+        { stageId: 'academic-tower-turn-03d-concession', labelKo: '학술탑 2-1 · 固然 · 雖然 · 縱然 · 依然', words: ['固然', '雖然', '縱然', '依然'] },
+        { stageId: 'academic-tower-turn-03b-ran-village', labelKo: '학술탑 2-3 · 옛 지도 (仍然 · 固然)', words: ['仍然', '固然'] }
       ]
     },
     {
@@ -365,7 +365,7 @@
         }
       ],
       practiceStages: [
-        { stageId: 'academic-tower-turn-03c-epistemic', labelKo: '학술탑 4층 · 顯然 · 必然 · 當然 · 不盡然', words: ['顯然', '必然', '當然', '不盡然'] }
+        { stageId: 'academic-tower-turn-03c-epistemic', labelKo: '학술탑 4-1 · 顯然 · 必然 · 當然 · 不盡然', words: ['顯然', '必然', '當然', '不盡然'] }
       ]
     },
     {
@@ -475,8 +475,8 @@
         '因為': '因而'
       },
       practiceStages: [
-        { stageId: 'academic-tower-turn-04b-er-progression', labelKo: '학술탑 3층 · 원인·방법·진전', words: ['因而', '從而', '進而'] },
-        { stageId: 'academic-tower-turn-04a-er-family', labelKo: '학술탑 3층 · 而 계열 현장 답사', words: ['而且', '而是', '而已', '因而', '從而', '進而'] }
+        { stageId: 'academic-tower-turn-04b-er-progression', labelKo: '학술탑 3-1 · 원인·방법·진전', words: ['因而', '從而', '進而'] },
+        { stageId: 'academic-tower-turn-04a-er-family', labelKo: '학술탑 3-2 · 비가 그친 물길', words: ['而且', '而是', '而已', '因而', '從而', '進而'] }
       ]
     },
     {

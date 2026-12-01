@@ -17,6 +17,9 @@
   const needsOffer = value => chapterDone(value) && !accepted(value);
   const questActive = value => accepted(value) && !forestDone(value);
   const needsReport = value => forestDone(value) && !boardUnlocked(value);
+  const forestVisited = (value = progress()) => forestDone(value) ||
+    value?.lastLocation?.nodeId === `stage:${C.STAGE_ID}` ||
+    Boolean(globalThis.LexiconRuntime?.snapshot?.()?.visitedStages?.includes(C.STAGE_ID));
 
   function bindMeaningToggle(buttonId, textId) {
     const button = $(buttonId), text = $(textId);
@@ -108,6 +111,21 @@
     return true;
   }
 
+  function onForestMarkerClick() {
+    const value = progress();
+    if (!accepted(value)) return false;
+    if (boardUnlocked(value)) {
+      if (globalThis.NorthForestWorld?.onForestMarkerClick) return globalThis.NorthForestWorld.onForestMarkerClick();
+      if (globalThis.NorthForestWorld?.openForestSheet) return globalThis.NorthForestWorld.openForestSheet();
+      globalThis.GameFlow?.showRegionPractice?.('north-forest');
+      return true;
+    }
+    if (!forestDone(value) && forestVisited(value)) {
+      return globalThis.GameFlow?.enterRegion?.('north-forest') === true;
+    }
+    return openForestSheet();
+  }
+
   function createForestMarker() {
     const button = document.createElement('button');
     button.type = 'button';
@@ -120,7 +138,7 @@
       </span>
       <span class="worldForestQuestNames"><strong>북쪽 숲</strong><small lang="zh-Hant">北邊森林</small></span>
     `;
-    button.onclick = openForestSheet;
+    button.onclick = onForestMarkerClick;
     return button;
   }
 
@@ -230,7 +248,7 @@
   setTimeout(() => { syncForestMarker(); injectBoardEntry(); }, 0);
 
   globalThis.FirstFreeQuest = Object.freeze({
-    chapterDone, accepted, forestDone, reported, boardUnlocked, needsOffer, questActive, needsReport,
-    openOfferSheet, openReportSheet, openForestSheet, openBoardSheet, syncForestMarker
+    chapterDone, accepted, forestDone, reported, boardUnlocked, needsOffer, questActive, needsReport, forestVisited,
+    openOfferSheet, openReportSheet, openForestSheet, onForestMarkerClick, openBoardSheet, syncForestMarker
   });
 })();

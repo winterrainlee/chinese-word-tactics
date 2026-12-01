@@ -51,32 +51,51 @@
     return true;
   }
 
+  function activeForestEntries(value = progress()) {
+    return content.QUESTS.map(quest => ({ quest, node: firstPlayable(quest.id, value) }))
+      .filter(item => item.node?.entryRegionId === 'north-forest');
+  }
+
   function openForestSheet() {
     const value = progress();
-    const active = content.QUESTS.map(quest => ({ quest, node: firstPlayable(quest.id, value) }))
-      .filter(item => item.node?.entryRegionId === 'north-forest');
+    const active = activeForestEntries(value);
     const allFinished = content.QUESTS.every(quest => questFinished(quest, value));
     const meaning = allFinished
       ? '장터·여관·장인골과 이어지는 생활권의 숲이야. 이제 물길마을 주변이 전처럼 낯설지 않아.'
       : active.length > 1
-        ? `진행할 수 있는 의뢰가 ${active.length}개 있어. 숲에 들어가면 하나를 고를 수 있어.`
+        ? `진행할 수 있는 의뢰가 ${active.length}개 있어. 이어갈 의뢰를 골라줘.`
         : active.length === 1
           ? `${active[0].quest.titleKo} 의뢰를 이어갈 수 있어.`
           : '물길마을 북쪽의 생활 숲이야. 새 부탁은 여관 의뢰 게시판에서 확인할 수 있어.';
-    const continueEntry = active.length
-      ? '<button class="questBoardEntry" id="northForestGo"><span><strong>진행 의뢰 들어가기</strong><small>북쪽 숲에서 이어갈 일을 선택해.</small></span><span class="questBoardMark" aria-hidden="true">→</span></button>'
-      : '';
-    globalThis.TacticalGame?.openSheet?.(`<h2>북쪽 숲</h2><div class="regionSheetNameZh" lang="zh-Hant">北邊森林</div><div class="meaning">${meaning}</div>${continueEntry}<div class="sheetactions"><button class="secondary" id="northForestClose">닫기</button><button id="northForestPractice">의뢰 보기 · 다시 하기</button></div>`);
+    const questEntries = active.map(({ quest, node }) => {
+      const itemContent = node.type === 'story'
+        ? globalThis.JourneyContent?.STORIES?.[node.id]
+        : globalThis.STAGES?.find(stage => stage.id === node.id);
+      const detail = [quest.titleZh, itemContent?.titleKo || itemContent?.subtitle].filter(Boolean).join(' · ');
+      return `<button type="button" class="questBoardEntry northForestQuestChoice" data-forest-quest-id="${quest.id}"><span><strong>${quest.titleKo}</strong><small>${detail}</small></span><span class="questBoardMark" aria-hidden="true">→</span></button>`;
+    }).join('');
+    globalThis.TacticalGame?.openSheet?.(`<h2>북쪽 숲</h2><div class="regionSheetNameZh" lang="zh-Hant">北邊森林</div><div class="meaning">${meaning}</div>${questEntries}<div class="sheetactions"><button class="secondary" id="northForestClose" data-action-role="close">닫기</button><button id="northForestPractice">의뢰 보기 · 다시 하기</button></div>`);
     $('northForestClose').onclick = () => globalThis.TacticalGame?.closeSheet?.();
-    const go = $('northForestGo');
-    if (go) go.onclick = () => { globalThis.TacticalGame?.closeSheet?.(); globalThis.GameFlow?.enterRegion?.('north-forest'); };
+    document.querySelectorAll('[data-forest-quest-id]').forEach(button => {
+      const entry = active.find(item => item.quest.id === button.dataset.forestQuestId);
+      if (entry) button.onclick = () => playNode(entry.node);
+    });
     const practice = $('northForestPractice');
     if (practice) practice.onclick = () => { globalThis.TacticalGame?.closeSheet?.(); globalThis.GameFlow?.showRegionPractice?.('north-forest'); };
     return true;
   }
 
+  function onForestMarkerClick() {
+    const active = activeForestEntries(progress());
+    if (!active.length) {
+      globalThis.GameFlow?.showRegionPractice?.('north-forest');
+      return true;
+    }
+    return openForestSheet();
+  }
+
   globalThis.NorthForestWorld = Object.freeze({
     complete, available, firstPlayable, questFinished, questStarted, questVisible, hasActiveForest, hasNewBoardQuest,
-    openBoardSheet, openForestSheet
+    openBoardSheet, openForestSheet, onForestMarkerClick
   });
 })();

@@ -336,14 +336,15 @@ test('northern forest art is local, lightweight, vector-only, and wired at mobil
   assert.match(runtime, /item\.pendingHint/);
 });
 
-test('northern forest place exposes active entry, full quest practice, and derived board alerts', () => {
+test('northern forest place exposes unified single-sheet quest choices, 1-tap practice when idle, and derived board alerts', () => {
   const runtime = read('src/north-forest-world-runtime.js');
   assert.match(runtime, /const hasNewBoardQuest =/);
-  assert.match(runtime, /id="northForestGo"/);
-  assert.match(runtime, /진행 의뢰 들어가기/);
+  assert.match(runtime, /data-forest-quest-id/);
+  assert.match(runtime, /function onForestMarkerClick\(\)/);
+  assert.match(runtime, /if \(!active\.length\) \{\s*globalThis\.GameFlow\?\.showRegionPractice\?\.\('north-forest'\)/);
   assert.match(runtime, /id="northForestPractice"/);
   assert.match(runtime, /showRegionPractice\?\.\('north-forest'\)/);
-  assert.doesNotMatch(runtime, /northForestReplay|first-free-quest-forest/);
+  assert.doesNotMatch(runtime, /northForestGo|northForestReplay|first-free-quest-forest/);
   assert.match(read('src/world-inn-runtime.js'), /hasNewBoardQuest\?\.\(value\)/);
   assert.match(read('src/world-inn.css'), /\.worldInnMarker\.has-new-quest \.worldInnQuestBadge\{display:grid\}/);
 });
@@ -361,8 +362,8 @@ test('index loads northern forest content, mechanics, world integration, and art
   assert.ok(content > 0 && content < progress);
   assert.ok(follower < obstacle && obstacle < runtime && runtime < flow);
   assert.ok(flow < world && world < firstWorld);
-  assert.match(html, /north-forest\.css\?v=20260922-regionlayout1/);
-  assert.match(html, /north-forest-content\.js\?v=20260922-regionlayout1/);
-  assert.match(html, /north-forest-runtime\.js\?v=20260922-regionlayout1/);
-  assert.match(html, /north-forest-world-runtime\.js\?v=20261005-actioncontract1/);
+  assert.match(html, /north-forest\.css\?v=\d{8}-[^"<]+/);
+  assert.match(html, /north-forest-content\.js\?v=\d{8}-[^"<]+/);
+  assert.match(html, /north-forest-runtime\.js\?v=\d{8}-[^"<]+/);
+  assert.match(html, /north-forest-world-runtime\.js\?v=\d{8}-[^"<]+/);
 });

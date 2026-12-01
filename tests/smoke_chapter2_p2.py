@@ -133,6 +133,11 @@ def exercise(browser, url, height, order, legacy):
             page.reload()
             page.locator('#landingPrimary').tap()
             assert page.locator('#storyCount').inner_text() == '2 / 3'
+            beat2_zh = page.locator('#storyZh').inner_text()
+            if index == 1:
+                assert '邊境村' in beat2_zh and '公告' in beat2_zh, beat2_zh
+            else:
+                assert '邊境村' not in beat2_zh, beat2_zh
             page.locator('#storyNext').tap()
             page.get_by_role('button', name='로비로', exact=True).tap()
             assert page.locator('#innLobbyView').is_visible()

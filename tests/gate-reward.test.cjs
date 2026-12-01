@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 require('../src/story-outcome-content.js');
@@ -18,38 +19,28 @@ test('G7 epilogue awards the cart guide pass with a signpost mark', () => {
   assert.equal(story.beats.filter(beat => beat.zh?.includes('貨車引路牌')).length, 2);
 });
 
-test('world reward badges are tied to finishing each award story and use the signpost symbol', () => {
+test('world rewards catalog stays read-only while keepsake display is unified in the inn room', () => {
   const runtime = read('src/world-reward-runtime.js');
   const css = read('src/world-reward.css');
   const html = read('index.html');
-  assert.match(runtime, /'gate-town':\s*{[\s\S]*storyId: 'gate-after-convoy'/);
-  assert.match(runtime, /'workshop-town':\s*{[\s\S]*storyId: 'workshop-finale'/);
+  assert.match(runtime, /'gate-town':[\s\S]*storyId: 'gate-after-convoy'/);
+  assert.match(runtime, /'workshop-town':[\s\S]*storyId: 'workshop-finale'/);
   assert.match(runtime, /nameZh: '修繕牌'/);
   assert.match(runtime, /nameKo: '공방 수리패'/);
-  assert.equal((runtime.match(/symbol: '🪧'/g) || []).length, 2);
-  assert.match(runtime, /seenStories/);
-  assert.match(runtime, /regionRewardBadge/);
-  assert.match(css, /regionRewardBadge/);
-  assert.match(html, /gate-reward-story-content\.js\?v=20260911-gatereward1/);
-  assert.match(html, /world-reward-runtime\.js\?v=20260914-inncopy1/);
-  assert.match(html, /world-reward\.css\?v=20260911-gatereward2/);
-  assert.ok(html.indexOf('world-runtime.js?v=20260925-academictower1') < html.indexOf('world-reward-runtime.js?v=20260914-inncopy1'));
-});
+  assert.doesNotMatch(runtime, /🪧/);
+  assert.doesNotMatch(runtime, /받은 증표/);
+  assert.doesNotMatch(css, /\.regionRewardBadge|\.worldRewardDetail/);
+  assert.match(html, /gate-reward-story-content\.js\?v=\d{8}-[^"<]+/);
+  assert.match(html, /world-reward-runtime\.js\?v=\d{8}-[^"<]+/);
+  assert.match(html, /world-reward\.css\?v=\d{8}-[^"<]+/);
 
-test('earned reward also appears inside the selected region detail sheet', () => {
-  const runtime = read('src/world-reward-runtime.js');
-  const css = read('src/world-reward.css');
-  assert.match(runtime, /earnedRewardsForRegion/);
-  assert.match(runtime, /regionSheetNameZh/);
-  assert.match(runtime, /worldRewardDetail/);
-  assert.match(runtime, /받은 증표/);
-  assert.match(runtime, /\$\{reward\.nameKo\}를 받았어\./);
-  assert.match(css, /worldRewardDetailItem/);
-  assert.match(css, /worldRewardDetailSymbol/);
-});
-
-test('inn place sheet is never treated as a selected region reward sheet', () => {
-  const runtime = read('src/world-reward-runtime.js');
-  assert.match(runtime, /const isInnSheet = !!sheet\.querySelector\('\.worldInnPlaceState, \.worldInnPlaceSummary'\)/);
-  assert.match(runtime, /const isRegionSheet = !!sheet\.querySelector\('\.regionSheetNameZh'\) && !isInnSheet/);
+  const sandbox = {
+    GameFlow: { progress: () => ({ seenStories: ['gate-after-convoy'] }) },
+    document: { querySelectorAll: () => [], querySelector: () => null }
+  };
+  vm.runInNewContext(runtime, sandbox, { filename: 'world-reward-runtime.js' });
+  assert.equal(sandbox.WorldRewards.earnedRewardsForRegion('gate-town').length, 1);
+  assert.equal(sandbox.WorldRewards.earnedRewardsForRegion('workshop-town').length, 0);
+  assert.doesNotThrow(() => sandbox.WorldRewards.syncWorldRewards());
+  assert.doesNotThrow(() => sandbox.WorldRewards.syncRewardDetails());
 });

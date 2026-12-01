@@ -21,7 +21,8 @@ function loadP3Context() {
     'src/journey-progress.js',
     'src/save-data.js',
     'src/world-spatial-catalog.js',
-    'src/world-spatial-context.js'
+    'src/world-spatial-context.js',
+    'src/story-outcome-content.js'
   ]) {
     vm.runInContext(read(rel), ctx, { filename: rel });
   }
@@ -216,4 +217,60 @@ test('new FlowSigns SVGs, stage references (01/02), and G3 spatial bindings are 
   assert.equal(bindings['chapter2-inn-departure-prep'], 'inn');
   assert.equal(bindings['chapter2-border-departure-intro'], 'border-village');
   assert.equal(bindings['chapter2-border-departure-result'], 'border-village');
+});
+
+test('council inn report is visible in journey after rain and reflects prior border-01 notice check', () => {
+  const reportNode = P.getNode('story:chapter2-council-inn-report');
+  assert.ok(reportNode);
+  assert.equal(reportNode.hiddenFromJourney, false);
+  assert.equal(reportNode.revealAfterRain, true);
+  const preRain = P.normalize({ completedMilestones: ['chapter1-complete'], seenStories: ['chapter1-room-finale'] });
+  assert.equal(P.isJourneyVisible(reportNode, preRain), false);
+  assert.equal(P.isJourneyVisible(reportNode, baseAfterRain()), true);
+
+  const baseStory = ctx.JourneyContent.STORIES['chapter2-council-inn-report'];
+  const withoutBorder = ctx.StoryOutcomeContent.resolve(baseStory, baseAfterRain());
+  assert.equal(withoutBorder.beats.length, 3);
+  assert.doesNotMatch(withoutBorder.beats.map(b => b.zh).join(' '), /邊境村/);
+
+  const withBorder = ctx.StoryOutcomeContent.resolve(baseStory, baseAfterRain({
+    completedStages: ['stage-5', 'border-stage-01-notice']
+  }));
+  assert.equal(withBorder.beats.length, 3);
+  assert.match(withBorder.beats.map(b => b.zh).join(' '), /邊境村.*公告/);
+  assert.match(withBorder.beats.map(b => b.zh).join(' '), /暫時限制重載貨車/);
+});
+
+test('council 02 joint intro connects Academic Tower 04A only when 04A is completed, with zero spoiler otherwise', () => {
+  const baseStory = ctx.JourneyContent.STORIES['chapter2-council-joint-intro'];
+  const without04A = ctx.StoryOutcomeContent.resolve(baseStory, baseAfterRain());
+  assert.equal(without04A.beats.length, 7);
+  assert.doesNotMatch(without04A.beats.map(b => b.zh).join(' '), /學術塔|分支水路|原圖/);
+
+  const with04A = ctx.StoryOutcomeContent.resolve(baseStory, baseAfterRain({
+    completedStages: ['stage-5', 'academic-tower-turn-04a-er-family']
+  }));
+  assert.equal(with04A.beats.length, 9);
+  assert.match(with04A.beats.map(b => b.zh).join(' '), /學術塔.*研究員.*分支水路/);
+  assert.match(with04A.beats.map(b => b.zh).join(' '), /管理人員/);
+});
+
+test('journey guidance adapts cleanly for Chapter 2 in-progress and Chapter 2 complete', () => {
+  const jCtx = vm.createContext({
+    console,
+    document: { getElementById: () => null, querySelectorAll: () => [] },
+    JourneyProgress: P,
+    JourneyStageReference: ctx.JourneyStageReference
+  });
+  vm.runInContext(read('src/journey-runtime.js'), jCtx, { filename: 'src/journey-runtime.js' });
+  const guidance = jCtx.JourneyRuntime.guidanceFor;
+
+  const ch2Active = guidance(baseAfterRain(), { kind: 'world' }, null);
+  assert.match(ch2Active, /2장/);
+  assert.match(ch2Active, /회의소|끝마을/);
+
+  const ch2Done = guidance(baseAfterRain({
+    completedMilestones: ['chapter1-complete', 'chapter2-rain-passed', 'chapter2-complete']
+  }), { kind: 'world' }, null);
+  assert.match(ch2Done, /2장의 이야기를 모두 마쳤어/);
 });

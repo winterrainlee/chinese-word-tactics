@@ -297,7 +297,7 @@
         },
         {
           type: 'stage', id: 'academic-tower-turn-02-raner',
-          timelineHeading: '두 갈래 연구', timelineNote: '02와 03은 어느 쪽부터 살펴봐도 좋아.',
+          timelineHeading: '두 갈래 연구', timelineNote: '1-2와 1-3은 어느 쪽부터 살펴봐도 좋아.',
           requires: ['story:academic-tower-turn-after-que'], returnToRegionHubAfter: 'academic-tower'
         },
         {

@@ -748,3 +748,48 @@ test('03B final record places five unique words, reveals only incorrect slots, a
   assert.equal(migrated.answers[task.id],undefined);
   assert.equal(Object.keys(migrated.answers).length,5);
 });
+
+test('Academic Tower display serial numbers align 1:1 across rooms, stage kickers, plannedSlots, and journey notes', () => {
+  const ctx = contentContext();
+  const data = vm.runInContext(`(() => ({
+    floors: AcademicTowerContent.bundle.floors,
+    rooms: AcademicTowerContent.bundle.rooms,
+    stages: STAGES.filter(s => s.id.startsWith('academic-tower-turn-')).map(s => ({ id: s.id, kicker: s.kicker })),
+    branchNote: JourneyContent.JOURNEY
+      .find(c => c.id === 'academic-tower-research').sections[0].sequence
+      .find(n => n.id === 'academic-tower-turn-02-raner').timelineNote
+  }))()`, ctx);
+
+  const floorByNum = new Map(plain(data.floors).map(f => [f.floor, f]));
+  const stageById = new Map(plain(data.stages).map(s => [s.id, s]));
+  const expectedCodes = {
+    'academic-tower-turn-01-que': '1-1',
+    'academic-tower-turn-02-raner': '1-2',
+    'academic-tower-turn-03-expectation': '1-3',
+    'academic-tower-turn-04-faner': '1-4',
+    'academic-tower-turn-05-synthesis': '1-5',
+    'academic-tower-turn-03d-concession': '2-1',
+    'academic-tower-turn-03a-ran-family': '2-2',
+    'academic-tower-turn-03b-ran-village': '2-3',
+    'academic-tower-turn-04b-er-progression': '3-1',
+    'academic-tower-turn-04a-er-family': '3-2',
+    'academic-tower-turn-03c-epistemic': '4-1'
+  };
+
+  for (const room of plain(data.rooms)) {
+    const code = expectedCodes[room.id];
+    assert.ok(code, `unexpected room id: ${room.id}`);
+    assert.equal(room.floorCode, code, `${room.id} floorCode`);
+    assert.equal(room.number, code, `${room.id} number must match floorCode`);
+    const floor = floorByNum.get(room.floor);
+    const expectedKicker = `학술탑 · ${floor.labelKo} ${floor.nameKo} ${code}`;
+    assert.equal(stageById.get(room.id).kicker, expectedKicker, `${room.id} kicker`);
+    assert.doesNotMatch(stageById.get(room.id).kicker, /방향이 바뀌는 문장|선택 연구|03A|03B|04A/);
+  }
+
+  assert.deepEqual(floorByNum.get(2).plannedSlots.map(s => s.code), ['2-4']);
+  assert.deepEqual(floorByNum.get(3).plannedSlots.map(s => s.code), ['3-3', '3-4']);
+  assert.deepEqual(floorByNum.get(4).plannedSlots.map(s => s.code), ['4-2']);
+  assert.deepEqual(floorByNum.get(5).plannedSlots.map(s => s.code), ['5-1', '5-2', '5-3']);
+  assert.equal(data.branchNote, '1-2와 1-3은 어느 쪽부터 살펴봐도 좋아.');
+});
