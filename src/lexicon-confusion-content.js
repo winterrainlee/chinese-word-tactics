@@ -547,7 +547,8 @@
         '其次': '其'
       },
       practiceStages: [
-        { stageId: 'council-stage-01-minutes', labelKo: '2장 회의소 · 該 · 本', words: ['本', '該', '其', '此'] }
+        { stageId: 'council-stage-01-minutes', labelKo: '2장 회의소 · 該 · 本', words: ['本', '該', '其', '此'] },
+        { stageId: 'council-stage-02-joint', labelKo: '2장 회의소 02 · 其 · 此', words: ['其', '此'] }
       ]
     },
     {

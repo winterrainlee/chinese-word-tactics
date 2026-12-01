@@ -218,6 +218,43 @@
       },
       entry: 'world'
     }),
+    'chapter2-p3': Object.freeze({
+      id: 'chapter2-p3',
+      group: 'chapter-2',
+      labelKo: '2장 · 후반부 (합동 회의부터)',
+      noteKo: '회의소 01 · 끝마을 01 완료 상태. 합동 회의(02) → 여관 인사 → 끝마을 출발(02) → 2장 완결까지 바로 체험.',
+      journey: makeJourney({
+        innVisited: true,
+        heardCouncilNotice: true,
+        seenStories: [
+          ...CHAPTER1_STORIES,
+          'chapter2-rain-opening',
+          'chapter2-market-first-look',
+          'chapter2-council-first-intro',
+          'chapter2-council-first-result',
+          'chapter2-council-inn-report',
+          'chapter2-border-first-intro',
+          'chapter2-border-first-result'
+        ],
+        completedStages: [
+          ...CHAPTER1_STAGES,
+          'council-stage-01-minutes',
+          'border-stage-01-notice'
+        ],
+        completedMilestones: [
+          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+        ],
+        acknowledgedNodes: ['story:chapter1-room-finale'],
+        lastLocation: { view: 'world' }
+      }),
+      world: {
+        visited: ['gate-town', 'workshop-town', 'market-town'],
+        completedMilestones: [
+          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+        ]
+      },
+      entry: 'world'
+    }),
     'chapter2-rain': Object.freeze({
       id: 'chapter2-rain',
       group: 'chapter-2',

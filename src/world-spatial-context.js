@@ -20,7 +20,12 @@
     'chapter2-council-first-result':'council-town',
     'chapter2-council-inn-report':'inn',
     'chapter2-border-first-intro':'border-village',
-    'chapter2-border-first-result':'border-village'
+    'chapter2-border-first-result':'border-village',
+    'chapter2-council-joint-intro':'council-town',
+    'chapter2-council-joint-result':'council-town',
+    'chapter2-inn-departure-prep':'inn',
+    'chapter2-border-departure-intro':'border-village',
+    'chapter2-border-departure-result':'border-village'
   });
   // The northern forest is a real game place, but NOT yet registered in G2's
   // surveyed catalog; it must stay unresolved instead of inventing geometry.

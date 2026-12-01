@@ -20,17 +20,29 @@
     if (kind === 'talk') {
       if (globalThis.Chapter1Finale?.isReady?.()) return Chapter1Finale.openFinaleInnSheet();
       if (globalThis.Chapter2Rain?.needsIntro?.()) return WorldInn.openRoom();
-      const progress = GameFlow.progress(), id = Chapter2Fields.reportId;
-      if (progress.seenStories.includes('chapter2-council-first-result') && !progress.seenStories.includes(id)) {
-        InnSceneUtils.info('innLobbyScene',{note:'여관주인이 회의 소식을 기다리고 있어.'});
+      const progress = GameFlow.progress();
+      const reportId = Chapter2Fields.reportId, prepId = Chapter2Fields.prepId;
+      const needsReport = progress.seenStories.includes('chapter2-council-first-result') && !progress.seenStories.includes(reportId);
+      const needsPrep = Boolean(prepId) && progress.seenStories.includes('chapter2-council-joint-result') && !progress.seenStories.includes(prepId);
+      if (needsReport || needsPrep) {
+        InnSceneUtils.info('innLobbyScene',{note: needsPrep && !needsReport
+          ? '대도시로 떠나기 전, 여관주인에게 인사할 수 있어.'
+          : '여관주인이 회의 소식을 기다리고 있어.'});
         const panel = $('innLobbyInfo').querySelector('.innInfo');
         const choice = (label,open) => {
           const button=document.createElement('button'); button.type='button'; button.className='innTranslation';
           button.textContent=label; button.onclick=open; panel.append(button);
         };
-        choice('회의 이야기 전하기',()=>GameFlow.playStory(id,{
-          beat:progress.lastLocation?.nodeId==='story:'+id ? progress.lastLocation.beat : 0
-        }));
+        if (needsPrep) {
+          choice('대도시로 떠날 인사하기',()=>GameFlow.playStory(prepId,{
+            beat:progress.lastLocation?.nodeId==='story:'+prepId ? progress.lastLocation.beat : 0
+          }));
+        }
+        if (needsReport) {
+          choice('회의 이야기 전하기',()=>GameFlow.playStory(reportId,{
+            beat:progress.lastLocation?.nodeId==='story:'+reportId ? progress.lastLocation.beat : 0
+          }));
+        }
         if (FirstFreeQuest.needsOffer(progress)) choice('자유 의뢰 듣기',()=>FirstFreeQuest.openOfferSheet());
         if (FirstFreeQuest.needsReport(progress)) choice('자유 의뢰 보고하기',()=>FirstFreeQuest.openReportSheet());
         return;

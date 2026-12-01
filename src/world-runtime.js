@@ -122,21 +122,36 @@
   function showRegionInfo(region) {
     selectMarker(region.id);
     const locked = isLocked(region);
-    const field = globalThis.Chapter2Fields?.entries.find(item => item.region === region.id);
+    const fields = (globalThis.Chapter2Fields?.entries || []).filter(item => item.region === region.id);
+    const firstField = fields[0] || null;
     const progress = globalThis.GameFlow?.progress?.() || {};
-    const beforeRain = field && !globalThis.JourneyProgress.hasRainPassed(progress);
-    const complete = isComplete(region) || !!field && (progress.seenStories || []).includes(field.prefix+'-result');
+    const seenStories = progress.seenStories || [];
+    const beforeRain = Boolean(firstField) && !globalThis.JourneyProgress.hasRainPassed(progress);
+    const firstIntroLocked = Boolean(firstField) && !beforeRain &&
+      !JourneyProgress.isAvailable(JourneyProgress.getNode('story:' + firstField.prefix + '-intro'), progress);
+    const activeField = fields.find(item => {
+      const introNode = JourneyProgress.getNode('story:' + item.prefix + '-intro');
+      return introNode && JourneyProgress.isAvailable(introNode, progress) && !seenStories.includes(item.prefix + '-result');
+    }) || null;
+    const allFieldsDone = Boolean(fields.length) && fields.every(item => seenStories.includes(item.prefix + '-result'));
+    const waitingNextField = Boolean(fields.length) && !beforeRain && !firstIntroLocked && !activeField && !allFieldsDone;
+    const complete = isComplete(region) || (Boolean(fields.length) && !activeField && (allFieldsDone || waitingNextField));
     const recommendation = recommendationNeeded(region) ? region.recommendation : '';
     const firstLook = !locked ? globalThis.Chapter2FirstLook?.statusFor?.(region.id) : null;
     const overview = `<div class="meaning worldPlaceSummary">${region.summary || region.note}</div>`;
     const advice = recommendation ? `<div class="gamerule worldAdvice"><strong>권장</strong><br>${recommendation}</div>` : '';
+    const waitingCopy = !waitingNextField ? ''
+      : region.id === 'council-town' ? '끝마을 공고를 확인하면 합동 회의가 열려.'
+      : seenStories.includes('chapter2-council-joint-result') ? '떠나기 전에 여관에 들러 인사하고 짐을 챙기자.'
+      : '회의소 합동 회의와 여관 짐 정리를 마치면 바깥으로 떠날 수 있어.';
+    const waitNotice = waitingCopy ? `<div class="gamerule worldAdvice">${waitingCopy}</div>` : '';
     const lock = locked ? `<div class="gamerule worldLockReason" id="worldPlaceLockReason"><strong>아직 갈 수 없어</strong><br>${region.lockHint || '앞선 의뢰를 마치면 이곳으로 이어지는 길이 열려.'}</div>` : '';
     const actionLabel = region.id === 'academic-tower'
       ? (milestones().includes('academic-tower-turn-foundation') ? '탑으로 돌아가기' : '탑으로 들어가기')
       : (complete ? '다시 연습하기' : '이곳으로 가기');
     const action = beforeRain
       ? '<button id="worldPlaceClose">닫기</button><button disabled>큰비가 지난 뒤</button>'
-      : field && !JourneyProgress.isAvailable(JourneyProgress.getNode('story:'+field.prefix+'-intro'),progress)
+      : firstIntroLocked
       ? '<button id="worldPlaceClose" data-action-role="close">닫기</button><button disabled>장터에서 회의 소식 듣기</button>'
       : locked
       ? '<button id="worldPlaceClose" data-action-role="close">닫기</button><button id="worldPlaceLockedGo" data-action-role="primary" aria-describedby="worldPlaceLockReason" disabled>조건 미충족</button>'
@@ -147,7 +162,7 @@
     const missedNotice = firstLook?.seen && region.id==='market-town' && !progress.heardCouncilNotice &&
       !JourneyProgress.isAvailable(JourneyProgress.getNode('story:chapter2-council-first-intro'),progress);
     const firstLookEntry = firstLook ? `<button type="button" id="worldFirstLookEntry" class="worldFirstLookEntry" data-action-role="secondary"><span><strong>비가 그친 뒤 · ${missedNotice ? '장터지기의 회의 소식 듣기' : firstLook.seen ? '다시 돌아보기' : '달라진 풍경 살펴보기'}</strong><small>${missedNotice ? '새로 전해진 장터지기의 말을 들어 봐.' : firstLook.seen ? '이미 읽은 첫 방문 이야기야.' : '1장의 진행은 유지한 채, 지금의 풍경을 확인해.'}</small></span><span aria-hidden="true">›</span></button>` : '';
-    globalThis.TacticalGame?.openSheet?.(`<h2>${region.nameKo || region.name}</h2><div class="regionSheetNameZh">${region.name}</div>${overview}${advice}${lock}${firstLookEntry}<div class="sheetactions">${action}</div>`);
+    globalThis.TacticalGame?.openSheet?.(`<h2>${region.nameKo || region.name}</h2><div class="regionSheetNameZh">${region.name}</div>${overview}${advice}${waitNotice}${lock}${firstLookEntry}<div class="sheetactions">${action}</div>`);
     const look = document.getElementById('worldFirstLookEntry');
     if (look) look.onclick = () => {
       globalThis.TacticalGame?.closeSheet?.();

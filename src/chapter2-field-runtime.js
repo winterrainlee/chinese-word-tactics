@@ -10,6 +10,12 @@
   const SIGN_CAPTIONS = Object.freeze({
     ben: { term: '本', desc: '이 문서를 작성하는 자기 쪽(바로 이곳·우리)' },
     gai: { term: '該', desc: '앞 문장에서 이미 말한 바로 그 대상' },
+    qi: { term: '其', desc: '앞 대상 가운데 그 일부나 속성' },
+    ci: { term: '此', desc: '앞 문장·사정 전체를 하나로 묶어 받음' },
+    yinci: { term: '因此', desc: '앞 사정 전체를 근거로 끌어낸 공식 결론' },
+    qianzhe: { term: '前者', desc: '앞에 나란히 나온 두 방안 중 앞쪽(①)' },
+    houzhe: { term: '後者', desc: '앞에 나란히 나온 두 방안 중 뒤쪽(②)' },
+    ciwai: { term: '此外', desc: '앞 내용 바깥에 덧붙는 추가 조건·정보' },
     xianzhi: { term: '限制', desc: '전부 막는 것이 아니라 정해진 구간·대상만 제한' },
     muqian: { term: '目前', desc: '앞으로 바뀔 수 있는 지금 이 시점 기준' },
     zanshi: { term: '暫時', desc: '영구가 아니라 끝이 정해지지 않은 임시 기간' }
@@ -280,7 +286,7 @@
       root.innerHTML = `
         <header class="fieldTopbar">
           <div class="fieldPlace">
-            <span>${esc(entry.placeKo)} · 01</span>
+            <span>${esc(entry.placeKo)} · ${esc(entry.number || '01')}</span>
             <span class="fieldProgress">${current + 1} / ${total}</span>
           </div>
           <button type="button" id="fieldLeave">월드맵</button>

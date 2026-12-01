@@ -424,6 +424,38 @@
       "level": null,
       "status": "not-verified-in-snapshot",
       "note": "학술탑 4층 신규 목표 표현. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
+    },
+    "其": {
+      "level": null,
+      "status": "not-verified-in-snapshot",
+      "note": "2장 회의소 02 신규 목표어. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
+    },
+    "此": {
+      "level": null,
+      "status": "not-verified-in-snapshot",
+      "note": "2장 회의소 02 신규 목표어. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
+    },
+    "因此": {
+      "level": "4*",
+      "status": "listed",
+      "sourceRef": "w4s-yinci",
+      "note": "tbcl-discourse-candidates-2025-04.json의 공식 추출 스냅샷과 대조했다."
+    },
+    "前者": {
+      "level": null,
+      "status": "not-verified-in-snapshot",
+      "note": "2장 끝마을 02 신규 목표어. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
+    },
+    "後者": {
+      "level": null,
+      "status": "not-verified-in-snapshot",
+      "note": "2장 끝마을 02 신규 목표어. 공식 2025-04 표제의 등급을 이 부분 스냅샷에서 아직 대조하지 않았으므로 미검증으로 남긴다."
+    },
+    "此外": {
+      "level": "5",
+      "status": "listed",
+      "sourceRef": "w5-ciwai",
+      "note": "tbcl-discourse-candidates-2025-04.json의 공식 추출 스냅샷과 대조했다."
     }
   }
 }

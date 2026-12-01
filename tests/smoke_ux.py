@@ -148,9 +148,9 @@ try:
 
         # Only control rules that cannot be inferred from the board occupy the entry status slot.
         stage_ids = page.evaluate('STAGES.map(stage => stage.id)')
-        assert len(stage_ids) == 49 and stage_ids[-2:] == ['council-stage-01-minutes', 'border-stage-01-notice'], stage_ids
+        assert len(stage_ids) == 51 and stage_ids[-4:] == ['council-stage-01-minutes', 'border-stage-01-notice', 'council-stage-02-joint', 'border-stage-02-departure'], stage_ids
         instructional_entry_ids = {'stage-0', 'stage-2', 'stage-5'}
-        for stage_id in stage_ids[:-2]:  # Field notebooks have a separate entry/view covered by smoke_chapter2_p2.
+        for stage_id in stage_ids[:-4]:  # Field notebooks have a separate entry/view covered by smoke_chapter2_p2/p3.
             page.evaluate('id => TacticalGame.playStage(id,{mode:"replay",returnTo:"journey"})', stage_id)
             status_text = page.locator('#status').inner_text().strip()
             if stage_id in instructional_entry_ids:
@@ -264,6 +264,11 @@ try:
                 # Each optional study begins with a story and ends back at the research hub.
                 assert len(stories)==2 and all(not world for _,world,_ in stories),(region,stories)
                 assert stories[0][2] is False and stories[-1][2] is True,(region,stories)
+            elif region in ('chapter2-council-first', 'chapter2-border-first'):
+                # Chapter 2 field regions host two independent visits (01 and 02), each returning to the world map.
+                assert len(stories) == 4, (region, stories)
+                assert stories[0][1:] == [False, False] and stories[1][1:] == [True, False], (region, stories)
+                assert stories[2][1:] == [False, False] and stories[3][1:] == [True, False], (region, stories)
             else:
                 assert all(not world and not hub for _,world,hub in stories[:-1]),(region,stories)
                 assert stories[-1][1] is True and stories[-1][2] is False,(region,stories)

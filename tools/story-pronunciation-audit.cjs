@@ -62,7 +62,7 @@ for (const id of storyIds) {
 }
 
 for (const field of context.Chapter2Fields.entries) {
-  addBeats(field.prefix+'-intro',[context.Chapter2Fields.beat(field.prior)],'field-prior');
+  if (field.prior) addBeats(field.prefix+'-intro',[context.Chapter2Fields.beat(field.prior)],'field-prior');
 }
 add('chapter2-council-first-intro','客棧','inn scene');
 add('chapter2-market-first-look',context.CouncilNoticePast.zh,'past meeting');

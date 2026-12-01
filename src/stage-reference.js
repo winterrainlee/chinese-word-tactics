@@ -37,8 +37,15 @@
     ['north-forest-stage-7', '07'], ['north-forest-stage-8', '08']
   ]);
 
+  const fieldGroups = new Map();
   for (const field of globalThis.Chapter2Fields?.entries || []) {
-    addGroup(field.region,field.placeKo,[[field.id,'01']]);
+    if (!fieldGroups.has(field.region)) {
+      fieldGroups.set(field.region, { label: field.placeKo, pairs: [] });
+    }
+    fieldGroups.get(field.region).pairs.push([field.id, field.number || '01']);
+  }
+  for (const [regionId, group] of fieldGroups) {
+    addGroup(regionId, group.label, group.pairs);
   }
 
   // The research-room data remains the single source for 01–05 and optional 03A.

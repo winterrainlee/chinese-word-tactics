@@ -1,7 +1,7 @@
 /* Two independent post-rain field notebooks. Keys identify evidence and destinations in saves. */
 (() => {
   const council = {
-    id: 'council-stage-01-minutes', words: ['該','本'],
+    id: 'council-stage-01-minutes', number: '01', words: ['該','本'],
     region: 'council-town', prefix: 'chapter2-council-first', placeZh: '會議所', placeKo: '회의소',
     title: '누가 무엇을 말했을까', book: '소년의 회의 메모',
     intro: [
@@ -252,7 +252,7 @@
   };
 
   const border = {
-    id: 'border-stage-01-notice', words: ['目前','暫時','限制'],
+    id: 'border-stage-01-notice', number: '01', words: ['目前','暫時','限制'],
     region: 'border-village', prefix: 'chapter2-border-first', placeZh: '邊境村', placeKo: '끝마을',
     title: '막힌 것은 어느 길일까', book: '통행 조사표',
     intro: [
@@ -501,22 +501,499 @@
     ]
   };
 
-  const entries = [council, border];
+  const councilJoint = {
+    id: 'council-stage-02-joint', number: '02', words: ['其', '此', '因此'],
+    region: 'council-town', prefix: 'chapter2-council-joint', placeZh: '會議所', placeKo: '회의소',
+    title: '우리 힘으로 할 일, 바깥에 청할 일', book: '합동 회의록과 요청서',
+    introRequires: ['story:chapter2-council-first-result', 'story:chapter2-border-first-result'],
+    intro: [
+      ['boy', '我去了邊境村，親眼看過村口的公告。通往外地的部分路段暫時限制重載貨車雙向通行，不過行人還能走，輕型手推車要先確認條件。', '끝마을에 가서 마을 어귀 공고를 직접 보고 왔어요. 외부로 이어지는 일부 구간에서 무거운 짐수레 양방향 통행이 임시 제한되고 있지만, 보행자는 다닐 수 있고 가벼운 손수레는 조건을 먼저 확인해야 한대요.'],
+      ['clerk', '謝謝你帶回第一手消息。這樣我們就能把鎮內和鎮外的情況分開討論了。', '직접 확인한 소식을 가져와 줘서 고마워. 덕분에 마을 안 사정과 바깥 사정을 나누어 의논할 수 있게 됐어.'],
+      ['marketkeeper', '市集眼下還沒斷糧，但新貨進來得少了，長期下來存糧的緩衝空間就會越來越小。', '장터 식량이 당장 바닥난 건 아니지만, 새 물자가 적게 들어오면 길게 봤을 때 비축 여력이 점점 줄어듭니다.'],
+      ['artisan', '要徹底修補外地路段，得運進長木料與重型修繕設備；偏偏現在最過不去限制路段的，就是這批重裝備。', '바깥 구간을 제대로 고치려면 긴 목재와 무거운 보수 장비가 필요한데, 정작 지금 제한 구간을 지나기 어려운 게 바로 그 무거운 장비들입니다.'],
+      ['resident', '那我們先別乾等。鎮裡自己能做的水道檢查和臨時因應先動起來，大型器材與專業支援就請外地大城協助吧。', '그럼 마냥 기다리지 맙시다. 마을 안에서 우리 힘으로 할 수 있는 수로 점검과 임시 대응은 지금 시작하고, 큰 자재와 전문 지원은 바깥 대도시에 도움을 청해요.'],
+      ['clerk', '說得有理。我這就把「本鎮自行處理」與「請求大城協助」兩部分整理進合議記錄，並擬出正式請求書。', '맞는 말씀입니다. 지금 바로 ‘우리 마을 자체 대응’과 ‘대도시 지원 요청’ 두 부분으로 합동 회의록을 정리하고 공식 요청서 초안을 쓰겠습니다.'],
+      ['boy', '我也幫忙核對一次，確定每一句都寫準了，再去送這封信。', '저도 한 번 같이 확인해 볼게요. 한 문장도 어긋나지 않게 점검한 뒤에 이 편지를 전하러 갈게요.']
+    ],
+    result: [
+      ['clerk', '合議記錄與正式請求書都核對無誤了。我已經裝進信封並蓋好章。', '합동 회의록과 공식 지원 요청서 모두 빠짐없이 확인됐어. 봉투에 넣어 도장까지 찍어 뒀단다.'],
+      ['clerk', '這幾天你親自跑過各處，又去邊境村看過公告。由你把這封請求書送到大城，最能把實情說清楚。', '요 며칠 여러 구역 이야기를 직접 듣고 끝마을 공고까지 확인했잖니. 네가 이 요청서를 대도시에 전하면 우리 사정을 가장 정확하게 설명할 수 있을 거야.'],
+      ['boy', '我會把這封信好好送過去的。', '이 편지, 잘 전하고 올게요.'],
+      ['boy', '出發前，我先回客棧的房間整理行李，再跟客棧主人道個別吧。', '떠나기 전에 먼저 여관의 내 방으로 돌아가 짐을 추스르고, 여관주인께 인사드려야겠어.']
+    ],
+    sources: {
+      'qi-tab': [
+        '합동 회의록 · 일부 지시',
+        '合議記錄整理了五項待辦事項，其中兩項可由本鎮先行處理，其餘則需外援。',
+        '합동 회의록은 다섯 가지 할 일을 정리했으며, 그중 두 가지는 우리 마을이 먼저 처리하고 나머지는 외부 지원이 필요하다.'
+      ],
+      'ci-tab': [
+        '합동 회의록 · 전체 결론',
+        '修路所需的重型器材無法通過限制路段，因此本鎮決定向大城提出正式協助請求。',
+        '도로 보수에 필요한 중장비가 제한 구간을 통과할 수 없으므로, 우리 마을은 대도시에 공식 지원 요청을 제출하기로 결정했다.'
+      ],
+      'joint-summary': [
+        '물길마을 합동 회의록',
+        '本鎮現有的存糧暫時足夠，工坊也能維持小型修補；但修復外地路段的長木料與重型設備，仍無法通過目前的限制路段。',
+        '우리 마을의 현재 비축 식량은 당분간 충분하고 공방도 소규모 보수는 유지할 수 있지만, 외부 구간을 복구할 긴 목재와 중장비는 여전히 현재 제한 구간을 통과할 수 없다.'
+      ],
+      'joint-qi': [
+        '합동 회의 결론',
+        '會議檢視了各項困難，確認其運送受阻是本鎮難以獨力完成全面復原的關鍵原因。',
+        '회의는 여러 어려움을 검토해, 그것의 운송이 막힌 것이 우리 마을이 홀로 전면 복구를 마치기 어려운 핵심 원인임을 확인했다.'
+      ],
+      'joint-decision': [
+        '물길마을 합동 회의록',
+        '市集目前可先靠輕型手推車維持基本補給，工坊與居民也將先進行水道檢查；但長期的物資回復與大型修繕，本鎮缺乏足夠設備，因此會議決定派人前往大城遞交正式請求書。',
+        '장터는 우선 가벼운 손수레로 기본 보급을 유지하고 공방과 주민도 먼저 수로 점검을 진행할 것이나, 장기적 물자 회복과 대형 보수에는 마을에 장비가 부족하므로 회의는 사람을 보내 대도시에 공식 요청서를 전달하기로 결정했다.'
+      ],
+      'official-request': [
+        '대도시 공식 지원 요청서 초안',
+        '本鎮日前歷經豪雨，目前鎮內尚可維持基本生活，並已展開初步檢查與輕量運補；然而通往外地之部分路段暫時限制重載貨車通行，致大型修繕器材難以運入。基於上述情況，特請貴城協助支援。',
+        '본 마을은 며칠 전 큰비를 겪었으며 현재 마을 안은 기본 생활을 유지할 수 있고 초기 점검과 경량 운송을 이미 시작했으나, 외부로 향하는 일부 구간에서 무거운 짐수레 통행이 임시 제한되어 대형 보수 장비 반입이 어렵다. 위와 같은 상황에 근거하여 귀 도시에 지원을 정중히 요청한다.'
+      ]
+    },
+    readings: {
+      'qi-tab': 'ㄏㄜˊ ㄧˋ ㄐㄧˋ ㄌㄨˋ ㄓㄥˇ ㄌㄧˇ ㄌㄜ˙ ㄨˇ ㄒㄧㄤˋ ㄉㄞˋ ㄅㄢˋ ㄕˋ ㄒㄧㄤˋ ㄑㄧˊ ㄓㄨㄥ ㄌㄧㄤˇ ㄒㄧㄤˋ ㄎㄜˇ ㄧㄡˊ ㄅㄣˇ ㄓㄣˋ ㄒㄧㄢ ㄒㄧㄥˊ ㄔㄨˇ ㄌㄧˇ ㄑㄧˊ ㄩˊ ㄗㄜˊ ㄒㄩ ㄨㄞˋ ㄩㄢˊ',
+      'ci-tab': 'ㄒㄧㄡ ㄌㄨˋ ㄙㄨㄛˇ ㄒㄩ ㄉㄜ˙ ㄓㄨㄥˋ ㄒㄧㄥˊ ㄑㄧˋ ㄘㄞˊ ㄨˊ ㄈㄚˇ ㄊㄨㄥ ㄍㄨㄛˋ ㄒㄧㄢˋ ㄓˋ ㄌㄨˋ ㄉㄨㄢˋ ㄧㄣ ㄘˇ ㄅㄣˇ ㄓㄣˋ ㄐㄩㄝˊ ㄉㄧㄥˋ ㄒㄧㄤˋ ㄉㄚˋ ㄔㄥˊ ㄊㄧˊ ㄔㄨ ㄓㄥˋ ㄕˋ ㄒㄧㄝˊ ㄓㄨˋ ㄑㄧㄥˇ ㄑㄧㄡˊ',
+      'joint-summary': 'ㄅㄣˇ ㄓㄣˋ ㄒㄧㄢˋ ㄧㄡˇ ㄉㄜ˙ ㄘㄨㄣˊ ㄌㄧㄤˊ ㄓㄢˋ ㄕˊ ㄗㄨˊ ㄍㄡˋ ㄍㄨㄥ ㄈㄤ ㄧㄝˇ ㄋㄥˊ ㄨㄟˊ ㄔˊ ㄒㄧㄠˇ ㄒㄧㄥˊ ㄒㄧㄡ ㄅㄨˇ ㄉㄢˋ ㄒㄧㄡ ㄈㄨˋ ㄨㄞˋ ㄉㄧˋ ㄌㄨˋ ㄉㄨㄢˋ ㄉㄜ˙ ㄔㄤˊ ㄇㄨˋ ㄌㄧㄠˋ ㄩˇ ㄓㄨㄥˋ ㄒㄧㄥˊ ㄕㄜˋ ㄅㄟˋ ㄖㄥˊ ㄨˊ ㄈㄚˇ ㄊㄨㄥ ㄍㄨㄛˋ ㄇㄨˋ ㄑㄧㄢˊ ㄉㄜ˙ ㄒㄧㄢˋ ㄓˋ ㄌㄨˋ ㄉㄨㄢˋ',
+      'joint-qi': 'ㄏㄨㄟˋ ㄧˋ ㄐㄧㄢˇ ㄕˋ ㄌㄜ˙ ㄍㄜˋ ㄒㄧㄤˋ ㄎㄨㄣˋ ㄋㄢˊ ㄑㄩㄝˋ ㄖㄣˋ ㄑㄧˊ ㄩㄣˋ ㄙㄨㄥˋ ㄕㄡˋ ㄗㄨˇ ㄕˋ ㄅㄣˇ ㄓㄣˋ ㄋㄢˊ ㄧˇ ㄉㄨˊ ㄌㄧˋ ㄨㄢˊ ㄔㄥˊ ㄑㄩㄢˊ ㄇㄧㄢˋ ㄈㄨˋ ㄩㄢˊ ㄉㄜ˙ ㄍㄨㄢ ㄐㄧㄢˋ ㄩㄢˊ ㄧㄣ',
+      'joint-decision': 'ㄕˋ ㄐㄧˊ ㄇㄨˋ ㄑㄧㄢˊ ㄎㄜˇ ㄒㄧㄢ ㄎㄠˋ ㄑㄧㄥ ㄒㄧㄥˊ ㄕㄡˇ ㄊㄨㄟ ㄔㄜ ㄨㄟˊ ㄔˊ ㄐㄧ ㄅㄣˇ ㄅㄨˇ ㄐㄧˇ ㄍㄨㄥ ㄈㄤ ㄩˇ ㄐㄩ ㄇㄧㄣˊ ㄧㄝˇ ㄐㄧㄤ ㄒㄧㄢ ㄐㄧㄣˋ ㄒㄧㄥˊ ㄕㄨㄟˇ ㄉㄠˋ ㄐㄧㄢˇ ㄔㄚˊ ㄉㄢˋ ㄔㄤˊ ㄑㄧˊ ㄉㄜ˙ ㄨˋ ㄗ ㄏㄨㄟˊ ㄈㄨˋ ㄩˇ ㄉㄚˋ ㄒㄧㄥˊ ㄒㄧㄡ ㄕㄢˋ ㄅㄣˇ ㄓㄣˋ ㄑㄩㄝ ㄈㄚˊ ㄗㄨˊ ㄍㄡˋ ㄕㄜˋ ㄅㄟˋ ㄧㄣ ㄘˇ ㄏㄨㄟˋ ㄧˋ ㄐㄩㄝˊ ㄉㄧㄥˋ ㄆㄞˋ ㄖㄣˊ ㄑㄧㄢˊ ㄨㄤˇ ㄉㄚˋ ㄔㄥˊ ㄉㄧˋ ㄐㄧㄠ ㄓㄥˋ ㄕˋ ㄑㄧㄥˇ ㄑㄧㄡˊ ㄕㄨ',
+      'official-request': 'ㄅㄣˇ ㄓㄣˋ ㄖˋ ㄑㄧㄢˊ ㄌㄧˋ ㄐㄧㄥ ㄏㄠˊ ㄩˇ ㄇㄨˋ ㄑㄧㄢˊ ㄓㄣˋ ㄋㄟˋ ㄕㄤˋ ㄎㄜˇ ㄨㄟˊ ㄔˊ ㄐㄧ ㄅㄣˇ ㄕㄥ ㄏㄨㄛˊ ㄅㄧㄥˋ ㄧˇ ㄓㄢˇ ㄎㄞ ㄔㄨ ㄅㄨˋ ㄐㄧㄢˇ ㄔㄚˊ ㄩˇ ㄑㄧㄥ ㄌㄧㄤˋ ㄩㄣˋ ㄅㄨˇ ㄖㄢˊ ㄦˊ ㄊㄨㄥ ㄨㄤˇ ㄨㄞˋ ㄉㄧˋ ㄓ ㄅㄨˋ ㄈㄣˋ ㄌㄨˋ ㄉㄨㄢˋ ㄓㄢˋ ㄕˊ ㄒㄧㄢˋ ㄓˋ ㄓㄨㄥˋ ㄗㄞˋ ㄏㄨㄛˋ ㄔㄜ ㄊㄨㄥ ㄒㄧㄥˊ ㄓˋ ㄉㄚˋ ㄒㄧㄥˊ ㄒㄧㄡ ㄕㄢˋ ㄑㄧˋ ㄘㄞˊ ㄋㄢˊ ㄧˇ ㄩㄣˋ ㄖㄨˋ ㄐㄧ ㄩˊ ㄕㄤˋ ㄕㄨˋ ㄑㄧㄥˊ ㄎㄨㄤˋ ㄊㄜˋ ㄑㄧㄥˇ ㄍㄨㄟˋ ㄔㄥˊ ㄒㄧㄝˊ ㄓㄨˋ ㄓ ㄩㄢˊ'
+    },
+    steps: [
+      {
+        id: 'qi-ci-compare',
+        kind: 'perspective-compare',
+        prompt: '두 문장을 번갈아 읽고 「其」와 「此 / 因此」가 앞 문맥의 어느 범위를 받는지 비교해 보세요.',
+        readyLabel: '합동 회의록 검수 시작',
+        tabs: [
+          {
+            id: 'qi',
+            label: '앞 대상의 일부 · 其',
+            author: '작성 · 물길마을 합동 회의',
+            sourceId: 'qi-tab',
+            switchLabel: '앞 대상의 일부(其)도 비교해 보기',
+            focusTerms: ['其中', '其餘'],
+            signs: [
+              { sign: 'qi', term: '其中 / 其餘', desc: '앞서 제시한 다섯 항목 중 <strong>그 일부와 나머지</strong>' }
+            ],
+            hints: [
+              ['待辦事項', 'ㄉㄞˋ ㄅㄢˋ ㄕˋ ㄒㄧㄤˋ', '처리해야 할 안건·할 일'],
+              ['先行處理', 'ㄒㄧㄢ ㄒㄧㄥˊ ㄔㄨˇ ㄌㄧˇ', '먼저 처리하다'],
+              ['外援', 'ㄨㄞˋ ㄩㄢˊ', '외부 지원']
+            ]
+          },
+          {
+            id: 'ci',
+            label: '앞 사건 전체 · 此 / 因此',
+            author: '작성 · 물길마을 합동 회의',
+            sourceId: 'ci-tab',
+            switchLabel: '앞 사건 전체(此 / 因此)도 비교해 보기',
+            focusTerms: ['因此'],
+            signs: [
+              { sign: 'ci', term: '此', desc: '앞 문장의 <strong>사정 전체</strong>를 한 덩어리로 받음' },
+              { sign: 'yinci', term: '因此', desc: '앞 사정 전체를 근거로 <strong>공식 결론</strong>을 도출' }
+            ],
+            hints: [
+              ['重型器材', 'ㄓㄨㄥˋ ㄒㄧㄥˊ ㄑㄧˋ ㄘㄞˊ', '중장비·대형 기재'],
+              ['正式協助', 'ㄓㄥˋ ㄕˋ ㄒㄧㄝˊ ㄓㄨˋ', '공식 지원·협조'],
+              ['提出請求', 'ㄊㄧˊ ㄔㄨ ㄑㄧㄥˇ ㄑㄧㄡˊ', '요청을 제출하다']
+            ]
+          }
+        ]
+      },
+      {
+        id: 'qi-antecedent',
+        kind: 'in-text-tap',
+        prompt: '회의록의 「其」가 가리키는 대상을 위 단락에서 직접 눌러 보세요.',
+        answer: 'heavy',
+        revealSigns: ['qi'],
+        blocks: [
+          {
+            sourceId: 'joint-summary',
+            segments: [
+              { id: 'grain', text: '本鎮現有的存糧' },
+              { text: '暫時足夠，' },
+              { id: 'workshop', text: '工坊也能維持小型修補' },
+              { text: '；但' },
+              { id: 'heavy', text: '修復外地路段的長木料與重型設備' },
+              { text: '，仍無法通過目前的限制路段。' }
+            ]
+          },
+          {
+            sourceId: 'joint-qi',
+            focusTerms: ['其運送受阻']
+          }
+        ],
+        feedback: {
+          grain: '「本鎮現有的存糧」은 당분간 충분하다고 적혀 있어요. 운송이 막힌 대상을 찾아 눌러 보세요.',
+          workshop: '「工坊也能維持小型修補」는 마을 안에서 유지 가능한 일이에요. 「其運送受阻」에서 운송이 막힌 대상을 찾아보세요.',
+          heavy: '정확해요. 「其運送受阻」의 「其」는 제한 구간을 통과하지 못하는 「修復外地路段的長木料與重型設備」를 가리켜요.'
+        },
+        evidence: {
+          grain: [{ sourceId: 'joint-summary', quotes: ['暫時足夠'] }],
+          workshop: [{ sourceId: 'joint-summary', quotes: ['也能維持小型修補'] }],
+          heavy: [
+            { sourceId: 'joint-summary', quotes: ['仍無法通過目前的限制路段'] },
+            { sourceId: 'joint-qi', quotes: ['其運送受阻'] }
+          ]
+        },
+        hints: [
+          ['存糧', 'ㄘㄨㄣˊ ㄌㄧㄤˊ', '비축 식량'],
+          ['修補', 'ㄒㄧㄡ ㄅㄨˇ', '보수·수선'],
+          ['運送受阻', 'ㄩㄣˋ ㄙㄨㄥˋ ㄕㄡˋ ㄗㄨˇ', '운송이 막히다'],
+          ['獨力完成', 'ㄉㄨˊ ㄌㄧˋ ㄨㄢˊ ㄔㄥˊ', '혼자 힘으로 끝내다']
+        ]
+      },
+      {
+        id: 'yinci-scope',
+        kind: 'case-judge',
+        prompt: '이 문장에서 「因此」가 앞 문맥에서 받아 오는 근거는 무엇일까?',
+        answer: 'lack-equipment',
+        revealSigns: ['ci', 'yinci'],
+        blocks: [
+          { sourceId: 'joint-decision', focusTerms: ['因此'] }
+        ],
+        choices: [
+          {
+            id: 'only-handcart',
+            label: '輕型手推車已經完全解決市集的所有補給問題。',
+            feedback: '가벼운 손수레는 기본 보급을 우선 유지할 뿐, 모든 장기 보급 문제를 해결한 것은 아니에요.',
+            evidence: [{ sourceId: 'joint-decision', quotes: ['維持基本補給'] }]
+          },
+          {
+            id: 'lack-equipment',
+            label: '本鎮雖能先做臨時因應，但缺乏大型修繕與長期回復所需的設備。',
+            feedback: '맞아요. 마을 안에서 임시 대응은 시작하되 대형 보수 장비가 부족하다는 앞 사정 전체를 「因此」가 근거로 받아 결론으로 이어 줘요.',
+            evidence: [{ sourceId: 'joint-decision', quotes: ['缺乏足夠設備', '因此'] }]
+          },
+          {
+            id: 'abandon-self',
+            label: '本鎮決定停止所有水道檢查，把所有事情都交給大城處理。',
+            feedback: '공방과 주민은 먼저 수로 점검을 진행한다고 적혀 있어요. 마을 자체 대응을 포기한 것이 아니에요.',
+            evidence: [{ sourceId: 'joint-decision', quotes: ['工坊與居民也將先進行水道檢查'] }]
+          }
+        ],
+        hints: [
+          ['補給', 'ㄅㄨˇ ㄐㄧˇ', '보급'],
+          ['回復', 'ㄏㄨㄟˊ ㄈㄨˋ', '회복, 되돌림'],
+          ['缺乏', 'ㄑㄩㄝ ㄈㄚˊ', '부족하다, 결핍되다'],
+          ['遞交', 'ㄉㄧˋ ㄐㄧㄠ', '전달·제출하다']
+        ]
+      },
+      {
+        id: 'request-letter-check',
+        kind: 'case-judge',
+        prompt: '이 공식 요청서의 내용과 일치하지 않는 설명은?',
+        answer: 'mismatch-collapse',
+        revealSigns: ['qi', 'ci'],
+        blocks: [
+          { sourceId: 'official-request', focusTerms: ['上述情況'] }
+        ],
+        choices: [
+          {
+            id: 'match-self',
+            label: '三溪鎮已開始初步檢查與輕量運補，並非坐等外援。',
+            feedback: '요청서에 초기 점검과 경량 운송을 이미 시작했다고 적혀 있으므로 원문과 일치해요.',
+            evidence: [{ sourceId: 'official-request', quotes: ['展開初步檢查與輕量運補'] }]
+          },
+          {
+            id: 'match-reason',
+            label: '請求協助的主因之一，是重型修繕器材受限而難以運入。',
+            feedback: '대형 보수 장비 반입이 어렵다는 내용이 분명히 적혀 있어 원문과 일치해요.',
+            evidence: [{ sourceId: 'official-request', quotes: ['致大型修繕器材難以運入'] }]
+          },
+          {
+            id: 'mismatch-collapse',
+            label: '三溪鎮目前糧食已全數耗盡，且所有對外道路均已完全封閉。',
+            feedback: '정확히 짚었어요. 요청서는 기본 생활 유지가 가능하며 외부 일부 구간만 임시 제한됐다고 적어, 과장 없이 사실만 전하고 있어요.',
+            evidence: [{ sourceId: 'official-request', quotes: ['尚可維持基本生活', '部分路段暫時限制'] }]
+          }
+        ],
+        hints: [
+          ['歷經豪雨', 'ㄌㄧˋ ㄐㄧㄥ ㄏㄠˊ ㄩˇ', '폭우를 겪다'],
+          ['尚可維持', 'ㄕㄤˋ ㄎㄜˇ ㄨㄟˊ ㄔˊ', '아직 유지할 수 있다'],
+          ['基於上述情況', 'ㄐㄧ ㄩˊ ㄕㄤˋ ㄕㄨˋ ㄑㄧㄥˊ ㄎㄨㄤˋ', '위 상황에 근거해'],
+          ['耗盡', 'ㄏㄠˋ ㄐㄧㄣˋ', '바닥나다, 소진되다']
+        ]
+      }
+    ]
+  };
+
+  const borderDeparture = {
+    id: 'border-stage-02-departure', number: '02', words: ['前者', '後者', '此外'],
+    region: 'border-village', prefix: 'chapter2-border-departure', placeZh: '邊境村', placeKo: '끝마을',
+    title: '다시 먼 길로', book: '대도시 출발 확인표',
+    introRequires: ['story:chapter2-inn-departure-prep'],
+    resultMilestone: 'chapter2-complete',
+    intro: [
+      ['narrator', '背著輕便行李與正式請求書，少年獨自回到邊境村口。公告欄旁比前幾天多了幾張新的行程表。', '가벼운 짐과 공식 요청서를 챙긴 소년이 혼자 여행자로서 끝마을 어귀에 다시 도착했다. 게시판 옆에는 며칠 전보다 새 일정표 몇 장이 더 붙어 있었다.'],
+      ['merchant', '咦，小弟？背著行李，這是要往大城去了嗎？', '어머, 꼬마야? 짐을 멘 걸 보니 대도시로 떠나려는 거니?'],
+      ['merchant', '重載貨車的限制還在，不過往大城方向已經安排了兩種出發方式，公告欄上寫得很清楚。', '무거운 짐수레 제한은 아직 남아 있지만, 대도시 방면으로 나가는 두 가지 출발 편이 마련돼서 게시판에 자세히 붙어 있단다.'],
+      ['boy', '謝謝阿姨。我一個人走、行李又輕，還帶著鎮上的正式請求書，先看清楚哪一種合適，還有沒有要辦的手續。', '고마워요, 아주머니. 전 혼자이고 짐도 가볍고 마을의 공식 요청서도 들고 있으니, 어느 편이 맞는지랑 따로 챙길 절차부터 꼼꼼히 읽어 볼게요.']
+    ],
+    result: [
+      ['narrator', '少年向村口登記完行程，領到一張蓋有印記的路程回執，小心折好收進懷裡。', '소년은 마을 어귀에서 일정을 등록하고 도장이 찍힌 여정 확인증을 받아 품에 고이 접어 넣었다.'],
+      ['narrator', '走出村口前，他停下腳步，回頭望向南邊的三溪鎮。溪水聲已遠，屋瓦在晴空下排成安穩的一片。', '마을 어귀를 나서기 전, 소년은 걸음을 멈추고 남쪽 물길마을을 돌아보았다. 물소리는 멀어졌지만 맑은 하늘 아래 지붕들이 평온하게 이어져 있었다.'],
+      ['boy', '路還沒完全修好，大城會怎麼幫忙也還不知道。可是大家已經各自開始行動了。', '길은 아직 다 고쳐지지 않았고, 대도시가 무엇을 얼마나 도와줄지도 아직 몰라. 그래도 사람들은 이미 각자 할 일을 시작했어.'],
+      ['boy', '這一次不是迷路走到這裡，而是帶著約定出發——而且我知道，辦完事以後還有地方可以回來。', '이번에는 길을 잃고 흘러온 게 아니라 약속을 품고 떠나는 거야. 그리고 일을 마친 뒤 돌아올 자리도 마음에 품고 있어.'],
+      ['narrator', '少年收緊背帶，朝通往北站與大城的道路跨出第一步。第二章《雨過後的三溪鎮》的故事到此告一段落。', '소년은 배낭 끈을 고쳐 메고 북쪽 역참과 대도시로 이어지는 길 위로 첫발을 내디뎠다. 2장 《비가 지나간 물길마을》의 이야기는 여기서 한 매듭을 짓는다.'],
+      ['narrator', '前往大城的第三章正在準備中。在這之前，隨時可以留在三溪鎮自由逛逛客棧、學術塔、單字本與閱讀練習。', '대도시로 향하는 3장은 준비 중이야. 그동안 물길마을의 여관과 학술탑, 단어장과 읽기 연습을 자유롭게 둘러보며 머물 수 있어.']
+    ],
+    sources: {
+      'order-tab': [
+        '끝마을 출발 안내 · 두 방안',
+        '前往大城目前有兩條路線：先徒步越過限制路段再於外站轉乘，或隨輕型聯絡車同行。前者時間較有彈性，後者須配合車隊發車時刻。',
+        '현재 대도시로 가는 경로는 두 가지다. 먼저 걸어서 제한 구간을 넘은 뒤 바깥 정류장에서 갈아타거나, 가벼운 연락 차량과 동행하는 것이다. 전자는 시간 융통성이 크고, 후자는 차량 출발 시각에 맞춰야 한다.'
+      ],
+      'extra-tab': [
+        '끝마을 출발 안내 · 추가 조건',
+        '上述兩種方式目前皆不接受重型貨箱隨行；此外，攜帶正式文書的旅人出發前須先向村口登記行程。',
+        '위 두 가지 방식은 현재 모두 무거운 화물 상자 동반을 허용하지 않는다. 게다가 공식 문서를 지닌 여행자는 출발 전에 먼저 마을 어귀에 일정을 등록해야 한다.'
+      ],
+      'departure-notice': [
+        '끝마을 대도시행 출발 안내',
+        '大城方向目前開放兩種出發方式：一是徒步通過限制路段後於北站換乘接駁車，二是申請加入輕型聯絡車隊同行。',
+        '대도시 방면은 현재 두 가지 출발 방식을 개방한다. 첫째는 걸어서 제한 구간을 통과한 뒤 북쪽 역참에서 셔틀로 갈아타는 것이고, 둘째는 가벼운 연락 차대에 합류를 신청해 동행하는 것이다.'
+      ],
+      'departure-compare': [
+        '이용 조건 안내',
+        '其中，前者適合隨身行李輕便、希望隨時啟程的單人旅人；後者則需提前一天預約名額。',
+        '그중 전자는 휴대한 짐이 가볍고 언제든 출발하고 싶은 혼자 여행하는 사람에게 적합하며, 후자는 하루 전에 미리 자리를 예약해야 한다.'
+      ],
+      'departure-rules': [
+        '공식 문서 지참 여행자 안내',
+        '目前徒步旅人可直接通過限制路段，抵達外地北站後再搭乘客車前往大城；此外，攜帶鎮公所正式請求書者，出發前須於村口領取路程回執，以利沿途查驗。',
+        '현재 도보 여행자는 제한 구간을 바로 통과해 외부 북쪽 역참에 닿은 뒤 객차를 타고 대도시로 갈 수 있다. 아울러 마을 공식 요청서를 지닌 사람은 도중 확인을 위해 출발 전 마을 어귀에서 여정 확인증을 수령해야 한다.'
+      ],
+      'departure-final': [
+        '오늘 대도시행 출발 편성표',
+        '今日前往大城有兩項安排：第一，立即徒步越過限制路段，於北站銜接午後班車；第二，留宿一晚，明晨隨輕型聯絡車隊同行。前者能於今日傍晚前遞交請求書，後者則可分擔較重行李。',
+        '오늘 대도시행에는 두 가지 편성이 있다. 첫째, 지금 바로 걸어서 제한 구간을 넘어 북쪽 역참에서 오후 버스로 이어 타는 것. 둘째, 하룻밤 묵고 내일 아침 가벼운 연락 차대와 동행하는 것이다. 전자는 오늘 해 질 녘 전에 요청서를 전달할 수 있고, 후자는 무거운 짐을 나눠 실을 수 있다.'
+      ]
+    },
+    readings: {
+      'order-tab': 'ㄑㄧㄢˊ ㄨㄤˇ ㄉㄚˋ ㄔㄥˊ ㄇㄨˋ ㄑㄧㄢˊ ㄧㄡˇ ㄌㄧㄤˇ ㄊㄧㄠˊ ㄌㄨˋ ㄒㄧㄢˋ ㄒㄧㄢ ㄊㄨˊ ㄅㄨˋ ㄩㄝˋ ㄍㄨㄛˋ ㄒㄧㄢˋ ㄓˋ ㄌㄨˋ ㄉㄨㄢˋ ㄗㄞˋ ㄩˊ ㄨㄞˋ ㄓㄢˋ ㄓㄨㄢˇ ㄔㄥˊ ㄏㄨㄛˋ ㄙㄨㄟˊ ㄑㄧㄥ ㄒㄧㄥˊ ㄌㄧㄢˊ ㄌㄨㄛˋ ㄔㄜ ㄊㄨㄥˊ ㄒㄧㄥˊ ㄑㄧㄢˊ ㄓㄜˇ ㄕˊ ㄐㄧㄢ ㄐㄧㄠˋ ㄧㄡˇ ㄊㄢˊ ㄒㄧㄥˋ ㄏㄡˋ ㄓㄜˇ ㄒㄩ ㄆㄟˋ ㄏㄜˊ ㄔㄜ ㄉㄨㄟˋ ㄈㄚ ㄔㄜ ㄕˊ ㄎㄜˋ',
+      'extra-tab': 'ㄕㄤˋ ㄕㄨˋ ㄌㄧㄤˇ ㄓㄨㄥˇ ㄈㄤ ㄕˋ ㄇㄨˋ ㄑㄧㄢˊ ㄐㄧㄝ ㄅㄨˋ ㄐㄧㄝ ㄕㄡˋ ㄓㄨㄥˋ ㄒㄧㄥˊ ㄏㄨㄛˋ ㄒㄧㄤ ㄙㄨㄟˊ ㄒㄧㄥˊ ㄘˇ ㄨㄞˋ ㄒㄧ ㄉㄞˋ ㄓㄥˋ ㄕˋ ㄨㄣˊ ㄕㄨ ㄉㄜ˙ ㄌㄩˇ ㄖㄣˊ ㄔㄨ ㄈㄚ ㄑㄧㄢˊ ㄒㄩ ㄒㄧㄢ ㄒㄧㄤˋ ㄘㄨㄣ ㄎㄡˇ ㄉㄥ ㄐㄧˋ ㄒㄧㄥˊ ㄔㄥˊ',
+      'departure-notice': 'ㄉㄚˋ ㄔㄥˊ ㄈㄤ ㄒㄧㄤˋ ㄇㄨˋ ㄑㄧㄢˊ ㄎㄞ ㄈㄤˋ ㄌㄧㄤˇ ㄓㄨㄥˇ ㄔㄨ ㄈㄚ ㄈㄤ ㄕˋ ㄧ ㄕˋ ㄊㄨˊ ㄅㄨˋ ㄊㄨㄥ ㄍㄨㄛˋ ㄒㄧㄢˋ ㄓˋ ㄌㄨˋ ㄉㄨㄢˋ ㄏㄡˋ ㄩˊ ㄅㄟˇ ㄓㄢˋ ㄏㄨㄢˋ ㄔㄥˊ ㄐㄧㄝ ㄅㄛˊ ㄔㄜ ㄦˋ ㄕˋ ㄕㄣ ㄑㄧㄥˇ ㄐㄧㄚ ㄖㄨˋ ㄑㄧㄥ ㄒㄧㄥˊ ㄌㄧㄢˊ ㄌㄨㄛˋ ㄔㄜ ㄉㄨㄟˋ ㄊㄨㄥˊ ㄒㄧㄥˊ',
+      'departure-compare': 'ㄑㄧˊ ㄓㄨㄥ ㄑㄧㄢˊ ㄓㄜˇ ㄕˋ ㄏㄜˊ ㄙㄨㄟˊ ㄕㄣ ㄒㄧㄥˊ ㄌㄧˇ ㄑㄧㄥ ㄅㄧㄢˋ ㄒㄧ ㄨㄤˋ ㄙㄨㄟˊ ㄕˊ ㄑㄧˇ ㄔㄥˊ ㄉㄜ˙ ㄉㄢ ㄖㄣˊ ㄌㄩˇ ㄖㄣˊ ㄏㄡˋ ㄓㄜˇ ㄗㄜˊ ㄒㄩ ㄊㄧˊ ㄑㄧㄢˊ ㄧ ㄊㄧㄢ ㄩˋ ㄩㄝ ㄇㄧㄥˊ ㄜˊ',
+      'departure-rules': 'ㄇㄨˋ ㄑㄧㄢˊ ㄊㄨˊ ㄅㄨˋ ㄌㄩˇ ㄖㄣˊ ㄎㄜˇ ㄓˊ ㄐㄧㄝ ㄊㄨㄥ ㄍㄨㄛˋ ㄒㄧㄢˋ ㄓˋ ㄌㄨˋ ㄉㄨㄢˋ ㄉㄧˇ ㄉㄚˊ ㄨㄞˋ ㄉㄧˋ ㄅㄟˇ ㄓㄢˋ ㄏㄡˋ ㄗㄞˋ ㄉㄚ ㄔㄥˊ ㄎㄜˋ ㄔㄜ ㄑㄧㄢˊ ㄨㄤˇ ㄉㄚˋ ㄔㄥˊ ㄘˇ ㄨㄞˋ ㄒㄧ ㄉㄞˋ ㄓㄣˋ ㄍㄨㄥ ㄙㄨㄛˇ ㄓㄥˋ ㄕˋ ㄑㄧㄥˇ ㄑㄧㄡˊ ㄕㄨ ㄓㄜˇ ㄔㄨ ㄈㄚ ㄑㄧㄢˊ ㄒㄩ ㄩˊ ㄘㄨㄣ ㄎㄡˇ ㄌㄧㄥˇ ㄑㄩˇ ㄌㄨˋ ㄔㄥˊ ㄏㄨㄟˊ ㄓˊ ㄧˇ ㄌㄧˋ ㄧㄢˊ ㄊㄨˊ ㄔㄚˊ ㄧㄢˋ',
+      'departure-final': 'ㄐㄧㄣ ㄖˋ ㄑㄧㄢˊ ㄨㄤˇ ㄉㄚˋ ㄔㄥˊ ㄧㄡˇ ㄌㄧㄤˇ ㄒㄧㄤˋ ㄢ ㄆㄞˊ ㄉㄧˋ ㄧ ㄌㄧˋ ㄐㄧˊ ㄊㄨˊ ㄅㄨˋ ㄩㄝˋ ㄍㄨㄛˋ ㄒㄧㄢˋ ㄓˋ ㄌㄨˋ ㄉㄨㄢˋ ㄩˊ ㄅㄟˇ ㄓㄢˋ ㄒㄧㄢˊ ㄐㄧㄝ ㄨˇ ㄏㄡˋ ㄅㄢ ㄔㄜ ㄉㄧˋ ㄦˋ ㄌㄧㄡˊ ㄙㄨˋ ㄧ ㄨㄢˇ ㄇㄧㄥˊ ㄔㄣˊ ㄙㄨㄟˊ ㄑㄧㄥ ㄒㄧㄥˊ ㄌㄧㄢˊ ㄌㄨㄛˋ ㄔㄜ ㄉㄨㄟˋ ㄊㄨㄥˊ ㄒㄧㄥˊ ㄑㄧㄢˊ ㄓㄜˇ ㄋㄥˊ ㄩˊ ㄐㄧㄣ ㄖˋ ㄅㄤ ㄨㄢˇ ㄑㄧㄢˊ ㄉㄧˋ ㄐㄧㄠ ㄑㄧㄥˇ ㄑㄧㄡˊ ㄕㄨ ㄏㄡˋ ㄓㄜˇ ㄗㄜˊ ㄎㄜˇ ㄈㄣ ㄉㄢ ㄐㄧㄠˋ ㄓㄨㄥˋ ㄒㄧㄥˊ ㄌㄧˇ'
+    },
+    steps: [
+      {
+        id: 'former-latter-compare',
+        kind: 'perspective-compare',
+        prompt: '두 안내를 번갈아 읽고 「前者 / 後者」와 「此外」가 정보를 어떻게 나누고 덧붙이는지 비교해 보세요.',
+        readyLabel: '출발 안내 확인 시작',
+        tabs: [
+          {
+            id: 'order',
+            label: '두 방안 비교 · 前者 / 後者',
+            author: '작성 · 끝마을 출발 안내',
+            sourceId: 'order-tab',
+            switchLabel: '두 방안 비교(前者 / 後者)도 확인해 보기',
+            focusTerms: ['前者', '後者'],
+            signs: [
+              { sign: 'qianzhe', term: '前者', desc: '앞에 나온 두 길 중 <strong>① 먼저 말한 도보·환승</strong>' },
+              { sign: 'houzhe', term: '後者', desc: '앞에 나온 두 길 중 <strong>② 뒤에 말한 연락 차대</strong>' }
+            ],
+            hints: [
+              ['轉乘', 'ㄓㄨㄢˇ ㄔㄥˊ', '환승하다, 갈아타다'],
+              ['彈性', 'ㄊㄢˊ ㄒㄧㄥˋ', '융통성, 탄력성'],
+              ['發車時刻', 'ㄈㄚ ㄔㄜ ㄕˊ ㄎㄜˋ', '출발 시각']
+            ]
+          },
+          {
+            id: 'extra',
+            label: '추가 조건 · 此外',
+            author: '작성 · 끝마을 출발 안내',
+            sourceId: 'extra-tab',
+            switchLabel: '추가 조건(此外)도 확인해 보기',
+            focusTerms: ['此外'],
+            signs: [
+              { sign: 'ciwai', term: '此外', desc: '앞 제한 내용 바깥에 <strong>별도 절차</strong>를 덧붙임' },
+              { sign: 'xianzhi', term: '重型貨箱', desc: '무거운 화물 상자만 제외하는 대상 제한' }
+            ],
+            hints: [
+              ['貨箱', 'ㄏㄨㄛˋ ㄒㄧㄤ', '화물 상자'],
+              ['正式文書', 'ㄓㄥˋ ㄕˋ ㄨㄣˊ ㄕㄨ', '공식 문서'],
+              ['登記行程', 'ㄉㄥ ㄐㄧˋ ㄒㄧㄥˊ ㄔㄥˊ', '일정을 등록하다']
+            ]
+          }
+        ]
+      },
+      {
+        id: 'former-tap',
+        kind: 'in-text-tap',
+        prompt: '안내문의 「前者」가 가리키는 출발 방식을 위 문장에서 직접 눌러 보세요.',
+        answer: 'walk-relay',
+        revealSigns: ['qianzhe', 'houzhe'],
+        blocks: [
+          {
+            sourceId: 'departure-notice',
+            segments: [
+              { id: 'border-dir', text: '大城方向目前開放兩種出發方式' },
+              { text: '：一是' },
+              { id: 'walk-relay', text: '徒步通過限制路段後於北站換乘接駁車' },
+              { text: '，二是' },
+              { id: 'light-convoy', text: '申請加入輕型聯絡車隊同行' },
+              { text: '。' }
+            ]
+          },
+          {
+            sourceId: 'departure-compare',
+            focusTerms: ['前者']
+          }
+        ],
+        feedback: {
+          'border-dir': '이 부분은 두 방식을 열기 전의 제목 문장이에요. 첫 번째(一是)와 두 번째(二是) 중 앞쪽을 골라 보세요.',
+          'walk-relay': '정확해요. 「前者」는 나열된 두 방안 가운데 앞쪽인 「徒步通過限制路段後於北站換乘接駁車」를 가리켜요.',
+          'light-convoy': '두 번째 방식(二是)은 「後者」가 가리키는 대상이에요. 앞쪽 방안을 다시 눌러 보세요.'
+        },
+        evidence: {
+          'border-dir': [{ sourceId: 'departure-compare', quotes: ['前者'] }],
+          'walk-relay': [{ sourceId: 'departure-compare', quotes: ['前者'] }],
+          'light-convoy': [{ sourceId: 'departure-compare', quotes: ['後者'] }]
+        },
+        hints: [
+          ['接駁車', 'ㄐㄧㄝ ㄅㄛˊ ㄔㄜ', '연계 셔틀·연락 차량'],
+          ['輕便', 'ㄑㄧㄥ ㄅㄧㄢˋ', '가볍고 간편한'],
+          ['啟程', 'ㄑㄧˇ ㄔㄥˊ', '출발하다, 길을 떠나다'],
+          ['名額', 'ㄇㄧㄥˊ ㄜˊ', '정원, 자리']
+        ]
+      },
+      {
+        id: 'ciwai-extra',
+        kind: 'case-judge',
+        prompt: '공식 요청서를 지니고 걸어서 떠나려는 소년이 「此外」 뒤 안내에 따라 꼭 챙겨야 할 일은?',
+        answer: 'get-receipt',
+        revealSigns: ['ciwai'],
+        blocks: [
+          { sourceId: 'departure-rules', focusTerms: ['此外'] }
+        ],
+        choices: [
+          {
+            id: 'wait-heavy',
+            label: '在邊境村等待重載貨車解除限制後再一同出發。',
+            feedback: '도보 여행자는 지금 바로 제한 구간을 통과할 수 있어요. 「此外」 뒤의 추가 절차를 확인해 보세요.',
+            evidence: [{ sourceId: 'departure-rules', quotes: ['徒步旅人可直接通過'] }]
+          },
+          {
+            id: 'get-receipt',
+            label: '出發前先在村口領取路程回執，方便沿途查驗正式請求書。',
+            feedback: '맞아요. 도보 통과 안내 뒤에 「此外」로 덧붙은 조건에 따라, 공식 요청서 지참자는 출발 전 마을 어귀에서 여정 확인증을 받아야 해요.',
+            evidence: [{ sourceId: 'departure-rules', quotes: ['出發前須於村口領取路程回執'] }]
+          },
+          {
+            id: 'skip-station',
+            label: '不必經過外地北站，直接推著輕型手推車送貨到大城。',
+            feedback: '안내문에는 외부 북쪽 역참에 닿은 뒤 객차를 타고 대도시로 간다고 적혀 있어요.',
+            evidence: [{ sourceId: 'departure-rules', quotes: ['抵達外地北站後再搭乘客車'] }]
+          }
+        ],
+        hints: [
+          ['客車', 'ㄎㄜˋ ㄔㄜ', '여객 마차·버스'],
+          ['鎮公所', 'ㄓㄣˋ ㄍㄨㄥ ㄙㄨㄛˇ', '마을 사무소·회의소'],
+          ['路程回執', 'ㄌㄨˋ ㄔㄥˊ ㄏㄨㄟˊ ㄓˊ', '여정 확인증·접수증'],
+          ['查驗', 'ㄔㄚˊ ㄧㄢˋ', '검사·확인하다']
+        ]
+      },
+      {
+        id: 'departure-final-check',
+        kind: 'case-judge',
+        prompt: '가벼운 짐만 메고 오늘 바로 공식 요청서를 전하려는 소년에게 맞는 판단은?',
+        answer: 'choose-former',
+        revealSigns: ['qianzhe', 'houzhe'],
+        blocks: [
+          { sourceId: 'departure-final', focusTerms: ['前者', '後者'] }
+        ],
+        choices: [
+          {
+            id: 'choose-former',
+            label: '選擇前者：今日立即徒步過段並在北站搭車，爭取傍晚前送達請求書。',
+            feedback: '맞아요. 가벼운 짐으로 오늘 바로 떠나려면 첫 번째 방안(前者)이 오늘 해 질 녘 전에 요청서를 전할 수 있는 선택이에요.',
+            evidence: [{ sourceId: 'departure-final', quotes: ['前者能於今日傍晚前遞交請求書'] }]
+          },
+          {
+            id: 'choose-latter',
+            label: '選擇後者：因為後者今天午後就能出發，而且不用在村口停留。',
+            feedback: '「後者」는 하룻밤 묵고 내일 아침에 출발하는 연락 차대 편이에요. 오늘 오후에 출발하는 쪽은 첫 번째 방안이에요.',
+            evidence: [{ sourceId: 'departure-final', quotes: ['留宿一晚，明晨隨輕型聯絡車隊同行'] }]
+          },
+          {
+            id: 'neither',
+            label: '兩者目前皆因大水封閉而暫時停辦，只能返回三溪鎮等候。',
+            feedback: '오늘 대도시행에는 두 가지 편성이 분명히 마련되어 있다고 적혀 있어요.',
+            evidence: [{ sourceId: 'departure-final', quotes: ['今日前往大城有兩項安排'] }]
+          }
+        ],
+        hints: [
+          ['銜接', 'ㄒㄧㄢˊ ㄐㄧㄝ', '이어 타다, 연계하다'],
+          ['留宿', 'ㄌㄧㄡˊ ㄙㄨˋ', '하룻밤 묵다'],
+          ['傍晚', 'ㄅㄤ ㄨㄢˇ', '해 질 녘, 초저녁'],
+          ['分擔', 'ㄈㄣ ㄉㄢ', '나누어 지다']
+        ]
+      }
+    ]
+  };
+
+  const entries = [council, border, councilJoint, borderDeparture];
   const chapter = JourneyContent.JOURNEY.find(item => item.id === 'chapter-2-after-rain');
   function beat([speaker,zh,ko,scene]) { return {speaker,zh,ko,...(scene ? {scene} : {})}; }
+
+  const sectionByRegion = new Map();
   for (const entry of entries) {
     const intro = entry.prefix+'-intro', result = entry.prefix+'-result';
-    STAGES.push({id:entry.id, title:entry.placeKo+' 01', subtitle:entry.title, words:entry.words, grid:['S']});
+    STAGES.push({id:entry.id, title:entry.placeKo+' '+(entry.number||'01'), subtitle:entry.title, words:entry.words, grid:['S']});
     for (const [id, titleKo, beats] of [[intro,entry.title,entry.intro],[result,entry.placeKo+'에서 남긴 기록',entry.result]]) {
       JourneyContent.STORIES[id] = {id,chapterId:chapter.id,titleKo,placeKo:entry.placeKo,placeZh:entry.placeZh,
         background:entry.region,beats:beats.map(beat)};
     }
-    chapter.sections.push({id:entry.prefix,regionId:entry.region,revealAfterRain:true,sequence:[
-      {type:'story',id:intro,requiresRainPassed:true,requiresCouncilNotice:entry===council},
-      {type:'stage',id:entry.id,requiresRainPassed:true,requires:['story:'+intro]},
-      {type:'story',id:result,requiresRainPassed:true,requires:['stage:'+entry.id],returnToWorldAfter:true}
-    ].map(node => ({...node, chooseOnMap:true}))});
+    const seqNodes = [
+      {
+        type:'story', id:intro, requiresRainPassed:true,
+        ...(entry===council ? {requiresCouncilNotice:true} : {}),
+        ...(entry.introRequires ? {requires:entry.introRequires} : {})
+      },
+      {type:'stage', id:entry.id, requiresRainPassed:true, requires:['story:'+intro]},
+      {
+        type:'story', id:result, requiresRainPassed:true, requires:['stage:'+entry.id], returnToWorldAfter:true,
+        ...(entry.resultMilestone ? {milestone:entry.resultMilestone} : {})
+      }
+    ].map(node => ({...node, chooseOnMap:true}));
+    if (!sectionByRegion.has(entry.region)) {
+      const section = {id:entry.prefix, regionId:entry.region, revealAfterRain:true, plannedStageCount:0, sequence:[]};
+      sectionByRegion.set(entry.region, section);
+    }
+    const targetSection = sectionByRegion.get(entry.region);
+    targetSection.plannedStageCount += 1;
+    targetSection.sequence.push(...seqNodes);
   }
+
+  const prepId = 'chapter2-inn-departure-prep';
+  JourneyContent.STORIES[prepId] = {
+    id: prepId, chapterId: chapter.id, titleKo: '떠나기 전, 방에서', background: 'inn', placeZh: '客棧', placeKo: '여관',
+    beats: [
+      ['boy', '老闆，鎮上的合議已經定案了。我打算帶著正式請求書去一趟大城。', '주인아저씨, 마을 합동 회의가 마무리됐어요. 제가 공식 요청서를 들고 대도시에 다녀오려고 해요.'],
+      ['innkeeper', '要去那麼遠的地方啊。路上自己多留意，不管走了多遠，這裡的房間都替你留著。', '그렇게 먼 곳까지 가는구나. 길에서 몸조심하고, 아무리 멀리 다녀와도 여기 네 방은 늘 비워 둘 테니 언제든 돌아오렴.'],
+      ['narrator', '少年道謝後走上樓，回到自己的房間。桌邊放著通行牌與修繕牌，牆上仍掛著貨車引路牌。', '소년은 감사 인사를 전하고 계단을 올라 자신의 방으로 돌아왔다. 책상 옆에는 통행패와 수리패가 놓여 있고, 벽에는 여전히 화물차 길잡이 패가 걸려 있었다.'],
+      ['boy', '剛來的時候什麼都不熟，現在卻有了可以回來的地方。正因為有地方可回，才能再往更遠的地方走吧。', '처음 왔을 땐 아무것도 몰랐는데, 이제는 돌아올 자리가 생겼어. 돌아올 자리가 생겼기 때문에 다시 먼 길을 떠날 수 있는 거겠지.'],
+      ['narrator', '少年把正式請求書與輕便行李收進背囊，起身下樓，準備前往邊境村確認往大城的出發班次。', '소년은 공식 요청서와 가벼운 짐을 배낭에 챙기고 자리에서 일어났다. 이제 끝마을로 가서 대도시로 떠날 편을 확인하자.']
+    ].map(beat)
+  };
+
+  chapter.sections.push(sectionByRegion.get('council-town'));
+  chapter.sections.push({
+    id: prepId, revealAfterRain: true,
+    sequence: [{
+      id: prepId, type: 'story', chooseOnMap: true, requiresRainPassed: true,
+      requires: ['story:chapter2-council-joint-result'], returnToWorldAfter: true
+    }]
+  });
+  chapter.sections.push(sectionByRegion.get('border-village'));
+
   const reportId = 'chapter2-council-inn-report';
   JourneyContent.STORIES[reportId] = {
     id:reportId, chapterId:chapter.id, titleKo:'회의 이야기 전하기', background:'inn', placeZh:'客棧', placeKo:'여관 로비',
@@ -534,7 +1011,13 @@
     '本':{p:'ㄅㄣˇ',k:'말하거나 쓰는 쪽의 이, 우리',ex:'本鎮還沒有決定修繕順序。',rule:'회의록을 작성하는 마을을 찾아.'},
     '目前':{p:'ㄇㄨˋ ㄑㄧㄢˊ',k:'현재, 지금 시점에',ex:'目前行人仍可通過。',rule:'공고가 설명하는 시점을 확인해.'},
     '暫時':{p:'ㄓㄢˋ ㄕˊ',k:'잠시, 임시로',ex:'部分路段暫時限制通行。',rule:'임시 조치가 언제 끝나는지는 따로 확인해야 해.'},
-    '限制':{p:'ㄒㄧㄢˋ ㄓˋ',k:'범위를 정해 제한하다',ex:'部分路段限制重載貨車雙向通行。',rule:'어느 구간에서 무엇이 제한되는지 찾아.'}
+    '限制':{p:'ㄒㄧㄢˋ ㄓˋ',k:'범위를 정해 제한하다',ex:'部分路段限制重載貨車雙向通行。',rule:'어느 구간에서 무엇이 제한되는지 찾아.'},
+    '其':{p:'ㄑㄧˊ',k:'그, 그것의(앞 대상의 일부·속성)',ex:'其中兩項可由本鎮先行處理。',rule:'앞에서 말한 대상의 일부나 속성을 찾아 연결해.'},
+    '此':{p:'ㄘˇ',k:'이, 이 일(앞 문장·사정 전체)',ex:'基於此情況，特請貴城協助。',rule:'앞 문장이나 사정 전체를 하나로 묶어 받아.'},
+    '因此':{p:'ㄧㄣ ㄘˇ',k:'그러므로, 따라서',ex:'本鎮缺乏足夠設備，因此決定向大城請求協助。',rule:'앞 사정 전체를 근거로 뒤의 공식 결론을 연결해.'},
+    '前者':{p:'ㄑㄧㄢˊ ㄓㄜˇ',k:'전자, 앞의 항목',ex:'前者時間較有彈性。',rule:'앞에 나란히 나온 두 방안 중 앞쪽을 가리켜.'},
+    '後者':{p:'ㄏㄡˋ ㄓㄜˇ',k:'후자, 뒤의 항목',ex:'後者須配合車隊發車時刻。',rule:'앞에 나란히 나온 두 방안 중 뒤쪽을 가리켜.'},
+    '此外':{p:'ㄘˇ ㄨㄞˋ',k:'이 밖에, 게다가',ex:'此外，攜帶正式文書者須先向村口登記。',rule:'앞 내용 바깥에 덧붙는 추가 조건을 놓치지 마.'}
   });
 
   function validStepAnswer(step, value) {
@@ -583,7 +1066,7 @@
       }
       return true;
     }
-    if (draft.version === undefined && Array.isArray(draft.links)) {
+    if (draft.version === undefined && Array.isArray(draft.links) && Array.isArray(entry.legacyRows)) {
       return (draft.cursor === undefined || (Number.isInteger(draft.cursor) && draft.cursor >= 0 && draft.cursor < entry.legacyRows.length)) &&
         draft.links.length === entry.legacyRows.length &&
         draft.links.every((link, i) => link === null || (typeof link === 'string' && Object.hasOwn(entry.legacySets[entry.legacyRows[i][3]], link)));
@@ -611,7 +1094,7 @@
   }
 
   globalThis.Chapter2Fields = {
-    entries, beat, reportId,
+    entries, beat, reportId, prepId,
     byStage: id => entries.find(item => item.id === id),
     byIntro: id => entries.find(item => item.prefix+'-intro' === id),
     createDraft,

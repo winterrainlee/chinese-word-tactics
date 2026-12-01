@@ -65,7 +65,9 @@
 
   const GROUPS = [
     {"id": "chapter2-council-first", "chapterId": "chapter-2-after-rain", "regionId": "council-town", "titleKo": "회의록 초안", "type": "related", "displayZh": "該 · 本", "words": ["該", "本"], "noteKo": "앞서 나온 대상과 기록을 작성하는 곳을 구분한다.", "gameNoteKo": "누가 무엇을 말했을까"},
+    {"id": "chapter2-council-joint", "chapterId": "chapter-2-after-rain", "regionId": "council-town", "titleKo": "합동 회의록과 요청서", "type": "related", "displayZh": "其 · 此 · 因此", "words": ["其", "此", "因此"], "noteKo": "앞 대상의 일부(其), 앞 사정 전체(此), 그 근거에서 끌어낸 공식 결론(因此)을 구분한다.", "gameNoteKo": "우리 힘으로 할 일, 바깥에 청할 일"},
     {"id": "chapter2-border-first", "chapterId": "chapter-2-after-rain", "regionId": "border-village", "titleKo": "통행 조사표", "type": "related", "displayZh": "目前 · 暫時 · 限制", "words": ["目前", "暫時", "限制"], "noteKo": "현재 시점과 임시 조치의 적용 범위를 구분한다.", "gameNoteKo": "막힌 것은 어느 길일까"},
+    {"id": "chapter2-border-departure", "chapterId": "chapter-2-after-rain", "regionId": "border-village", "titleKo": "대도시 출발 확인표", "type": "contrast", "displayZh": "前者 ↔ 後者 · 此外", "words": ["前者", "後者", "此外"], "noteKo": "앞에 나열된 두 방안의 앞쪽(前者)·뒤쪽(後者)을 가르고, 앞 내용 밖의 추가 조건(此外)을 짚는다.", "gameNoteKo": "다시 먼 길로"},
     {
       id: 'forest-distance', chapterId: 'journey-start', regionId: 'forest-road',
       titleKo: '가까워지고 멀어지기', type: 'contrast', displayZh: '接近 ↔ 遠離',
@@ -410,7 +412,13 @@
     '安全': { exampleKo: '마르고 넓은 길은 작은 수레에 안전하다.' },
     '危險': { exampleKo: '젖고 좁은 길은 작은 수레에 위험하다.' },
     '卻': { exampleKo: '이 수로는 비교적 짧지만, 비 오는 날에는 오히려 더 위험하다.', usageKo: '앞 정보를 취소하기보다 뒤 내용으로 판단의 중심이 이동하는 대조를 표시한다.' },
-    '然而': { exampleKo: '낡은 수로를 수리하면 물의 양을 늘릴 수 있다. 그러나 이 장치는 아직 정상으로 회복되지 않았다.', usageKo: '문장이나 기록 사이에서 앞 내용을 인정한 채 뒤 제한을 연결하는 문어적 전환이다.' }
+    '然而': { exampleKo: '낡은 수로를 수리하면 물의 양을 늘릴 수 있다. 그러나 이 장치는 아직 정상으로 회복되지 않았다.', usageKo: '문장이나 기록 사이에서 앞 내용을 인정한 채 뒤 제한을 연결하는 문어적 전환이다.' },
+    '其': { exampleKo: '그중 두 항목은 우리 마을이 먼저 처리할 수 있다.', usageKo: '앞에서 제시한 대상의 일부나 속성을 문어적으로 다시 가리킨다.' },
+    '此': { exampleKo: '위 사정에 근거하여 귀 도시에 지원을 요청한다.', usageKo: '바로 앞의 문장이나 사건 전체를 한 덩어리로 묶어 받는다.' },
+    '因此': { exampleKo: '우리 마을은 대형 장비가 부족하므로 대도시에 공식 요청서를 보내기로 결정했다.', usageKo: '앞선 사정 전체를 근거로 뒤의 공식 결론을 연결한다.', sourceRefs: ['w4s-yinci'] },
+    '前者': { exampleKo: '전자는 시간 융통성이 더 크다.', usageKo: '앞 문장에서 나란히 제시된 두 방안 중 앞쪽 항목을 가리킨다.' },
+    '後者': { exampleKo: '후자는 차대 출발 시각에 맞춰야 한다.', usageKo: '앞 문장에서 나란히 제시된 두 방안 중 뒤쪽 항목을 가리킨다.' },
+    '此外': { exampleKo: '이 밖에 공식 문서를 지닌 여행자는 출발 전에 마을 어귀에서 일정을 등록해야 한다.', usageKo: '앞 내용 전체 바깥에 별도의 추가 조건이나 정보를 덧붙인다.', sourceRefs: ['w5-ciwai'] }
   };
 
   const stageRegionId = stageId => {

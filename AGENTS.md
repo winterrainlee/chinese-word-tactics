@@ -43,4 +43,5 @@
 - **사용자 설명 방식:** 사용자는 게임의 방향성을 담당하며 개발 전문 지식은 낮다. 결과물과 변경 사항은 코드·내부 구현보다 **실제 게임 화면과 플레이가 어떻게 작동하고 달라졌는지** 위주로 쉽게 설명한다.
 - 빠른 콘텐츠 게이트: `node tools/verify-content.cjs` (Playwright 브라우저 회귀 포함: `node tools/verify-content.cjs --browser`)
 - 목표어·스테이지 변경 시: `node tools/vocabulary-lifecycle-audit.cjs`
+- **배포 완료 확인:** `main`에 푸시한 경우, 푸시 직후 바로 보고하지 말고 백그라운드 작업(예: `gh run watch` 등)을 활용해 GitHub Actions/Pages 배포가 실제로 완료된 것을 확인한 뒤에 최종 보고한다.
 - 자동검사·Pages 배포·실기기 검수 상태와 정식 본편·시험판을 구분해 보고한다.

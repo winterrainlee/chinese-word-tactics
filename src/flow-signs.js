@@ -494,6 +494,60 @@
           <text x="224" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b35a2b">해제 시점 미상</text>
         </g>
       </svg>`;
+    },
+
+    /* ── 10. 결론 · 전자/후자 · 추가 (因此 · 前者 · 後者 · 此外) ── */
+    yinci(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="앞 사정 전체를 묶어 근거로 삼아 오른쪽 공식 결론으로 이어지는 도식">
+        <rect x="20" y="24" width="114" height="56" rx="8" fill="#e3eef6" stroke="#25557a" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="77" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#25557a">앞 사정 전체</text>
+        <text x="77" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#5b656b">근거 묶음</text>
+        <g${pOp(pending)}>
+          <path${drawCls(pending)} d="M140 52 H188" fill="none" stroke="#25557a" stroke-width="4.8" stroke-linecap="round"${pDash(pending)}/>
+          <path d="M180 43 L196 52 L180 61" fill="none" stroke="#25557a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect${popCls(pending)} x="202" y="26" width="98" height="52" rx="8" fill="#25557a"${pDash(pending)}/>
+          <text x="251" y="49" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${pending ? '결론 ?' : '공식 결론'}</text>
+          <text x="251" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#dbe9f4">因此</text>
+        </g>
+      </svg>`;
+    },
+
+    qianzhe(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나란히 놓인 두 항목 가운데 앞쪽 첫 번째 항목을 강조하는 도식">
+        <g${pOp(pending)}>
+          <rect${popCls(pending)} x="24" y="24" width="124" height="56" rx="9" fill="#25557a"${pDash(pending)}/>
+          <text x="86" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${pending ? '① 앞 항목 ?' : '① 앞 항목'}</text>
+          <text x="86" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dbe9f4">前者</text>
+        </g>
+        <rect x="172" y="28" width="124" height="48" rx="9" fill="#e8e2d6" stroke="#b8afa0" stroke-width="2"/>
+        <text x="234" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#787166">② 뒤 항목</text>
+      </svg>`;
+    },
+
+    houzhe(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나란히 놓인 두 항목 가운데 뒤쪽 두 번째 항목을 강조하는 도식">
+        <rect x="24" y="28" width="124" height="48" rx="9" fill="#e8e2d6" stroke="#b8afa0" stroke-width="2"/>
+        <text x="86" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#787166">① 앞 항목</text>
+        <g${pOp(pending)}>
+          <rect${popCls(pending)} x="172" y="24" width="124" height="56" rx="9" fill="#b35a2b"${pDash(pending)}/>
+          <text x="234" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${pending ? '② 뒤 항목 ?' : '② 뒤 항목'}</text>
+          <text x="234" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f8ece4">後者</text>
+        </g>
+      </svg>`;
+    },
+
+    ciwai(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="앞 내용 점선 상자 바깥에 추가 조건 블록이 덧대어지는 도식">
+        <rect x="22" y="26" width="104" height="52" rx="8" fill="#fcfaf4" stroke="#787166" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="74" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#5b656b">앞 내용</text>
+        <g${pOp(pending)}>
+          <circle${popCls(pending)} cx="158" cy="52" r="15" fill="#296548"/>
+          <text x="158" y="58" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">+</text>
+          <rect x="188" y="24" width="110" height="56" rx="8" fill="#25557a"${pDash(pending)}/>
+          <text x="243" y="49" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${pending ? '추가 조건 ?' : '추가 조건'}</text>
+          <text x="243" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#dbe9f4">此外</text>
+        </g>
+      </svg>`;
     }
   };
 

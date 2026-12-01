@@ -11,11 +11,13 @@ const P = ctx.JourneyProgress;
 
 test('both field sections open independently after rain, including old saves and optional discoveries',()=>{
   const p1 = ['chapter2-gate-first-look','chapter2-market-first-look','chapter2-workshop-first-look'];
+  const p2Entries = ctx.Chapter2Fields.entries.filter(entry => entry.number === '01');
+  assert.equal(p2Entries.length, 2);
   for (const seenStories of [[],p1.slice(0,1),p1]) {
     for (const signal of ['pre','normal','forest','04A']) {
       const p = P.normalize({completedMilestones:['chapter1-complete',...(signal==='normal'?['chapter2-rain-passed']:[])],
         seenStories:[...seenStories,...({forest:['first-free-quest-accepted'],'04A':['academic-tower-er-intro']}[signal]||[])]});
-      for (const entry of ctx.Chapter2Fields.entries) {
+      for (const entry of p2Entries) {
         const intro=P.getNode('story:'+entry.prefix+'-intro'),stage=P.getNode('stage:'+entry.id);
         const council = entry.region === 'council-town';
         assert.equal(P.isAvailable(intro,p),signal!=='pre' && !council);
@@ -96,28 +98,32 @@ test('both v2 drafts and legacy P2 drafts pass validDraft, upgradeDraft migrates
     const v2Active = { version: 2, prior: false, step: entry.steps.length - 1, answers: solvedAnswers, ...(tabs.length ? { viewedTabs: tabs } : {}) };
     assert.ok(ctx.Chapter2Fields.validDraft(entry, v2Active));
 
-    const legacy = { prior: true, cursor: 1, links: entry.legacyRows.map(row => row[4]) };
-    assert.ok(ctx.Chapter2Fields.validDraft(entry, legacy));
-    assert.ok(ctx.Chapter2Fields.validDraft(entry, { prior: false, links: entry.legacyRows.map(() => null) }));
+    const draftsToBackup = [v2Active];
+    if (Array.isArray(entry.legacyRows)) {
+      const legacy = { prior: true, cursor: 1, links: entry.legacyRows.map(row => row[4]) };
+      assert.ok(ctx.Chapter2Fields.validDraft(entry, legacy));
+      assert.ok(ctx.Chapter2Fields.validDraft(entry, { prior: false, links: entry.legacyRows.map(() => null) }));
 
-    const upgraded = ctx.Chapter2Fields.upgradeDraft(entry, legacy);
-    assert.deepEqual(JSON.parse(JSON.stringify(upgraded)), { version: 2, prior: true, step: 0, answers: Array(entry.steps.length).fill(null) });
-    assert.ok(ctx.Chapter2Fields.validDraft(entry, upgraded));
+      const upgraded = ctx.Chapter2Fields.upgradeDraft(entry, legacy);
+      assert.deepEqual(JSON.parse(JSON.stringify(upgraded)), { version: 2, prior: true, step: 0, answers: Array(entry.steps.length).fill(null) });
+      assert.ok(ctx.Chapter2Fields.validDraft(entry, upgraded));
+      assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...legacy, links: ['<'] }), false);
+      assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...legacy, cursor: 99 }), false);
+      draftsToBackup.push(legacy);
+    }
 
     assert.deepEqual(JSON.parse(JSON.stringify(ctx.Chapter2Fields.upgradeDraft(entry, v2Active))), JSON.parse(JSON.stringify(v2Active)));
 
-    // Reject corrupted v2 and legacy drafts
+    // Reject corrupted v2 drafts
     assert.equal(ctx.Chapter2Fields.validDraft(entry, { prior: false }), false);
     assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, version: 3 }), false);
     assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, step: entry.steps.length }), false);
     assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, step: -1 }), false);
     assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, answers: ['<'] }), false);
     assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, viewedTabs: ['unknown-tab'] }), false);
-    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...legacy, links: ['<'] }), false);
-    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...legacy, cursor: 99 }), false);
 
     // SaveData backup accepts both legacy and v2 drafts
-    for (const draft of [v2Active, legacy]) {
+    for (const draft of draftsToBackup) {
       const backup = {
         app: ctx.SaveData.APP_ID,
         formatVersion: ctx.SaveData.FORMAT_VERSION,

@@ -760,6 +760,54 @@
       ],
       "reuseScope": "region",
       "note": "4층 보고서 위의 선(v0.3)에서 조건부 필연 귀결을 학습한다. 공식 TBCL 등급은 별도 확인."
+    },
+    "其": {
+      "regionId": "council-town",
+      "targetStageIds": [
+        "council-stage-02-joint"
+      ],
+      "reuseScope": "chapter",
+      "note": "2장 회의소 02 합동 회의록에서 앞 대상의 일부·속성을 지시하는 서면어 용법을 학습한다."
+    },
+    "此": {
+      "regionId": "council-town",
+      "targetStageIds": [
+        "council-stage-02-joint"
+      ],
+      "reuseScope": "chapter",
+      "note": "2장 회의소 02 합동 회의록·공식 요청서에서 앞 사건 전체를 묶어 받는 지시어를 학습한다."
+    },
+    "因此": {
+      "regionId": "council-town",
+      "targetStageIds": [
+        "council-stage-02-joint"
+      ],
+      "reuseScope": "chapter",
+      "note": "2장 회의소 02에서 앞 사정 전체를 근거로 공식 결론을 도출하는 구조를 학습한다."
+    },
+    "前者": {
+      "regionId": "border-village",
+      "targetStageIds": [
+        "border-stage-02-departure"
+      ],
+      "reuseScope": "chapter",
+      "note": "2장 끝마을 02 대도시 출발 안내에서 나열된 두 방안 중 앞쪽 항목을 지시하는 표현을 학습한다."
+    },
+    "後者": {
+      "regionId": "border-village",
+      "targetStageIds": [
+        "border-stage-02-departure"
+      ],
+      "reuseScope": "chapter",
+      "note": "2장 끝마을 02 대도시 출발 안내에서 나열된 두 방안 중 뒤쪽 항목을 지시하는 표현을 학습한다."
+    },
+    "此外": {
+      "regionId": "border-village",
+      "targetStageIds": [
+        "border-stage-02-departure"
+      ],
+      "reuseScope": "chapter",
+      "note": "2장 끝마을 02 대도시 출발 안내에서 앞 내용 바깥의 추가 절차를 덧붙이는 표현을 학습한다."
     }
   }
 }

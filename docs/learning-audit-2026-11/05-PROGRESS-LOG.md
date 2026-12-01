@@ -1,7 +1,7 @@
 # 언어 학습·직독직해 감사 — 진행 상황판 (Progress Log)
 
 - **최종 갱신:** 2026-12-01
-- **기준 커밋:** `4f4888a` (`main` 푸시 · GitHub Pages 배포 · **Step 4 학술탑 1차 개편 완료** · 이전 기준 `fd5ac23`)
+- **기준 커밋:** `d979f21` (`main` 푸시 · GitHub Pages 배포 · **Step 3 2장 회의소 01 · 끝마을 01 개편 실기기 확인 완료** · 이전 기준 `4f4888a`)
 - **기존 저장·해금 상태:** 무변경 보존 (구 독립 시험판 `tower-reading-p1-test/` · `tower-reading-v03-pilot/` · `inn-layer-test/` 껍데기는 2026-12-01 정리 완료, 여관 로비 자산은 `assets/inn-lobby-c/`로 정식 이전, 현역 시험판은 `playtest.html` 단일 유지)
 
 ---
@@ -19,8 +19,8 @@
 | **Step 1 (파일럿)** | `tower-reading-v03-pilot/` (2층 4탭 `固然·雖然·縱然·依然` + 4층 4탭 `顯然·必然·當然·不盡然`) — 미니멀 표지판 SVG(ADR-07), **조정안 A**, 학습/적용 소재 분리, 답 선택 후 도식 공개, 스포일러·불필요 안내문 제거 | **완료 (실기기 방향 합의)** | `9dc9489` → `19b7e1b` → `88d1023` → `350bdbc` → `413a2a9` · [tower-reading-v03-pilot/](../../tower-reading-v03-pilot/index.html) |
 | **Step 2 (단어장·리더)** | 단어장 「혼동 비교」 횡단 도감 (**안 C 확장형 진도 연동** + `연습하러 가기/다시 연습하기` 직행 + 공용 `FlowSigns` SVG + 같은 한자 `然·而·지시` 색인) + `읽기 연습` 하단 `표지어 비교 (N)` 서랍 비침습 연결 | **완료 (실기기 만족 확인)** | `caa4707` → `9502d2d` · [flow-signs.js](../../src/flow-signs.js), [lexicon-confusion-content.js](../../src/lexicon-confusion-content.js), [lexicon-runtime.js](../../src/lexicon-runtime.js), [reader-runtime.js](../../src/reader-runtime.js) |
 | **Step 4 (학술탑 1차 개편)** | 학술탑 **5개 기능 층 허브 개편·1~5층 진입부 통일** · v0.3 공용 엔진 본편 통합(**1층 `1-1~1-4` + `1-5` 복원 정제 · 2층 `2-1` · 3층 `3-3`(`因為·因而·從而·進而`) 신설 + `3-4 04A` 중국어화 · 4층 `4-1`**) · 1장 조작 마찰 3곳 패치 · 장별 격리 시험판(`playtest.html`) | **완료 (실기기 확인 완료)** | `5e1250b` → `dd9dca8` → `fd5ac23` → `cf3c0a8` → `4f4888a` · [playtest.html](../../playtest.html), [academic-tower-v03-runtime.js](../../src/academic-tower-v03-runtime.js), [academic-tower-er-04a-runtime.js](../../src/academic-tower-er-04a-runtime.js), [academic-tower-content.js](../../src/academic-tower-content.js) |
-| **Step 3 (2장 P2 개편)** | **2장 회의소 01 · 끝마을 01** 현장 직독직해 개편 — 회의소 4스텝(`本/該` 작성자 시점 대조 탭 · `該批貨` 원문 직접 지목 · 발언↔회의록 대조 · `邊境村來信` 외부 관점 판정) + 끝마을 5스텝(소문 vs 공고 제한 구간 직접 지목 · 보행/손수레/짐수레 현장 사례 3건 · `目前·暫時` 미확정 검수), B2 초중반(30~50자) + 접이식 무료 힌트 + 구형 P2 저장 호환 | **구현·자동검증 완료 (실기기 검수 대기)** | [chapter2-field-content.js](../../src/chapter2-field-content.js), [chapter2-field-runtime.js](../../src/chapter2-field-runtime.js), [chapter2-field.css](../../src/chapter2-field.css), [smoke_chapter2_p2.py](../../tests/smoke_chapter2_p2.py) |
-| **Post-Audit 1 (2장 완결 P3)** | **회의소 02(합동 회의 · 대도시 요청서) → 여관 방(짐 추스르기) → 끝마을 02(대도시 출발 관문)** — `其·此·因此·前者/後者·上述` 서면어 재지칭(B2 후반) 및 끝마을 대도시행 경로·절차 확인으로 2장 완결 | **예정** | 기준: [CHAPTER2-STORYLINE-v0.1.md](../CHAPTER2-STORYLINE-v0.1.md), [COUNCIL-REFERENCE-EXPRESSIONS-v0.1.md](../COUNCIL-REFERENCE-EXPRESSIONS-v0.1.md) |
+| **Step 3 (2장 P2 개편)** | **2장 회의소 01 · 끝마을 01** 현장 직독직해 개편 — 회의소 4스텝(`本/該` 작성자 시점 대조 탭 · `該批貨` 원문 직접 지목 · 발언↔회의록 대조 · `邊境村來信` 외부 관점 판정) + 끝마을 5스텝(소문 vs 공고 제한 구간 직접 지목 · `限制` 표지판 · 보행/손수레/짐수레 현장 사례 3건 · `目前·暫時` 미확정 검수 및 표지판), B2 초중반(30~50자) + 접이식 무료 힌트 + 구형 P2 저장 호환 + 지명 `물길마을` 통일 | **완료 (실기기 확인 완료)** | `13e14a7` → `d979f21` · [chapter2-field-content.js](../../src/chapter2-field-content.js), [chapter2-field-runtime.js](../../src/chapter2-field-runtime.js), [flow-signs.js](../../src/flow-signs.js), [smoke_chapter2_p2.py](../../tests/smoke_chapter2_p2.py) |
+| **Post-Audit 1 (2장 완결 P3)** | **회의소 02(합동 회의 · 대도시 요청서, `其·此·因此`) → 여관 방(짐 추스르기) → 끝마을 02(대도시 출발 관문, `前者·後者·此外`)** — B2 후반 복문 · 신규 표지판 SVG 4종(`yinci·qianzhe·houzhe·ciwai`) · `chapter2-complete` 마일스톤 · `playtest.html` `chapter2-p3` 프리셋 | **구현·자동검증 완료 (실기기 검수 대기)** | [chapter2-field-content.js](../../src/chapter2-field-content.js), [flow-signs.js](../../src/flow-signs.js), [chapter2-p3.test.cjs](../../tests/chapter2-p3.test.cjs), [smoke_chapter2_p3.py](../../tests/smoke_chapter2_p3.py) |
 | **Post-Audit 2** | **프롤로그~2장 전체 스토리라인 재점검 · 윤문 · 디테일 업** — 3장(대도시) 진입 전 물길마을 편 전체 대사·연결·어감·연출 마감 패스 | **예정** | 기준: [KOREAN-TITLE-SCENARIO-GUIDE-v0.1.md](../KOREAN-TITLE-SCENARIO-GUIDE-v0.1.md) |
 
 ---
@@ -90,10 +90,17 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
   - **보존·호환:** 기존 `STAGES`(49개)·목표어 5개·도입/결과/여관보고 스토리·`prior` 선방문 대사·단어장 「혼동 비교」 직행·`cwt-build` 메타 100% 보존, `validDraft`/`upgradeDraft`로 구형 P2 진행 중 저장·백업과 신형 v2 draft 양방향 호환 구현, `index.html` `?v=20261201-step3b` 갱신.
   - **검증:** `node tools/verify-content.cjs`(420개 단위검사·7개 감사 전수 통과), `node tools/vocabulary-lifecycle-audit.cjs`(97어휘·137배치 통과), `tests/smoke_chapter2_p2.py`(Chromium·WebKit 양순서·legacy·중단/백업복원·오답 하이라이트·표지판 SVG 공개·여관보고·재플레이 불변·44px 터치타겟·가로 스크롤 0 전수 통과).
 
+- **2026-12-01 (2장 완결 P3 구현·자동검증 완료 — 회의소 02 · 여관 방 · 끝마을 02):**
+  - **회의소 02(`council-stage-02-joint`, `其·此·因此`, 4스텝, B2 후반):** 회의소 01 + 끝마을 01 모두 완료(순서 무관) 시 해금. 도입 7 beats → ① `其` vs `此/因此` 대조 탭 → ② 합동 회의록 연속 원문 위 `其` 선행사 직접 탭 → ③ `因此` 근거 범위 판정 → ④ 대도시 공식 지원 요청서 초안 정밀 검수(`上述情況`) → 결과 4 beats.
+  - **여관 방 짐 추스르기(`chapter2-inn-departure-prep`, 5 beats):** 회의소 02 완료 후 여관 로비 여관주인 대화에 `대도시로 떠날 인사하기` 개방 → 로비 인사(2 beats) + 소년의 방에서 짐과 요청서를 챙기는 브릿지(3 beats) → 월드맵 복귀 후 끝마을 02 개방.
+  - **끝마을 02(`border-stage-02-departure`, `前者·後者·此外`, 4스텝, B2 후반):** 도입 4 beats → ① `前者/後者` 두 출발 편(도보+북쪽 역참 환승 vs 경량 연락편 동행) · `此外` 추가 조건 비교 탭 → ② 대도시행 안내문 원문 위 `前者` 직접 탭 → ③ 공식 요청서 지참 여행자의 `此外` 추가 절차(`路程回執`) 판정 → ④ 오늘 바로 요청서를 전하려는 소년의 최종 출발 편 선택 → 2장 완결 에필로그 6 beats(`milestone: 'chapter2-complete'`, 이후 물길마을 자유 여행 유지).
+  - **시스템·데이터·표지판·플레이테스트:** `FlowSigns` 4종(`yinci·qianzhe·houzhe·ciwai`) 신설, 신규 6어휘 `WORDS`/TBCL/생애주기(103어휘·143배치)/단어장 등록 및 「혼동 비교」 `conf-reference`에 `회의소 02` 직행 추가, 스토리 5편 주음(95편·936문자열) 및 공간 바인딩 등록, `stage-reference` 지역별 `01/02` 그룹핑, `world-runtime` 다중 스테이지 진입·대기 안내 지원, `playtest.html`에 `2장 · 후반부 (합동 회의부터)`(`chapter2-p3`) 프리셋 추가.
+  - **검증:** `node tools/verify-content.cjs`(425개 단위검사·7개 감사 전수 통과), `node tools/vocabulary-lifecycle-audit.cjs`(103어휘·143배치 통과), Playwright 모바일 회귀 8종 전수 통과(`smoke_chapter2_p2`, `smoke_chapter2_p3` Chromium·WebKit, `smoke_ux`, `smoke_playtest`, `smoke_inn`, `smoke_chapter2_rain`, `smoke_lexicon_confusion`, `smoke_journey_numbering`).
+
 ---
 
-## 4. 다음 세션 시작 지점 (Step 3 실기기 검수 → 2장 P3 완결 → 1~2장 전체 윤문)
+## 4. 다음 세션 시작 지점 (2장 P3 실기기 검수 → 1~2장 전체 윤문)
 
-1. **Step 3 실기기 검수 & 2장 P3 완결:** `playtest.html`의 `2장 · 월드맵`에서 회의소 01 · 끝마을 01 실기기 확인 및 피드백 반영 후, **회의소 02(합동 회의 · 대도시 요청서, B2 후반 `其·此·因此·前者/後者·上述`) → 여관 방(짐 추스르기) → 끝마을 02(대도시 출발 경로·절차 확인)**로 2장을 완결한다.
-2. **1~2장 전체 스토리라인 재점검 · 윤문 · 디테일 업:** 2장이 완결되면 3장(대도시)으로 넘어가기 전 프롤로그~2장(물길마을 편) 전체의 서사 연결·한중 대사 윤문·인물 톤·디테일을 전면 재점검한다.
+1. **2장 완결(P3) 실기기 검수:** `playtest.html`의 `2장 · 후반부 (합동 회의부터)`에서 회의소 02 → 여관 로비 인사·짐 추스르기 → 끝마을 02 → 2장 엔딩까지 실기기 확인 및 피드백 반영.
+2. **1~2장 전체 스토리라인 재점검 · 윤문 · 디테일 업:** 2장 실기기 검수가 끝나면 3장(대도시)으로 넘어가기 전 프롤로그~2장(물길마을 편) 전체의 서사 연결·한중 대사 윤문·인물 톤·디테일을 전면 재점검한다.
 3. **유지보수 · 후속 확장 슬롯 (필요 시 병행):** 학술탑 남은 빈 슬롯(`2-4`, `3-1`, `3-2`, `4-2`, 5층) 채우기.

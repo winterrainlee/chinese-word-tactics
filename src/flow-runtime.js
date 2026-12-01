@@ -171,18 +171,18 @@
     const field = globalThis.Chapter2Fields?.byIntro(id);
     if (field && node && P.isAvailable(node,progress) && !progress.fieldDrafts?.[field.id] &&
         options.mode !== 'replay' && !P.isComplete(node,progress)) {
-      const other = Chapter2Fields.entries.find(item => item !== field);
+      const other = field.prior ? Chapter2Fields.entries.find(item => item !== field && item.prior) : null;
       // The notice is shown on entry to the border notebook. The market speaker is
       // likewise heard on entry to the minutes, even if that work is interrupted.
-      const prior = progress.completedStages.includes(other.id) ||
-        progress.fieldDrafts?.[other.id]?.step != null || progress.fieldDrafts?.[other.id]?.cursor != null;
+      const prior = Boolean(other && (progress.completedStages.includes(other.id) ||
+        progress.fieldDrafts?.[other.id]?.step != null || progress.fieldDrafts?.[other.id]?.cursor != null));
       store.checkpointField(field, Chapter2Fields.createDraft(field, prior));
       progress = store.get();
     }
     const pastMeeting = id==='chapter2-market-first-look' && (progress.seenStories.includes('chapter2-council-first-intro') ||
       progress.completedStages.includes('council-stage-01-minutes'));
     const story = pastMeeting ? {...baseStory,beats:baseStory.beats.map(b=>b.councilNotice ? globalThis.CouncilNoticePast : b)}
-      : field && progress.fieldDrafts?.[field.id]?.prior
+      : field && field.prior && progress.fieldDrafts?.[field.id]?.prior
       ? {...baseStory, beats:[...baseStory.beats,Chapter2Fields.beat(field.prior)]}
       : globalThis.StoryOutcomeContent?.resolve(baseStory, progress) || baseStory;
     if (!story || !node || !P.isAvailable(node, progress)) return false;

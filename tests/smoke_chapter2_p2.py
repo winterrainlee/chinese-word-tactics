@@ -149,7 +149,7 @@ def exercise(browser, url, height, order, legacy):
     assert page.evaluate("['該','本','目前','暫時','限制'].every(w=>LexiconRuntime.snapshot().discovered.includes(w))")
     before = page.evaluate("Object.fromEntries(SaveData.KEY_LIST.map(k=>[k,localStorage.getItem(k)]))")
     region, prefix, stage, steps = order[0]
-    enter(page, region)
+    page.evaluate('r => GameFlow.showRegionPractice(r)', region)
     page.locator(f'.journeyNode[data-node-id="stage:{stage}"]').tap()
     view = page.locator('#fieldView')
     assert view.is_visible()
