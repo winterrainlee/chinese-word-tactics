@@ -293,15 +293,30 @@
       </svg>`;
     },
 
+    yinwei(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="앞의 원인 앞에 붙어 이유를 열고 뒤 결과를 기다리는 도식">
+        <rect x="20" y="28" width="108" height="46" rx="8" fill="#b35a2b"/>
+        <text x="74" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">因為 · 원인 A</text>
+        <text x="74" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#f8ece4">원인 앞에 붙음</text>
+        <g${pOp(pending)}>
+          <path${drawCls(pending)} d="M134 51 H196" fill="none" stroke="#9d9586" stroke-width="3.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+          <path d="M188 43 L202 51 L188 59" fill="none" stroke="#9d9586" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="210" y="32" width="88" height="38" rx="8" fill="#fcfaf4" stroke="#787166" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="254" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#5b656b">${pending ? '뒤 결과 ?' : '뒤 결과 (所以…)'}</text>
+        </g>
+      </svg>`;
+    },
+
     yiner(cls, pending) {
       return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="앞 원인이 뒤 결과로 곧장 이어지는 인과 도식">
-        <rect x="26" y="32" width="84" height="40" rx="8" fill="#d9cfc0" stroke="#787166" stroke-width="2"/>
-        <text x="68" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#464d52">원인 A</text>
+        <rect x="24" y="32" width="82" height="40" rx="8" fill="#d9cfc0" stroke="#787166" stroke-width="2"/>
+        <text x="65" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#464d52">원인 A</text>
         <g${pOp(pending)}>
-          <path${drawCls(pending)} d="M118 52 H196" fill="none" stroke="#25557a" stroke-width="4.5" stroke-linecap="round"${pDash(pending)}/>
-          <path d="M187 43 L203 52 L187 61" fill="none" stroke="#25557a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="212" y="32" width="82" height="40" rx="8" fill="#25557a"${pDash(pending)}/>
-          <text x="253" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${pending ? '결과 ?' : '바로 결과 B'}</text>
+          <path${drawCls(pending)} d="M114 52 H182" fill="none" stroke="#25557a" stroke-width="4.5" stroke-linecap="round"${pDash(pending)}/>
+          <path d="M174 43 L190 52 L174 61" fill="none" stroke="#25557a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="198" y="28" width="102" height="46" rx="8" fill="#25557a"${pDash(pending)}/>
+          <text x="249" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${pending ? '결과 ?' : '因而 · 결과 B'}</text>
+          <text x="249" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#dbe9f4">${pending ? '' : '결과 앞에 붙음'}</text>
         </g>
       </svg>`;
     },
