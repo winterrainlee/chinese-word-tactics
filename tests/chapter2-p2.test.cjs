@@ -4,10 +4,11 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const {contentSourcesFor} = require('../tools/content-contract-audit.cjs');
 const ctx = vm.createContext({});
-for (const path of [...contentSourcesFor(),'src/journey-progress.js','src/save-data.js']) {
+for (const path of [...contentSourcesFor(),'src/flow-signs.js','src/journey-progress.js','src/save-data.js']) {
   vm.runInContext(fs.readFileSync(path,'utf8'),ctx);
 }
 const P = ctx.JourneyProgress;
+
 test('both field sections open independently after rain, including old saves and optional discoveries',()=>{
   const p1 = ['chapter2-gate-first-look','chapter2-market-first-look','chapter2-workshop-first-look'];
   for (const seenStories of [[],p1.slice(0,1),p1]) {
@@ -27,6 +28,7 @@ test('both field sections open independently after rain, including old saves and
     }
   }
 });
+
 test('an unvisited field never displaces an active free quest, and interrupted field play still resumes',()=>{
   const nodes=P.allNodes().filter(n=>!n.chooseOnMap && !n.optionalFirstLook);
   const progress=P.normalize({
@@ -40,13 +42,120 @@ test('an unvisited field never displaces an active free quest, and interrupted f
   progress.lastLocation={view:'tactical',nodeId:'stage:'+entry.id};
   assert.equal(P.recommendedNode(progress).id,entry.id);
 });
-test('every field source has one Zhuyin syllable per Han character and all saved links have a real destination',()=>{
+
+test('every field source has one Zhuyin syllable per Han character and all segments/evidence match source text',()=>{
   for (const entry of ctx.Chapter2Fields.entries) {
     for (const [id,[,source]] of Object.entries(entry.sources)) {
-      assert.equal(entry.readings[id].split(' ').length,(source.match(/\p{Script=Han}/gu)||[]).length);
+      const hanCount = (source.match(/\p{Script=Han}/gu)||[]).length;
+      const readingCount = entry.readings[id].trim().split(/\s+/).length;
+      assert.equal(readingCount, hanCount, `${entry.id}.${id}: reading=${readingCount} han=${hanCount}`);
     }
-    const valid={prior:true,links:entry.rows.map(row=>row[4])};
-    assert.ok(ctx.Chapter2Fields.validDraft(entry,valid));
-    assert.equal(ctx.Chapter2Fields.validDraft(entry,{...valid,links:['<'] }),false);
+    for (const step of entry.steps) {
+      if (step.kind === 'perspective-compare') {
+        for (const tab of step.tabs) {
+          assert.ok(entry.sources[tab.sourceId], `${entry.id}.${step.id}: missing source ${tab.sourceId}`);
+          for (const s of tab.signs) assert.ok(ctx.FlowSigns.has(s.sign), `unknown FlowSign ${s.sign}`);
+        }
+      } else {
+        for (const block of step.blocks) {
+          assert.ok(entry.sources[block.sourceId], `${entry.id}.${step.id}: missing source ${block.sourceId}`);
+          if (Array.isArray(block.segments)) {
+            assert.equal(block.segments.map(s=>s.text).join(''), entry.sources[block.sourceId][1]);
+          }
+        }
+        if (step.revealSigns) {
+          for (const sign of step.revealSigns) assert.ok(ctx.FlowSigns.has(sign), `unknown FlowSign ${sign}`);
+        }
+        const evGroups = step.kind === 'in-text-tap'
+          ? Object.values(step.evidence || {})
+          : step.choices.map(c => c.evidence || []);
+        for (const group of evGroups) {
+          for (const item of group) {
+            const text = entry.sources[item.sourceId]?.[1] || '';
+            for (const q of item.quotes) {
+              assert.ok(text.includes(q), `${entry.id}.${step.id}: quote "${q}" not found in ${item.sourceId}`);
+            }
+          }
+        }
+      }
+    }
+  }
+});
+
+test('both v2 drafts and legacy P2 drafts pass validDraft, upgradeDraft migrates cleanly, and invalid drafts fail',()=>{
+  for (const entry of ctx.Chapter2Fields.entries) {
+    const fresh = ctx.Chapter2Fields.createDraft(entry, true);
+    assert.equal(fresh.version, 2);
+    assert.equal(fresh.prior, true);
+    assert.equal(fresh.step, undefined);
+    assert.equal(fresh.answers.length, entry.steps.length);
+    assert.ok(ctx.Chapter2Fields.validDraft(entry, fresh));
+
+    const solvedAnswers = entry.steps.map(s => s.kind === 'perspective-compare' ? 'compared' : s.answer);
+    const tabs = entry.steps.flatMap(s => s.kind === 'perspective-compare' ? s.tabs.map(t=>t.id) : []);
+    const v2Active = { version: 2, prior: false, step: entry.steps.length - 1, answers: solvedAnswers, ...(tabs.length ? { viewedTabs: tabs } : {}) };
+    assert.ok(ctx.Chapter2Fields.validDraft(entry, v2Active));
+
+    const legacy = { prior: true, cursor: 1, links: entry.legacyRows.map(row => row[4]) };
+    assert.ok(ctx.Chapter2Fields.validDraft(entry, legacy));
+    assert.ok(ctx.Chapter2Fields.validDraft(entry, { prior: false, links: entry.legacyRows.map(() => null) }));
+
+    const upgraded = ctx.Chapter2Fields.upgradeDraft(entry, legacy);
+    assert.deepEqual(JSON.parse(JSON.stringify(upgraded)), { version: 2, prior: true, step: 0, answers: Array(entry.steps.length).fill(null) });
+    assert.ok(ctx.Chapter2Fields.validDraft(entry, upgraded));
+
+    assert.deepEqual(JSON.parse(JSON.stringify(ctx.Chapter2Fields.upgradeDraft(entry, v2Active))), JSON.parse(JSON.stringify(v2Active)));
+
+    // Reject corrupted v2 and legacy drafts
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { prior: false }), false);
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, version: 3 }), false);
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, step: entry.steps.length }), false);
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, step: -1 }), false);
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, answers: ['<'] }), false);
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...fresh, viewedTabs: ['unknown-tab'] }), false);
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...legacy, links: ['<'] }), false);
+    assert.equal(ctx.Chapter2Fields.validDraft(entry, { ...legacy, cursor: 99 }), false);
+
+    // SaveData backup accepts both legacy and v2 drafts
+    for (const draft of [v2Active, legacy]) {
+      const backup = {
+        app: ctx.SaveData.APP_ID,
+        formatVersion: ctx.SaveData.FORMAT_VERSION,
+        createdAt: '2026-12-01T00:00:00.000Z',
+        build: null,
+        storage: {
+          [ctx.SaveData.STORAGE_KEYS.journey]: {
+            seenStories: [], completedStages: [], completedMilestones: [],
+            acknowledgedNodes: [], stageOutcomes: {},
+            fieldDrafts: { [entry.id]: draft },
+            lastLocation: { view: 'tactical', nodeId: 'stage:' + entry.id, beat: 0 }
+          },
+          [ctx.SaveData.STORAGE_KEYS.tactical]: null,
+          [ctx.SaveData.STORAGE_KEYS.world]: null,
+          [ctx.SaveData.STORAGE_KEYS.pendingCompletion]: null,
+          [ctx.SaveData.STORAGE_KEYS.lexicon]: null
+        }
+      };
+      assert.equal(ctx.SaveData.validateBackup(backup).ok, true);
+    }
+  }
+});
+
+test('step prompts contain no answer spoilers or meta instructions',()=>{
+  const metaRe = /(정답은|버튼을 누르면|자동 저장|시스템|클릭하면|튜토리얼)/;
+  for (const entry of ctx.Chapter2Fields.entries) {
+    for (const step of entry.steps) {
+      assert.equal(metaRe.test(step.prompt), false, `${entry.id}.${step.id} prompt has meta wording: ${step.prompt}`);
+      if (step.kind === 'in-text-tap') {
+        const answerSeg = step.blocks.flatMap(b => b.segments || []).find(s => s.id === step.answer);
+        assert.ok(answerSeg, `${entry.id}.${step.id} missing answer segment`);
+        assert.equal(step.prompt.includes(answerSeg.text), false, `${entry.id}.${step.id} prompt leaks answer text`);
+      }
+      if (step.kind === 'case-judge') {
+        const answerChoice = step.choices.find(c => c.id === step.answer);
+        assert.ok(answerChoice, `${entry.id}.${step.id} missing answer choice`);
+        assert.equal(step.prompt.includes(answerChoice.label), false, `${entry.id}.${step.id} prompt leaks answer label`);
+      }
+    }
   }
 });

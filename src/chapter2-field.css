@@ -1,24 +1,558 @@
-#fieldView { box-sizing:border-box; max-width:36rem; margin:auto; padding: max(14px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom)); color:#332e25; background:#f8f4eb; min-height:100dvh; }
-#fieldView header {display:flex; justify-content:space-between; align-items:center; font-weight:700}
-#fieldView h1 {font:700 1.45rem/1.4 Georgia,serif; margin:.6rem 0 1rem}
-#fieldView button, #fieldView summary {min-width:44px; min-height:44px; touch-action:manipulation}
-#fieldView button {color:#38372d; background:#fffdf7; border:1px solid #b9b4a4; border-radius:8px; padding:.5rem .75rem}
-#fieldView small {color:#635c4f; font-weight:bold}
-.fieldSource {border-left:4px solid #9a7645; background:#efe6d5; padding:12px 16px}
-#fieldView[data-stage^="border"] .fieldSource {background:#e2eae5; border-color:#597e70}
-.fieldSource p {margin:.5rem 0; line-height:1.55}
-.fieldSource [lang] {font-size:1.12rem}
-.fieldReading {font-size:.88rem}
-.fieldWork {padding:1rem 0 .6rem}
-.fieldWork h2 {font-size:1.05rem; margin:.4rem 0 .65rem}
-.fieldOptions {display:flex; flex-wrap:wrap; gap:6px}
-#fieldView button[aria-pressed=true], #fieldView #fieldNext {background:#365a4a; color:white}
-.fieldWork [role=status] {font-size:.88rem; min-height:1.3em}
-.fieldLedger {border-top:1px solid #bab4a4}
-.fieldLedger summary {padding:.75rem 0; cursor:pointer}
-.fieldLedger button {width:100%; display:flex; justify-content:space-between; gap:8px; text-align:left; margin-bottom:4px}
+/* Chapter 2 Field B2 Reading Workbench (Council 01 & Border 01).
+   Mobile-first (375px iPhone 13 mini Safari safe), 44px touch targets, zero horizontal scroll. */
+#fieldView {
+  --cf-paper: #fffdf7;
+  --cf-bg: #f8f4eb;
+  --cf-ink: #2a261e;
+  --cf-muted: #5d5649;
+  --cf-line: #d4cdc0;
+  --cf-accent: #9a7645;
+  --cf-source-bg: #efe6d5;
+  --cf-flow: #25557a;
+  --cf-flow-soft: #e3eef6;
+  --cf-ok: #296548;
+  --cf-ok-soft: #e5f2eb;
+  --cf-warn: #b35a2b;
+  --cf-warn-soft: #f8ece4;
+  --cf-evidence-bg: #fce5a8;
+  --cf-evidence-ink: #2c1d09;
+  box-sizing: border-box;
+  max-width: 36rem;
+  width: 100%;
+  margin: 0 auto;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(28px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  color: var(--cf-ink);
+  background: var(--cf-bg);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
 
-#fieldView .fieldTerm {padding:0 .14rem; border:0; border-bottom:2px solid #9a7645; border-radius:0; background:transparent; font:inherit}
-.fieldOptions button {flex:1 1 7rem; text-align:left; align-self:stretch}
-.fieldSlip {display:block; margin-top:5px; padding:4px 6px; background:#fffaf0; color:#3b372e; border-left:2px solid #a5834a; font-size:.82rem}
-.fieldGloss {padding:.4rem .6rem; background:#fffaf0}
+#fieldView[data-stage^="border"] {
+  --cf-accent: #4c7565;
+  --cf-source-bg: #e2eae5;
+}
+
+#fieldView *,
+#fieldView *::before,
+#fieldView *::after {
+  box-sizing: border-box;
+}
+
+#fieldView button,
+#fieldView summary {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+  font: inherit;
+  cursor: pointer;
+}
+
+#fieldView button:focus-visible,
+#fieldView summary:focus-visible {
+  outline: 3px solid var(--cf-flow);
+  outline-offset: 2px;
+}
+
+/* Top bar & step progress */
+.fieldTopbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.fieldPlace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: .95rem;
+}
+
+.fieldProgress {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8e1d3;
+  color: var(--cf-ink);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#fieldLeave {
+  color: var(--cf-ink);
+  background: var(--cf-paper);
+  border: 1px solid #b9b4a4;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: .9rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.fieldSteps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+  flex-wrap: wrap;
+}
+
+.fieldStepBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cf-line);
+  background: var(--cf-paper);
+  color: var(--cf-muted);
+  font-size: .88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldStepBtn.is-done {
+  border-color: var(--cf-ok);
+  background: var(--cf-ok-soft);
+  color: var(--cf-ok);
+}
+
+.fieldStepBtn.is-active {
+  border-color: var(--cf-flow);
+  background: var(--cf-flow);
+  color: #fff;
+}
+
+.fieldStepBtn:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+#fieldView h1 {
+  font: 700 1.38rem/1.36 Georgia, serif;
+  margin: .5rem 0 .85rem;
+  word-break: keep-all;
+}
+
+#fieldView small {
+  color: var(--cf-muted);
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .01em;
+}
+
+/* Source & case document blocks */
+.fieldBlocks {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fieldSource {
+  border: 1px solid var(--cf-line);
+  border-left: 4px solid var(--cf-accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--cf-source-bg);
+  padding: 12px 14px;
+}
+
+.fieldSource.fieldCaseCard {
+  border-left-color: var(--cf-flow);
+  background: var(--cf-paper);
+  box-shadow: 0 2px 8px rgba(42, 38, 30, .06);
+}
+
+.fieldSource.fieldCompareDoc {
+  margin-bottom: 12px;
+}
+
+.fieldZh {
+  margin: .45rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.78;
+  color: var(--cf-ink);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.fieldSegParagraph {
+  line-height: 2.35;
+}
+
+.fieldTermMark {
+  background: var(--cf-flow-soft);
+  color: #194568;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 750;
+}
+
+.fieldEvidenceHit {
+  background: var(--cf-evidence-bg);
+  color: var(--cf-evidence-ink);
+  padding: 1px 4px;
+  border-radius: 5px;
+  border-bottom: 2px solid var(--cf-warn);
+  font-weight: 750;
+}
+
+/* Perspective compare tabs */
+.fieldTabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 12px;
+  background: #ded7c9;
+  border-radius: 12px;
+}
+
+.fieldTab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cf-ink);
+  font-size: .95rem;
+  font-weight: 650;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.fieldTab[aria-pressed="true"] {
+  border-color: #96b3c9;
+  background: var(--cf-paper);
+  color: var(--cf-flow);
+  font-weight: 780;
+  box-shadow: 0 1px 4px rgba(42, 38, 30, .12);
+}
+
+.fieldTabMark {
+  color: var(--cf-ok);
+  font-weight: 800;
+  font-size: .85rem;
+}
+
+/* FlowSigns cards */
+.fieldSignGrid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fieldSignReveal {
+  margin-top: 12px;
+}
+
+.fieldSignCard {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--cf-line);
+  border-radius: 12px;
+  background: var(--cf-paper);
+}
+
+.fieldSignCard .fs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 88px;
+}
+
+.fieldSignCard figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2dbce;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--cf-ink);
+  word-break: keep-all;
+}
+
+.fieldSignCard figcaption strong {
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: var(--cf-flow);
+}
+
+/* Work area, prompt, choices & inline tap segments */
+.fieldWork {
+  padding: .25rem 0 .4rem;
+}
+
+.fieldPrompt {
+  margin: 0 0 10px;
+  font-size: 1.03rem;
+  font-weight: 740;
+  line-height: 1.5;
+  color: var(--cf-ink);
+  word-break: keep-all;
+}
+
+.fieldSegBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 6px 10px;
+  margin: 3px 2px;
+  border: 1.5px dashed #8a959a;
+  border-radius: 9px;
+  background: var(--cf-paper);
+  color: var(--cf-ink);
+  font-size: inherit;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  vertical-align: middle;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.fieldSegBtn[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--cf-flow);
+  background: var(--cf-flow-soft);
+}
+
+.fieldSegBtn.good {
+  border-style: solid;
+  border-color: var(--cf-ok);
+  background: var(--cf-ok-soft);
+  color: #16442d;
+  font-weight: 720;
+}
+
+.fieldSegBtn.wrong-pick {
+  border-style: solid;
+  border-color: var(--cf-warn);
+  background: var(--cf-warn-soft);
+  color: #6b2f12;
+}
+
+.fieldSegBtn:disabled {
+  cursor: default;
+}
+
+.fieldChoices {
+  display: grid;
+  gap: 8px;
+}
+
+.fieldChoice {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--cf-line);
+  border-radius: 12px;
+  background: var(--cf-paper);
+  color: var(--cf-ink);
+  font-size: 1.05rem;
+  line-height: 1.58;
+  text-align: left;
+  box-shadow: 0 1px 3px rgba(42, 38, 30, .05);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.fieldChoice:disabled {
+  opacity: .72;
+  cursor: default;
+}
+
+.fieldChoice.good {
+  opacity: 1;
+  border-color: var(--cf-ok);
+  background: var(--cf-ok-soft);
+  box-shadow: inset 0 0 0 1px var(--cf-ok);
+  font-weight: 650;
+}
+
+.fieldChoice.wrong-pick {
+  border-color: var(--cf-warn);
+  background: var(--cf-warn-soft);
+}
+
+/* Feedback banner */
+.fieldFeedback {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-left: 3px solid var(--cf-ok);
+  border-radius: 0 10px 10px 0;
+  background: var(--cf-ok-soft);
+  font-size: .9rem;
+  line-height: 1.58;
+  color: var(--cf-ink);
+  word-break: keep-all;
+}
+
+.fieldFeedback.wrong {
+  border-color: var(--cf-warn);
+  background: var(--cf-warn-soft);
+}
+
+.fieldFeedback strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.fieldFeedback p {
+  margin: 0;
+}
+
+.fieldFeedbackEmpty {
+  display: none;
+}
+
+/* Primary action */
+.fieldActions {
+  margin-top: 12px;
+}
+
+.fieldNextBtn {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #2b4a3c;
+  border-radius: 12px;
+  background: #365a4a;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 720;
+  text-align: center;
+}
+
+/* Collapsible free help drawer */
+.fieldHelp {
+  margin-top: 14px;
+  background: #f1ece0;
+  border: 1px solid var(--cf-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fieldHelp summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  color: var(--cf-muted);
+  font-size: .88rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.fieldHelp summary::-webkit-details-marker {
+  display: none;
+}
+
+.fieldHelp summary::after {
+  content: '▾';
+  font-size: .95rem;
+  transition: transform .15s ease;
+}
+
+.fieldHelp[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.fieldHelpBody {
+  padding: 10px 14px 12px;
+  border-top: 1px solid #e0d9ca;
+  display: grid;
+  gap: 12px;
+}
+
+.fieldHelpSection {
+  display: grid;
+  gap: 8px;
+}
+
+.fieldHintList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.fieldHintList li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--cf-paper);
+  border: 1px solid #e5dfd2;
+  font-size: .88rem;
+}
+
+.fieldHintList strong {
+  font-size: .98rem;
+  color: var(--cf-ink);
+}
+
+.fieldHintPron {
+  font-size: .8rem;
+  color: var(--cf-muted);
+}
+
+.fieldHintKo {
+  color: var(--cf-ink);
+}
+
+.fieldHelpSource {
+  padding-top: 6px;
+  border-top: 1px dashed var(--cf-line);
+}
+
+.fieldHelpSource:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.fieldReading {
+  margin: .3rem 0 .25rem;
+  font-size: .86rem;
+  line-height: 1.65;
+  color: var(--cf-muted);
+}
+
+.fieldHelpKo {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--cf-ink);
+  word-break: keep-all;
+}
+
+@media (max-width: 375px) {
+  .fieldZh {
+    font-size: 1.08rem;
+  }
+  .fieldChoice {
+    font-size: 1rem;
+    padding: 11px 12px;
+  }
+}

@@ -1,61 +1,374 @@
-/* A local draft is a set of editable links. Reading, checking or replaying never changes world travel. */
+/* Multi-step B2 reading workbench for Chapter 2 Council & Border field stages. */
 (() => {
+  'use strict';
+
   const $ = id => document.getElementById(id);
-  function start(entry, draft, callbacks) {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[ch]);
+
+  const SIGN_CAPTIONS = Object.freeze({
+    ben: { term: '本', desc: '이 문서를 작성하는 자기 쪽(바로 이곳·우리)' },
+    gai: { term: '該', desc: '앞 문장에서 이미 말한 바로 그 대상' }
+  });
+
+  function renderHighlightedText(text, focusTerms = [], evidenceQuotes = []) {
+    const str = String(text ?? '');
+    const marks = [];
+    function collect(phrases, cls) {
+      const sorted = [...(phrases || [])].filter(Boolean).sort((a, b) => b.length - a.length);
+      for (const phrase of sorted) {
+        let from = 0;
+        while (from < str.length) {
+          const idx = str.indexOf(phrase, from);
+          if (idx < 0) break;
+          const end = idx + phrase.length;
+          if (!marks.some(m => idx < m.end && end > m.start)) {
+            marks.push({ start: idx, end, cls });
+          }
+          from = end;
+        }
+      }
+    }
+    collect(evidenceQuotes, 'fieldEvidenceHit');
+    collect(focusTerms, 'fieldTermMark');
+    if (!marks.length) return esc(str);
+    marks.sort((a, b) => a.start - b.start);
+    let out = '';
+    let pos = 0;
+    for (const m of marks) {
+      if (m.start > pos) out += esc(str.slice(pos, m.start));
+      out += `<mark class="${m.cls}">${esc(str.slice(m.start, m.end))}</mark>`;
+      pos = m.end;
+    }
+    if (pos < str.length) out += esc(str.slice(pos));
+    return out;
+  }
+
+  function flowSignSvg(sign) {
+    if (!sign || !globalThis.FlowSigns || typeof globalThis.FlowSigns.svg !== 'function') return '';
+    return globalThis.FlowSigns.svg(sign, { mini: true });
+  }
+
+  function isStepSolved(step, answer) {
+    if (step.kind === 'perspective-compare') return answer === 'compared';
+    return answer === step.answer;
+  }
+
+  function start(entry, incomingDraft, callbacks) {
     TacticalGame.showView('field');
     const root = $('fieldView');
-    let current = draft.cursor ?? draft.links.findIndex(value => value === null);
-    if (current < 0) current = 0;
-    draft.cursor = current; callbacks.save(draft);
-    let feedback = '', help = false, word = null;
-    function render() {
-      const row = entry.rows[current], source = entry.sources[row[1]], choices = entry.sets[row[3]];
-      const filled = draft.links.filter(Boolean).length;
-      const targets = entry.words.filter(item => source[1].includes(item));
-      const original = source[1].split(new RegExp('('+entry.words.join('|')+')','g')).map(piece =>
-        targets.includes(piece) ? `<button class="fieldTerm" data-term="${piece}">${piece}</button>` : piece).join('');
-      // All labels originate from the author-owned field content. Saved choices only index known labels.
-      root.innerHTML = `<header><span>${entry.placeKo} · 01</span><button id="fieldLeave">월드맵</button></header>
-        <h1>${entry.title}</h1><section class="fieldSource"><small>${source[0]}</small>
-        <p lang="zh-Hant">${original}</p>
-        ${word ? `<p class="fieldGloss"><b>${word}</b> · ${WORDS[word].p} · ${WORDS[word].k}</p>` : ''}<button id="fieldHelp" aria-expanded="${help}">주음 · 뜻 ${help?'닫기':'보기'}</button>
-        ${help?`<p class="fieldReading">${entry.readings[row[1]]}</p><p>${source[2]}</p>`:''}</section>
-        <section class="fieldWork"><small>${entry.book} · ${current+1} / ${entry.rows.length}</small>
-        <h2>${row[2]}</h2><div class="fieldOptions">${Object.entries(choices).map(([key,label])=>
-          `<button data-link="${key}" aria-pressed="${draft.links[current]===key}"><strong>${label}</strong>
-          ${entry.rows.map((r,i)=>r[3]===row[3] && draft.links[i]===key ? `<span class="fieldSlip">${r[2]}</span>` : '').join('')}</button>`).join('')}</div>
-        <p role="status">${feedback || '기록할 칸을 눌러 이 줄을 옮겨 적어.'}</p>
-        <button id="fieldNext">${filled===entry.rows.length?'원문과 대조하기':'다음 기록으로'}</button></section>
-        <details class="fieldLedger"><summary>${entry.book} 펼치기 · ${filled}/${entry.rows.length}</summary>
-        ${entry.rows.map(([id,,title,set],i)=>`<button data-row="${i}">${title}<strong>${entry.sets[set][draft.links[i]]||'빈칸'}</strong></button>`).join('')}</details>`;
-      root.dataset.stage = entry.id;
-      root.dataset.row = row[0];
-      root.querySelectorAll('[data-term]').forEach(button => button.onclick = () => {
-        word = word === button.dataset.term ? null : button.dataset.term; render();
-      });
-      $('fieldLeave').onclick = callbacks.leave;
-      $('fieldHelp').onclick = () => { help=!help; render(); };
-      root.querySelectorAll('[data-link]').forEach(button => button.onclick = () => {
-        const key = button.dataset.link;
-        draft.links[current] = draft.links[current]===key ? null : key;
-        callbacks.save(draft);
-        feedback = draft.links[current] ? '기록에 붙였어. 다시 누르면 뗄 수 있어.' : '이 줄을 비웠어.';
-        render();
-      });
-      function select(index,message='') {
-        current=index; draft.cursor=index; callbacks.save(draft);
-        feedback=message; help=false; word=null; render(); window.scrollTo(0,0);
-      }
-      root.querySelectorAll('[data-row]').forEach(button => button.onclick = () => select(Number(button.dataset.row)));
-      $('fieldNext').onclick = () => {
-        const empty = draft.links.findIndex((value,i) => i>current && !value);
-        if (filled !== entry.rows.length) return select(empty>=0 ? empty : draft.links.indexOf(null),'빈 기록을 채워 줘.');
-        const wrong = entry.rows.findIndex((r,i) => draft.links[i]!==r[4]);
-        if (wrong >= 0) return select(wrong,'이 연결을 원문에서 다시 확인해. 다른 줄은 그대로 있어.');
-        callbacks.finish(draft);
-      };
+    const draft = Chapter2Fields.upgradeDraft(entry, incomingDraft);
+    const total = entry.steps.length;
+
+    let current = Number.isInteger(draft.step) ? draft.step : draft.answers.findIndex((ans, i) => !isStepSolved(entry.steps[i], ans));
+    if (current < 0 || current >= total) current = 0;
+    draft.step = current;
+
+    const firstStep = entry.steps[current];
+    let activeTab = firstStep.kind === 'perspective-compare' ? firstStep.tabs[0].id : null;
+    if (firstStep.kind === 'perspective-compare') {
+      const viewed = new Set(Array.isArray(draft.viewedTabs) ? draft.viewedTabs : []);
+      viewed.add(activeTab);
+      draft.viewedTabs = [...viewed];
     }
-    render(); window.scrollTo(0,0);
+    callbacks.save(draft);
+
+    let picked = isStepSolved(firstStep, draft.answers[current]) ? draft.answers[current] : null;
+    let helpOpen = false;
+
+    function goToStep(index) {
+      current = index;
+      draft.step = index;
+      const step = entry.steps[current];
+      if (step.kind === 'perspective-compare') {
+        activeTab = step.tabs[0].id;
+        const viewed = new Set(Array.isArray(draft.viewedTabs) ? draft.viewedTabs : []);
+        viewed.add(activeTab);
+        draft.viewedTabs = [...viewed];
+      } else {
+        activeTab = null;
+      }
+      picked = isStepSolved(step, draft.answers[current]) ? draft.answers[current] : null;
+      helpOpen = false;
+      callbacks.save(draft);
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function renderHelpDrawer(sourceIds, hints) {
+      const hintItems = (hints || []).map(([zh, pron, ko]) =>
+        `<li><strong lang="zh-Hant">${esc(zh)}</strong><span class="fieldHintPron">${esc(pron)}</span><span class="fieldHintKo">${esc(ko)}</span></li>`
+      ).join('');
+      const readingBlocks = sourceIds.map(id => {
+        const src = entry.sources[id];
+        const reading = entry.readings[id];
+        if (!src) return '';
+        return `<div class="fieldHelpSource">
+          <small>${esc(src[0])}</small>
+          <p class="fieldReading">${esc(reading || '')}</p>
+          <p class="fieldHelpKo">${esc(src[2])}</p>
+        </div>`;
+      }).join('');
+      return `<details id="fieldHelp" class="fieldHelp"${helpOpen ? ' open' : ''}>
+        <summary>어휘 · 주음 · 해석 보기</summary>
+        <div class="fieldHelpBody">
+          ${hintItems ? `<div class="fieldHelpSection"><small>핵심 · 낯선 어휘</small><ul class="fieldHintList">${hintItems}</ul></div>` : ''}
+          <div class="fieldHelpSection">${readingBlocks}</div>
+        </div>
+      </details>`;
+    }
+
+    function renderRevealSigns(signIds) {
+      if (!Array.isArray(signIds) || !signIds.length) return '';
+      return `<section class="fieldSignReveal" aria-label="문장 표지 도식">
+        <div class="fieldSignGrid">
+          ${signIds.map(sign => {
+            const info = SIGN_CAPTIONS[sign] || { term: sign, desc: '' };
+            return `<figure class="fieldSignCard">
+              ${flowSignSvg(sign)}
+              <figcaption><strong lang="zh-Hant">${esc(info.term)}</strong><span>${esc(info.desc)}</span></figcaption>
+            </figure>`;
+          }).join('')}
+        </div>
+      </section>`;
+    }
+
+    function renderStepNav() {
+      const firstUnsolved = entry.steps.findIndex((s, i) => !isStepSolved(s, draft.answers[i]));
+      const maxReachable = firstUnsolved < 0 ? total - 1 : Math.max(firstUnsolved, current);
+      return `<nav class="fieldSteps" aria-label="진행 단계">
+        ${entry.steps.map((s, i) => {
+          const solved = isStepSolved(s, draft.answers[i]);
+          const locked = i > maxReachable;
+          const active = i === current;
+          const cls = ['fieldStepBtn', active ? 'is-active' : '', solved ? 'is-done' : ''].filter(Boolean).join(' ');
+          return `<button type="button" class="${cls}" data-step="${i}" ${active ? 'aria-current="step"' : ''} ${locked ? 'disabled' : ''}>${solved && !active ? '✓' : i + 1}</button>`;
+        }).join('')}
+      </nav>`;
+    }
+
+    function render() {
+      const step = entry.steps[current];
+      const solved = isStepSolved(step, draft.answers[current]);
+      let bodyHtml = '';
+
+      if (step.kind === 'perspective-compare') {
+        const tab = step.tabs.find(t => t.id === activeTab) || step.tabs[0];
+        activeTab = tab.id;
+        const viewed = new Set(Array.isArray(draft.viewedTabs) ? draft.viewedTabs : [tab.id]);
+        const unviewed = step.tabs.find(t => !viewed.has(t.id));
+        const allViewed = !unviewed;
+        const src = entry.sources[tab.sourceId];
+
+        bodyHtml = `
+          <section class="fieldWork fieldCompare">
+            <h2 class="fieldPrompt">${esc(step.prompt)}</h2>
+            <div class="fieldTabs" role="tablist" aria-label="작성자 시점 비교">
+              ${step.tabs.map(t => {
+                const isActive = t.id === tab.id;
+                const isSeen = viewed.has(t.id);
+                return `<button type="button" class="fieldTab${isSeen ? ' is-seen' : ''}" data-tab="${esc(t.id)}" role="tab" aria-selected="${isActive}" aria-pressed="${isActive}">
+                  <span>${esc(t.label)}</span>${isSeen ? '<span class="fieldTabMark" aria-hidden="true">✓</span>' : ''}
+                </button>`;
+              }).join('')}
+            </div>
+            <article class="fieldSource fieldCompareDoc">
+              <small>${esc(tab.author)}</small>
+              <p class="fieldZh" lang="zh-Hant">${renderHighlightedText(src[1], tab.focusTerms, [])}</p>
+            </article>
+            <div class="fieldSignGrid">
+              ${tab.signs.map(item => `<figure class="fieldSignCard">
+                ${flowSignSvg(item.sign)}
+                <figcaption><strong lang="zh-Hant">${esc(item.term)}</strong><span>${item.desc}</span></figcaption>
+              </figure>`).join('')}
+            </div>
+            <div class="fieldActions">
+              <button type="button" id="fieldNext" class="fieldNextBtn">${esc(allViewed ? step.readyLabel : unviewed.switchLabel)}</button>
+            </div>
+            ${renderHelpDrawer([tab.sourceId], tab.hints)}
+          </section>`;
+      } else {
+        const evidenceMap = {};
+        if (picked) {
+          let list = [];
+          if (step.kind === 'in-text-tap') {
+            list = step.evidence?.[picked] || [];
+          } else {
+            const chosen = step.choices.find(c => c.id === picked);
+            list = chosen?.evidence || [];
+          }
+          for (const item of list) {
+            (evidenceMap[item.sourceId] ||= []).push(...item.quotes);
+          }
+        }
+
+        const blocksHtml = step.blocks.map(block => {
+          const src = entry.sources[block.sourceId];
+          const quotes = evidenceMap[block.sourceId] || [];
+          const cardCls = block.role === 'case' ? 'fieldSource fieldCaseCard' : 'fieldSource';
+          let textHtml = '';
+          if (Array.isArray(block.segments)) {
+            textHtml = block.segments.map(seg => {
+              if (!seg.id) {
+                return renderHighlightedText(seg.text, block.focusTerms || [], quotes);
+              }
+              const isSelected = picked === seg.id;
+              const isGood = solved && seg.id === step.answer;
+              const isWrong = isSelected && seg.id !== step.answer;
+              const segCls = ['fieldSegBtn', isGood ? 'good' : '', isWrong ? 'wrong-pick' : ''].filter(Boolean).join(' ');
+              return `<button type="button" class="${segCls}" data-choice="${esc(seg.id)}" aria-pressed="${isSelected}" ${solved ? 'disabled' : ''}>${esc(seg.text)}</button>`;
+            }).join('');
+          } else {
+            textHtml = renderHighlightedText(src[1], block.focusTerms || [], quotes);
+          }
+          return `<article class="${cardCls}" data-source="${esc(block.sourceId)}">
+            <small>${esc(src[0])}</small>
+            <p class="${Array.isArray(block.segments) ? 'fieldZh fieldSegParagraph' : 'fieldZh'}" lang="zh-Hant">${textHtml}</p>
+          </article>`;
+        }).join('');
+
+        let choicesHtml = '';
+        if (step.kind === 'case-judge') {
+          choicesHtml = `<div class="fieldChoices">
+            ${step.choices.map(c => {
+              const isSelected = picked === c.id;
+              const isGood = solved && c.id === step.answer;
+              const isWrong = isSelected && c.id !== step.answer;
+              const cls = ['fieldChoice', isGood ? 'good' : '', isWrong ? 'wrong-pick' : ''].filter(Boolean).join(' ');
+              return `<button type="button" class="${cls}" data-choice="${esc(c.id)}" aria-pressed="${isSelected}" lang="zh-Hant" ${solved ? 'disabled' : ''}>${esc(c.label)}</button>`;
+            }).join('')}
+          </div>`;
+        }
+
+        let feedbackText = '';
+        if (picked) {
+          if (step.kind === 'in-text-tap') {
+            feedbackText = step.feedback?.[picked] || '';
+          } else {
+            feedbackText = step.choices.find(c => c.id === picked)?.feedback || '';
+          }
+        }
+        const isCorrectPick = picked === step.answer;
+        const feedbackHtml = feedbackText
+          ? `<div class="fieldFeedback ${isCorrectPick ? 'good' : 'wrong'}" role="status">
+              <strong>${isCorrectPick ? '확인 완료' : '원문을 다시 살펴보세요'}</strong>
+              <p>${esc(feedbackText)}</p>
+            </div>`
+          : `<div class="fieldFeedback fieldFeedbackEmpty" role="status" aria-live="polite"></div>`;
+
+        const nextLabel = current === total - 1 ? '기록 마치기' : '다음으로';
+        const actionsHtml = solved
+          ? `<div class="fieldActions"><button type="button" id="fieldNext" class="fieldNextBtn">${nextLabel}</button></div>`
+          : '';
+
+        bodyHtml = `
+          <div class="fieldBlocks">${blocksHtml}</div>
+          <section class="fieldWork">
+            <h2 class="fieldPrompt">${esc(step.prompt)}</h2>
+            ${choicesHtml}
+            ${feedbackHtml}
+            ${solved ? renderRevealSigns(step.revealSigns) : ''}
+            ${actionsHtml}
+            ${renderHelpDrawer(step.blocks.map(b => b.sourceId), step.hints)}
+          </section>`;
+      }
+
+      root.innerHTML = `
+        <header class="fieldTopbar">
+          <div class="fieldPlace">
+            <span>${esc(entry.placeKo)} · 01</span>
+            <span class="fieldProgress">${current + 1} / ${total}</span>
+          </div>
+          <button type="button" id="fieldLeave">월드맵</button>
+        </header>
+        ${renderStepNav()}
+        <h1>${esc(entry.title)}</h1>
+        ${bodyHtml}`;
+
+      root.dataset.stage = entry.id;
+      root.dataset.step = step.id;
+
+      $('fieldLeave').onclick = callbacks.leave;
+
+      root.querySelectorAll('[data-step]').forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.step);
+          if (idx !== current) goToStep(idx);
+        };
+      });
+
+      const helpEl = $('fieldHelp');
+      if (helpEl) {
+        helpEl.addEventListener('toggle', () => { helpOpen = helpEl.open; });
+      }
+
+      if (step.kind === 'perspective-compare') {
+        root.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.onclick = () => {
+            activeTab = btn.dataset.tab;
+            const viewed = new Set(Array.isArray(draft.viewedTabs) ? draft.viewedTabs : []);
+            viewed.add(activeTab);
+            draft.viewedTabs = [...viewed];
+            helpOpen = false;
+            callbacks.save(draft);
+            render();
+          };
+        });
+        $('fieldNext').onclick = () => {
+          const viewed = new Set(Array.isArray(draft.viewedTabs) ? draft.viewedTabs : []);
+          const unviewed = step.tabs.find(t => !viewed.has(t.id));
+          if (unviewed) {
+            activeTab = unviewed.id;
+            viewed.add(activeTab);
+            draft.viewedTabs = [...viewed];
+            helpOpen = false;
+            callbacks.save(draft);
+            render();
+            return;
+          }
+          draft.answers[current] = 'compared';
+          if (current < total - 1) {
+            goToStep(current + 1);
+          } else {
+            callbacks.save(draft);
+            callbacks.finish(draft);
+          }
+        };
+      } else {
+        root.querySelectorAll('[data-choice]').forEach(btn => {
+          btn.onclick = () => {
+            if (isStepSolved(step, draft.answers[current])) return;
+            const choiceId = btn.dataset.choice;
+            picked = choiceId;
+            if (choiceId === step.answer) {
+              draft.answers[current] = choiceId;
+              callbacks.save(draft);
+            }
+            render();
+          };
+        });
+        const nextBtn = $('fieldNext');
+        if (nextBtn) {
+          nextBtn.onclick = () => {
+            if (current < total - 1) {
+              goToStep(current + 1);
+              return;
+            }
+            const incomplete = entry.steps.findIndex((s, i) => !isStepSolved(s, draft.answers[i]));
+            if (incomplete >= 0) {
+              goToStep(incomplete);
+              return;
+            }
+            callbacks.finish(draft);
+          };
+        }
+      }
+    }
+
+    render();
+    window.scrollTo(0, 0);
   }
-  globalThis.Chapter2FieldRuntime = {start};
+
+  globalThis.Chapter2FieldRuntime = { start };
 })();

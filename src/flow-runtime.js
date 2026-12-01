@@ -174,8 +174,9 @@
       const other = Chapter2Fields.entries.find(item => item !== field);
       // The notice is shown on entry to the border notebook. The market speaker is
       // likewise heard on entry to the minutes, even if that work is interrupted.
-      const prior = progress.completedStages.includes(other.id) || progress.fieldDrafts?.[other.id]?.cursor != null;
-      store.checkpointField(field,{prior,links:field.rows.map(()=>null)});
+      const prior = progress.completedStages.includes(other.id) ||
+        progress.fieldDrafts?.[other.id]?.step != null || progress.fieldDrafts?.[other.id]?.cursor != null;
+      store.checkpointField(field, Chapter2Fields.createDraft(field, prior));
       progress = store.get();
     }
     const pastMeeting = id==='chapter2-market-first-look' && (progress.seenStories.includes('chapter2-council-first-intro') ||
@@ -216,7 +217,7 @@
     if (field) {
       const saved = store.get().fieldDrafts?.[id], replay = P.isComplete(node,store.get()) || context.mode === 'replay';
       if (replay) context.mode = 'replay';
-      const draft = saved && !replay ? saved : {prior:saved?.prior || false,links:field.rows.map(()=>null)};
+      const draft = saved && !replay ? Chapter2Fields.upgradeDraft(field, saved) : Chapter2Fields.createDraft(field, saved?.prior || false);
       active=context; StoryRuntime.stop();
       if (!replay) recordWordEncounter(id);
       store.locate({view:'tactical',nodeId:node.nodeId},context.mode);
@@ -225,8 +226,12 @@
         leave: () => replay ? returnFromReplay(context) : showWorld(),
         finish(value) {
           if (replay) return returnFromReplay(context);
-          const outcome = {prior:value.prior, sourceIds:Object.keys(field.sources),
-            links:field.rows.map(([key],i)=>key+'='+value.links[i])};
+          const outcome = {
+            prior: Boolean(value.prior),
+            version: 2,
+            sourceIds: Object.keys(field.sources),
+            links: field.steps.map((s, i) => s.id + '=' + (value.answers[i] || 'done'))
+          };
           store.complete(node,context.mode,outcome);
           continueFromNode(node.nodeId);
         }
