@@ -98,8 +98,9 @@ try:
         assert page.locator('[data-room-id="academic-tower-turn-03d-concession"]').get_attribute("data-state") == "available"
         assert page.locator('[data-room-id="academic-tower-turn-03b-ran-village"]').get_attribute("data-state") == "available"
 
-        # Floor 3 -> 04A visible & available (post-rain)
+        # Floor 3 -> 3-3 free v0.3 study + 3-4 04A visible & available (post-rain)
         page.locator('.academicFloorTab[data-floor="3"]').click()
+        assert page.locator('[data-room-id="academic-tower-turn-04b-er-progression"]').get_attribute("data-state") == "available"
         assert page.locator('[data-room-id="academic-tower-turn-04a-er-family"]').get_attribute("data-state") == "available"
 
         # Floor 4 -> 4-1 available

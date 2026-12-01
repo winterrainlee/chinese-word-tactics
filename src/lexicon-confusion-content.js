@@ -468,6 +468,7 @@
         '因為': '因而'
       },
       practiceStages: [
+        { stageId: 'academic-tower-turn-04b-er-progression', labelKo: '학술탑 3층 · 원인·방법·진전', words: ['因而', '從而', '進而'] },
         { stageId: 'academic-tower-turn-04a-er-family', labelKo: '학술탑 3층 · 而 계열 현장 답사', words: ['而且', '而是', '而已', '因而', '從而', '進而'] }
       ]
     },

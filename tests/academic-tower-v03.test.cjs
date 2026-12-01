@@ -458,7 +458,7 @@ test('AcademicTowerMechanic delegates reading-v03 BEFORE config.tasks without br
   assert.equal(legacyState.kind, 'meaning-links');
 });
 
-test('Main-app promoted v0.3 rooms (03d-concession & 03c-epistemic) pass validateConfig, canon guards, and SaveData round-trip', () => {
+test('Main-app v0.3 rooms (Floor 1 01-04 + 03d-concession, 03c-epistemic, 04b-er-progression) pass validateConfig, canon guards, and SaveData round-trip', () => {
   const ctx = vm.createContext({ console });
   for (const rel of [
     'src/content.js', 'src/workshop-content.js', 'src/workshop-late-content.js',
@@ -479,8 +479,13 @@ test('Main-app promoted v0.3 rooms (03d-concession & 03c-epistemic) pass validat
   const S = ctx.SaveData;
   const v03Stages = vm.runInContext("STAGES.filter(s => s.academicTower?.kind === 'reading-v03')", ctx);
   assert.deepEqual(Array.from(v03Stages, s => s.id), [
+    'academic-tower-turn-01-que',
+    'academic-tower-turn-02-raner',
+    'academic-tower-turn-03-expectation',
+    'academic-tower-turn-04-faner',
     'academic-tower-turn-03d-concession',
-    'academic-tower-turn-03c-epistemic'
+    'academic-tower-turn-03c-epistemic',
+    'academic-tower-turn-04b-er-progression'
   ]);
   for (const stage of v03Stages) {
     const check = V.validateConfig(stage.academicTower, stage);

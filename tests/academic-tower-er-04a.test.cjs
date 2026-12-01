@@ -180,8 +180,8 @@ test('T2 preserves true B and C observations, not a uniquely forced investigatio
   assert.match(view,/B · 수문/);
   assert.match(view,/C · 공방/);
   assert.match(view,/아직 확인하지 않은 구간/);
-  assert.match(view,/원인은 보류한다/);
-  assert.doesNotMatch(view,/data-academic-action="er-search"/);
+  assert.match(view,/lang="zh-Hant">進水口仍有水流入，然而工坊附近的水流偏弱，原因先保留，再往中間路段確認。/);
+  assert.doesNotMatch(view,/data-academic-action="er-search"|academicErTranslation/);
 });
 
 test('T4 toolmarks are learned by inspecting the same opening before choosing interpretation',()=>{
@@ -259,8 +259,8 @@ test('T3 反而 compares the workshop waterway with a side diversion, not an uns
  s=action(er,s,'er-search','low-bank');
  const view=er.renderWorkbench(null,s);
  assert.match(view,/물 일부는 어디로 움직일까/);
- assert.match(view,/수로의 물 일부가 측벽의 틈으로 갈라져 나가/);
- assert.match(view,/수풀 쪽 물이 틈을 통해 수로에 합쳐져/);
+ assert.match(view,/lang="zh-Hant">原本流向工坊的水，有一部分反而從側壁的孔口分流出去。/);
+ assert.match(view,/lang="zh-Hant">樹叢那邊的積水順著石壁孔口匯進了這條工坊水道。/);
  s=action(er,s,'er-select','flow-in');
  const wrong=er.applyAction(null,s,{type:'er-confirm'});
  assert.equal(wrong.correct,false);
@@ -285,5 +285,91 @@ test('existing T3 flow-in checkpoint IDs remain valid when returning after an up
  assert.equal(er.validState(s),true);
  const after=er.normalizeState(s);
  assert.equal(after.selected,'flow-in');
- assert.match(er.renderWorkbench(null,after),/수풀 쪽 물이 틈을 통해 수로에 합쳐져/);
+ assert.match(er.renderWorkbench(null,after),/樹叢那邊的積水順著石壁孔口匯進了這條工坊水道/);
+});
+
+test('v0.3 alignment: Chinese-first choices, collapsible gloss drawers, and post-check-only FlowSigns',()=>{
+ const c=setup();
+ load(c,'src/flow-signs.js');
+ const er=c.AcademicTowerEr04A;
+ let s=er.createState();
+
+ // T1 work: Korean observe buttons, collapsible gloss (closed, no 石縫 spoiler), no FlowSigns yet
+ const t1Work=er.renderWorkbench(null,s);
+ assert.match(t1Work,/<details class="academicErGloss" data-mvp-detail="er-gloss-t1"><summary>표현 · 어휘 힌트 보기<\/summary>/);
+ assert.doesNotMatch(t1Work,/academicErFlowPanel|academicErFlowMini|fs-svg|石縫/);
+ assert.doesNotMatch(t1Work,/data-academic-action="er-observe"[^>]*lang="zh-Hant"/);
+
+ s=action(er,s,'er-observe','a-grass-high');
+ s=action(er,s,'er-confirm');
+ const t1Review=er.renderWorkbench(null,s);
+ assert.match(t1Review,/class="academicErFlowPanel" data-flow-sign="erqie"[\s\S]*class="fs-svg"/);
+
+ // T2 work -> review
+ s=action(er,s,'er-next');
+ const t2Work=er.renderWorkbench(null,s);
+ assert.match(t2Work,/data-mvp-detail="er-gloss-t2"/);
+ assert.doesNotMatch(t2Work,/academicErTranslation|academicErFlowPanel|fs-svg/);
+ s=action(er,s,'er-select','check-between-b-c');
+ s=action(er,s,'er-confirm');
+ const t2Review=er.renderWorkbench(null,s);
+ assert.match(t2Review,/data-flow-sign="raner"[\s\S]*class="fs-svg"/);
+
+ // T3 search (no gloss/FlowSigns/spoiler) -> direction (Chinese choices + gloss, no FlowSigns) -> review (faner)
+ s=action(er,s,'er-next');
+ s=action(er,s,'er-scene-finish');
+ const t3Search=er.renderWorkbench(null,s);
+ assert.doesNotMatch(t3Search,/academicErGloss|academicErFlowPanel|fs-svg|data-academic-action="er-search"[^>]*lang="zh-Hant"/);
+ s=action(er,s,'er-search','low-bank');
+ const t3Dir=er.renderWorkbench(null,s);
+ assert.match(t3Dir,/data-mvp-detail="er-gloss-t3"/);
+ assert.doesNotMatch(t3Dir,/academicErFlowPanel|fs-svg/);
+ s=action(er,s,'er-select','flow-out');
+ s=action(er,s,'er-confirm');
+ const t3Review=er.renderWorkbench(null,s);
+ assert.match(t3Review,/data-flow-sign="faner"[\s\S]*class="fs-svg"/);
+
+ // T4 pre-inspect (no gloss, no FlowSigns) -> inspected (Chinese choices + gloss, no FlowSigns) -> scope (ershi only) -> review (eryi)
+ s=action(er,s,'er-next');
+ s=action(er,s,'er-scene-finish');
+ const t4Pre=er.renderWorkbench(null,s);
+ assert.doesNotMatch(t4Pre,/academicErGloss|academicErFlowPanel|fs-svg|academicErTranslation/);
+ s=action(er,s,'er-inspect-d');
+ const t4Inspect=er.renderWorkbench(null,s);
+ assert.match(t4Inspect,/lang="zh-Hant">這不是大雨沖出的自然裂縫，而是有人用工具鑿出的通道。/);
+ assert.match(t4Inspect,/data-mvp-detail="er-gloss-t4a"/);
+ assert.doesNotMatch(t4Inspect,/academicErTranslation|academicErFlowPanel|fs-svg/);
+ s=action(er,s,'er-select','artificial-passage');
+ s=action(er,s,'er-confirm');
+ const t4Scope=er.renderWorkbench(null,s);
+ assert.match(t4Scope,/data-flow-sign="ershi"[\s\S]*class="fs-svg fs-mini"/);
+ assert.doesNotMatch(t4Scope,/data-flow-sign="eryi"/);
+ assert.match(t4Scope,/lang="zh-Hant">目前只確認原圖沒有標出這條通道而已，後來有沒有修繕紀錄還不能確定。/);
+ assert.match(t4Scope,/data-mvp-detail="er-gloss-t4b"/);
+ assert.doesNotMatch(t4Scope,/academicErTranslation/);
+ s=action(er,s,'er-select','scope-original-only');
+ s=action(er,s,'er-confirm');
+ const t4Review=er.renderWorkbench(null,s);
+ assert.match(t4Review,/data-flow-sign="eryi"[\s\S]*class="fs-svg"/);
+
+ // T5 work (Chinese choices + gloss, no FlowSigns) -> complete (3 mini FlowSigns)
+ s=action(er,s,'er-next');
+ const t5Work=er.renderWorkbench(null,s);
+ assert.match(t5Work,/lang="zh-Hant">對照現場與原圖，從而確認此處有一條原圖未標出的通道。/);
+ assert.match(t5Work,/lang="zh-Hant">現場已有水從未標出的通道流出，因而先通知管理人員並請其核對紀錄。/);
+ assert.match(t5Work,/lang="zh-Hant">先記下孔口位置與水流方向，進而安排查閱後來的修繕紀錄。/);
+ assert.match(t5Work,/data-mvp-detail="er-gloss-t5"/);
+ assert.doesNotMatch(t5Work,/academicErFlowPanel|academicErFlowMini|fs-svg/);
+ s=action(er,s,'er-note','method:method-compare');
+ s=action(er,s,'er-note','action:notify-manager');
+ s=action(er,s,'er-note','inquiry:inquiry-records');
+ s=action(er,s,'er-confirm');
+ const t5Done=er.renderWorkbench(null,s);
+ assert.match(t5Done,/class="academicErFlowMini" data-flow-sign="conger"[\s\S]*class="fs-svg fs-mini"/);
+ assert.match(t5Done,/class="academicErFlowMini" data-flow-sign="yiner"[\s\S]*class="fs-svg fs-mini"/);
+ assert.match(t5Done,/class="academicErFlowMini" data-flow-sign="jiner"[\s\S]*class="fs-svg fs-mini"/);
+
+ // Defensive fallback: works cleanly without FlowSigns loaded
+ const noSigns=setup().AcademicTowerEr04A;
+ assert.doesNotMatch(noSigns.renderWorkbench(null,solved(noSigns)),/academicErFlowPanel|academicErFlowMini|fs-svg/);
 });

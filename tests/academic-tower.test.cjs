@@ -57,7 +57,7 @@ test('03A is optional, unlocks after both branches and remains available after f
 test('Academic Tower appends rooms 01 through 05 and 5-floor additions without changing earlier stage order', () => {
   const context = contentContext();
   const result = vm.runInContext(`(() => ({
-    lastStages: STAGES.slice(-11).map(stage => stage.id),
+    lastStages: STAGES.slice(-12).map(stage => stage.id),
     rooms: AcademicTowerContent.bundle.rooms,
     floors: AcademicTowerContent.bundle.floors,
     words: [WORDS['卻'], WORDS['然而'], WORDS['果然'], WORDS['竟然'], WORDS['反而']]
@@ -67,74 +67,70 @@ test('Academic Tower appends rooms 01 through 05 and 5-floor additions without c
     'academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation',
     'academic-tower-turn-04-faner', 'academic-tower-turn-05-synthesis', 'academic-tower-turn-03a-ran-family',
     'academic-tower-turn-03b-ran-village', 'academic-tower-turn-04a-er-family',
-    'academic-tower-turn-03d-concession', 'academic-tower-turn-03c-epistemic'
+    'academic-tower-turn-03d-concession', 'academic-tower-turn-03c-epistemic',
+    'academic-tower-turn-04b-er-progression'
   ]);
-  assert.deepEqual(plain(result.rooms.map(room => room.implemented)), Array(10).fill(true));
+  assert.deepEqual(plain(result.rooms.map(room => room.implemented)), Array(11).fill(true));
   assert.equal(result.floors.length, 5);
   assert.deepEqual(plain(result.words.map(word => word.p)), ['ㄑㄩㄝˋ', 'ㄖㄢˊ ㄦˊ', 'ㄍㄨㄛˇ ㄖㄢˊ', 'ㄐㄧㄥˋ ㄖㄢˊ', 'ㄈㄢˇ ㄦˊ']);
-  assert.deepEqual(plain(vm.runInContext(`['academic-tower-turn-01-que', 'academic-tower-turn-02-raner'].map(id => STAGES.find(stage => stage.id === id)).map(stage => ({
+  assert.deepEqual(plain(vm.runInContext(`['academic-tower-turn-01-que', 'academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation', 'academic-tower-turn-04-faner', 'academic-tower-turn-05-synthesis'].map(id => STAGES.find(stage => stage.id === id)).map(stage => ({
+    id: stage.id,
     kind: stage.academicTower.kind,
     schemaVersion: stage.academicTower.schemaVersion,
-    modes: stage.academicTower.cases.map(item => item.mode),
-    optionCounts: stage.academicTower.cases.map(item => ({
-      claims: item.claims?.length || 0,
-      revisions: item.revisions.length
-    })),
-    allSourcesImmediate: stage.academicTower.cases.every(item =>
-      !('revealLabelKo' in item) && item.sources.every(source => !('initiallyVisible' in source)))
+    words: stage.words,
+    completionTitle: stage.completionTitle
   }))`, context)), [
-    { kind: 'claim-revision', schemaVersion: 3, modes: ['guided', 'transfer'],
-      optionCounts: [{ claims: 4, revisions: 4 }, { claims: 0, revisions: 4 }], allSourcesImmediate: true },
-    { kind: 'claim-revision', schemaVersion: 3, modes: ['guided', 'transfer'],
-      optionCounts: [{ claims: 4, revisions: 4 }, { claims: 0, revisions: 4 }], allSourcesImmediate: true }
+    { id: 'academic-tower-turn-01-que', kind: 'reading-v03', schemaVersion: 1, words: ['卻'], completionTitle: '✓ 두 사실을 살려 메모를 고침' },
+    { id: 'academic-tower-turn-02-raner', kind: 'reading-v03', schemaVersion: 1, words: ['然而'], completionTitle: '✓ 두 기록을 살려 보고를 고침' },
+    { id: 'academic-tower-turn-03-expectation', kind: 'reading-v03', schemaVersion: 1, words: ['果然', '竟然'], completionTitle: '✓ 예상과 실제의 관계를 분류함' },
+    { id: 'academic-tower-turn-04-faner', kind: 'reading-v03', schemaVersion: 1, words: ['反而'], completionTitle: '✓ 예상과 대체 결과를 연결함' },
+    { id: 'academic-tower-turn-05-synthesis', kind: 'connector-cloze', schemaVersion: 2, words: ['卻', '然而', '果然', '竟然', '反而'], completionTitle: '✓ 기록과 전달할 판단을 정리함' }
   ]);
 });
 
-test('04 keeps surprise separate from replacement and uses positive and negative actual results', () => {
+test('04 separates surprise, opposite replacement, and plain contrast across negative and positive outcomes', () => {
   const context = contentContext(), M = mechanics();
   const config = vm.runInContext("STAGES.find(stage => stage.id === 'academic-tower-turn-04-faner').academicTower", context);
-  assert.equal(config.kind, 'replacement-link');
-  assert.deepEqual(plain(config.cases.map(item => [item.absentResultId, item.actualResultId])), [
-    ['faster', 'stopped'], ['stop', 'normal']
+  assert.equal(config.kind, 'reading-v03');
+  assert.deepEqual(plain(config.terms), ['竟然', '反而', '卻']);
+  assert.deepEqual(plain(config.tasks.map(t => t.kind)), [
+    'contrast-lab', 'forward-clause', 'forward-clause', 'in-text-scope', 'reading'
   ]);
-  let state = M.createState(config, () => .4);
-  assert.equal(state.phase, 'place-results');
-  state = M.applyAction(config, state, { type: 'select-result', value: 'stopped' }).state;
-  assert.equal(M.applyAction(config, state, { type: 'submit-results' }).changed, false, 'both slots required');
-  state = M.applyAction(config, state, { type: 'select-slot', value: 'actual' }).state;
-  state = M.applyAction(config, state, { type: 'select-result', value: 'stopped' }).state;
-  let result = M.applyAction(config, state, { type: 'submit-results' });
-  state = result.state;
-  assert.equal(result.correct, false);
-  assert.equal(state.absentResultId, 'stopped', 'a wrong placement remains editable');
-  assert.equal(state.actualResultId, 'stopped');
-  assert.equal(state.resultSlot, 'absent', 'review activates the wrong slot');
+  assert.equal(config.tasks[1].answer, 'stopped', 'increasing water reverses expected speed into stopping');
+  assert.equal(config.tasks[2].answer, 'normal', 'decreasing water reverses expected stopping into restoring normal');
 
-  state = M.applyAction(config, state, { type: 'select-slot', value: 'absent' }).state;
-  state = M.applyAction(config, state, { type: 'select-result', value: 'faster' }).state;
-  state = M.applyAction(config, state, { type: 'submit-results' }).state;
-  assert.equal(state.phase, 'review', 'the guided case builds the visible 反而 frame');
-  state = M.applyAction(config, state, { type: 'next-case' }).state;
-  assert.equal(state.actualResultId,'normal','actual is supplied by the remaining record');
-  assert.equal(M.applyAction(config,state,{type:'select-slot',value:'actual'}).changed,false);
-  assert.equal(M.applyAction(config,state,{type:'submit-results'}).changed,false);
-  for(const wrong of ['normal','unknown']) {
-    state=M.applyAction(config,state,{type:'select-result',value:wrong}).state;
-    result=M.applyAction(config,state,{type:'submit-results'});state=result.state;
-    assert.equal(result.correct,false);assert.equal(state.phase,'place-results');assert.ok(result.feedback);
-  }
-  state=M.applyAction(config,state,{type:'select-result',value:'stop'}).state;
-  state=M.applyAction(config,state,{type:'submit-results'}).state;
-  assert.equal(M.isSolved(config,state),true);
-  const old=M.createState(config);
-  Object.assign(old,{schemaVersion:1,caseIndex:1,resultSlot:'actual',absentResultId:'stop',resultId:'normal',completedCaseIds:[config.cases[0].id]});
-  const upgraded=M.applyAction(config,old,{type:'submit-results'}).state;
-  assert.equal(upgraded.schemaVersion,2);assert.equal(upgraded.phase,'complete');
-  const oldLink={...old,schemaVersion:2,phase:'choose-link',actualResultId:'normal',linkId:'jingran'};
-  const resumed=M.applyAction(config,oldLink,{type:'select-link',value:'faner'}).state;
-  assert.equal(resumed.phase,'place-results');assert.equal(resumed.absentResultId,null);
-  assert.equal(resumed.completedCaseIds.length,1);
+  let state = M.createState(config);
+  assert.equal(state.kind, 'reading-v03');
+  assert.equal(state.index, 0);
+  state = M.applyAction(config, state, { type: 'v03-explore', value: 'faner' }).state;
+  assert.equal(state.variant, 1);
+  state = M.applyAction(config, state, { type: 'v03-next' }).state;
+  assert.equal(state.index, 1);
 
+  const wrong1 = M.applyAction(config, state, { type: 'v03-answer', value: 'faster' });
+  assert.equal(wrong1.correct, false);
+  assert.equal(wrong1.state.attempted, true);
+  assert.equal(wrong1.state.solved, false);
+  state = M.applyAction(config, wrong1.state, { type: 'v03-answer', value: 'stopped' }).state;
+  assert.equal(state.solved, true);
+  state = M.applyAction(config, state, { type: 'v03-next' }).state;
+
+  state = M.applyAction(config, state, { type: 'v03-answer', value: 'normal' }).state;
+  state = M.applyAction(config, state, { type: 'v03-next' }).state;
+
+  const wrongScope = M.applyAction(config, M.applyAction(config, state, { type: 'v03-select-clause', value: 'f-expect' }).state, { type: 'v03-check-clause' });
+  assert.equal(wrongScope.correct, false);
+  state = M.applyAction(config, wrongScope.state, { type: 'v03-select-clause', value: 'f-reverse' }).state;
+  state = M.applyAction(config, state, { type: 'v03-check-clause' }).state;
+  state = M.applyAction(config, state, { type: 'v03-next' }).state;
+
+  assert.equal(M.isSolved(config, state), false);
+  state = M.applyAction(config, state, { type: 'v03-answer', value: 'reverse-both' }).state;
+  assert.equal(M.isSolved(config, state), true);
+
+  // Legacy replacement-link saves safely fall back to fresh reading-v03 state.
+  const old = { kind: 'replacement-link', schemaVersion: 2, caseIndex: 1, phase: 'place-results' };
+  assert.equal(M.isValidState(config, old), false);
 });
 
 test('entry, story handoff, first-play save, and replay remain separate', () => {
@@ -280,7 +276,7 @@ test('browser entrypoints load the tower in dependency order and expose a dedica
   assert.match(read('src/app.js'), /research-city'\?'academic-tower/);
 });
 
-for (const suffix of ['01-que','02-raner','03-expectation','03a-ran-family']) test(`${suffix}: retains semantic decisions and persists every draft`, () => {
+for (const suffix of ['03a-ran-family']) test(`${suffix}: retains semantic decisions and persists every draft`, () => {
   const M=mechanics(), config=vm.runInContext(`STAGES.find(s=>s.id==='academic-tower-turn-${suffix}').academicTower`,contentContext());
   const before=JSON.stringify(config); let state=M.createState(config);
   const act=(type,value)=>{const result=M.applyAction(config,state,{type,value});state=plain(result.state);return result;};
@@ -316,41 +312,79 @@ for (const suffix of ['01-que','02-raner','03-expectation','03a-ran-family']) te
   const migrated=M.normalizeMeaning(config,old);
   assert.equal(migrated.kind,'meaning-links');assert.equal(migrated.taskIndex,0);assert.ok(migrated.migrationNotice);
 });
-test('03 preserves four valence/relation combinations and has no answered source labels',()=>{
- const c=vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-03-expectation').academicTower",contentContext());
- assert.deepEqual(plain(c.cases.map(t=>[t.valence,t.relation])),[['positive','matched'],['negative','surprising'],['negative','matched'],['positive','surprising']]);
- assert.ok(c.tasks.every(t=>t.sources.every(s=>!/[果竟]然/.test(s.text))));
+
+test('03 preserves valence independence across negative-matched 果然 and positive-surprising 竟然', () => {
+  const c = vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-03-expectation').academicTower", contentContext());
+  assert.equal(c.kind, 'reading-v03');
+  assert.deepEqual(plain(c.terms), ['果然', '竟然']);
+  assert.deepEqual(plain(c.tasks.map(t => t.id)), [
+    'f1-exp-lab', 'f1-exp-forward-neg-match', 'f1-exp-forward-pos-surprise', 'f1-exp-scope', 'f1-exp-reading'
+  ]);
+  assert.equal(c.tasks[1].sign, 'guoran');
+  assert.equal(c.tasks[2].sign, 'jingran');
+  assert.match(c.tasks[4].paragraph, /果然/);
+  assert.match(c.tasks[4].paragraph, /竟然/);
 });
 
-test('05 reconnects seven former relationships, reads complete source, and bounds the final decision',()=>{
- const M=mechanics(),config=vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-05-synthesis').academicTower",contentContext());
- let state=M.createState(config);const act=(type,value)=>{const r=M.applyAction(config,state,{type,value});state=plain(r.state);return r;};
- assert.deepEqual(plain(config.tasks.map(t=>t.id)),['r1-match','r2-contrast','r2-evaluation','r3-general','r3-replacement','safety-scope','reread','dispatch']);
- const safety=config.tasks.find(t=>t.id==='safety-scope');
- assert.equal(safety.sources.map(s=>s.text).join(''),'雖然增加水量可以讓水流更快，然而如果水量超過安全範圍，剛修復的裝置反而可能損壞。');
- assert.equal(safety.displayPaths.find(s=>s.id==='risk').style,'possible');
- assert.equal(safety.slots.some(s=>s.style==='actual'),false);
- for(const task of config.tasks){
-  assert.equal(config.tasks[state.taskIndex].id,task.id);
-  if(task.slots.length){
-   assert.equal(act('meaning-confirm').changed,false);
-   for(const slot of task.slots){act('meaning-slot',slot.id);act('meaning-source',task.sources.find(s=>s.id!==task.answer[slot.id]).id);}
-   assert.equal(act('meaning-confirm').correct,false);
-   for(const slot of task.slots){act('meaning-slot',slot.id);act('meaning-source',task.answer[slot.id]);}
+test('05 runs clean connector-cloze covering all five Floor 1 expressions, post-answer FlowSigns, and SaveData round-trip', () => {
+  const ctx = contentContext();
+  load(ctx, 'src/flow-signs.js');
+  load(ctx, 'src/save-data.js');
+  const M = mechanics(), S = ctx.SaveData, FlowSigns = ctx.FlowSigns;
+  const stage = vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-05-synthesis')", ctx);
+  const config = stage.academicTower;
+  assert.equal(config.kind, 'connector-cloze');
+  assert.equal(config.schemaVersion, 2);
+  assert.equal(config.tasks, undefined, 'legacy meaning-links tasks override must be removed');
+  assert.deepEqual(plain(config.blanks.map(b => b.id)), ['r1', 'r2-a', 'r2-b', 'r3-a', 'r3-b', 's-a', 's-b', 'dispatch']);
+  const connectors = config.blanks.filter(b => b.kind !== 'decision');
+  assert.deepEqual([...new Set(connectors.map(b => b.correctConnectorId))].sort(), ['反而', '竟然', '果然', '然而', '卻'].sort());
+  for (const b of connectors) {
+    assert.ok(b.sign && FlowSigns.has(b.sign), `${b.id} must declare valid FlowSign`);
+    assert.doesNotMatch(b.questionKo || '', /놀라움의 평가|피해를 추가로|효과를 기대한 조작|문장 사이에서 대조/, `${b.id} must not have meta-spoiler prompt`);
   }
-  for(const relation of task.relations || []) if(relation.id!==task.relation){act('meaning-relation',relation.id);assert.equal(act('meaning-confirm').correct,false);assert.equal(state.relation,relation.id);}
-  if(task.relations)act('meaning-relation',task.relation);
-  assert.deepEqual(plain(M.normalizeMeaning(config,state)),state);
-  assert.equal(act('meaning-confirm').correct,true);
-  if(task.id==='reread')assert.equal(state.phase,'work');
-  if(state.phase==='review')act('meaning-next');
- }
- assert.equal(M.isSolved(config,state),true);
- state.answers.reread=true;assert.equal(M.isSolved(config,state),false);
- assert.equal(M.normalizeMeaning(config,state).taskIndex,6);
- delete state.answers.reread;assert.equal(M.isSolved(config,state),false);
- const old={kind:config.kind,schemaVersion:2,blankIndex:6,phase:'review',completedBlankIds:config.blanks.map(b=>b.id)};
- assert.equal(M.normalizeMeaning(config,old).taskIndex,0,'old blank counts cannot certify new scope work');
+
+  let state = plain(M.createState(config, () => .25));
+  const act = (type, value) => {
+    const r = M.applyAction(config, state, { type, value });
+    state = plain(r.state);
+    return r;
+  };
+  const stageIndex = vm.runInContext("STAGES.findIndex(s=>s.id==='academic-tower-turn-05-synthesis')", ctx);
+  const progress = { seenStories: ['chapter1-room-finale'], completedStages: ['stage-5'], completedMilestones: ['chapter1-complete'], acknowledgedNodes: [], stageOutcomes: {}, lastLocation: { view: 'world' } };
+  const map = new Map([[S.STORAGE_KEYS.journey, JSON.stringify(progress)]]);
+  const storage = { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: k => map.delete(k) };
+
+  for (const blank of config.blanks) {
+    assert.equal(config.blanks[state.blankIndex].id, blank.id);
+    assert.equal(act('submit-connector').changed, false);
+    const wrong = blank.options.find(opt => opt !== blank.correctConnectorId);
+    act('select-connector', wrong);
+    const wrongRes = act('submit-connector');
+    assert.equal(wrongRes.correct, false);
+    assert.ok(wrongRes.feedback.length > 0);
+    assert.equal(state.phase, 'choose-connector');
+
+    act('select-connector', blank.correctConnectorId);
+    const rightRes = act('submit-connector');
+    assert.equal(rightRes.correct, true);
+    assert.ok(state.completedBlankIds.includes(blank.id));
+
+    // Verify SaveData backup/restore round-trip at every blank.
+    const tactical = { stageIndex, state: { academicTower: state }, history: [], completed: ['stage-5'], selected: false, inspect: false };
+    storage.setItem(S.STORAGE_KEYS.tactical, JSON.stringify(tactical));
+    const backup = plain(S.createBackup(storage, { createdAt: '2026-12-01T08:00:00Z', build: 'test' }));
+    assert.equal(S.validateBackup(backup).ok, true);
+    S.restoreBackup(storage, backup);
+    assert.deepEqual(JSON.parse(storage.getItem(S.STORAGE_KEYS.tactical)).state.academicTower, state);
+
+    if (state.phase === 'review') act('next-blank');
+  }
+  assert.equal(M.isSolved(config, state), true);
+
+  // Legacy meaning-links save for 05 is cleanly rejected as invalid connector-cloze state.
+  const oldMeaning = { kind: 'meaning-links', schemaVersion: 1, taskIndex: 5, phase: 'work', placements: {}, answers: {} };
+  assert.equal(M.isValidState(config, oldMeaning), false);
 });
 
 test('meaning drafts, confirmed links and history survive backup/restore without touching other progress',()=>{
@@ -392,42 +426,28 @@ test('meaning drafts, confirmed links and history survive backup/restore without
  }
 });
 
-test('only the active old case restarts when earlier accepted cases map exactly',()=>{
- const M=mechanics(),c=vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-03-expectation').academicTower",contentContext());
- const old={kind:c.kind,schemaVersion:c.schemaVersion,caseIndex:2,completedCaseIds:c.cases.slice(0,2).map(t=>t.id),phase:'sort',relationId:'matched'};
- const migrated=plain(M.normalizeMeaning(c,old));
- assert.equal(migrated.taskIndex,2);assert.equal(Object.keys(migrated.answers).length,2);
- assert.deepEqual(migrated.placements,{});assert.equal(migrated.relation,null);
- const damaged=plain(migrated);damaged.placements={from:'nonexistent'};
- assert.deepEqual(plain(M.normalizeMeaning(c,damaged)).placements,{});
- assert.equal(M.normalizeMeaning(c,damaged).taskIndex,2);
-});
-
-
-test('damaged preview fields recover from the confirmed answer without resetting accepted work',()=>{
- const M=mechanics(),config=vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-03-expectation').academicTower",contentContext());
- const state=plain(M.createState(config)),task=config.tasks[0];
- Object.assign(state,{phase:'review',placements:{from:'missing'},relation:'invalid',answers:{[task.id]:{placements:plain(task.answer),relation:task.relation}}});
- const recovered=plain(M.normalizeMeaning(config,state));
- assert.equal(recovered.phase,'review');assert.deepEqual(recovered.placements,plain(task.answer));assert.equal(recovered.relation,task.relation);
- const unexpected=plain(M.createState(config));unexpected.phase='notice';
- assert.equal(M.normalizeMeaning(config,unexpected).phase,'work');
- const malformedOld={kind:config.kind,schemaVersion:config.schemaVersion,caseIndex:1,completedCaseIds:3};
- assert.equal(M.normalizeMeaning(config,malformedOld).taskIndex,0);
- const ran=vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-03a-ran-family').academicTower",contentContext());
- const broken=plain(M.createState(ran));broken.selectedCharacter=42;broken.phase='work';
- assert.equal(M.normalizeMeaning(ran,broken).phase,'work');
-});
-
-test('simple UI removes positional work and keeps direct semantic targets',()=>{
- const ctx=contentContext();const c=suffix=>vm.runInContext(`STAGES.find(s=>s.id==='academic-tower-turn-${suffix}').academicTower`,ctx);
- for(const suffix of ['03-expectation']) assert.ok(c(suffix).tasks.every(t=>t.slots.length===0 && t.relations.length>1));
- const M=mechanics(),config=c('02-raner');let state=M.createState(config);
- assert.equal(M.applyAction(config,state,{type:'meaning-confirm'}).changed,false);
- state=M.applyAction(config,state,{type:'meaning-source',value:'whole-judgment'}).state;
- assert.equal(state.placements.to,'whole-judgment');assert.equal(state.slot,null);
- assert.equal(M.applyAction(config,state,{type:'meaning-confirm'}).correct,true);
- assert.ok(c('03a-ran-family').tasks.filter(t=>t.type==='read').every(t=>t.slots.length===0 && !t.relations));
+test('Floor 1 reading-v03 rooms recover safely from legacy meaning-links and claim/expectation saves', () => {
+  const ctx = contentContext();
+  load(ctx, 'src/flow-signs.js');
+  load(ctx, 'src/academic-tower-v03-runtime.js');
+  const V = ctx.AcademicTowerV03, M = mechanics();
+  for (const suffix of ['01-que', '02-raner', '03-expectation', '04-faner']) {
+    const config = vm.runInContext(`STAGES.find(s=>s.id==='academic-tower-turn-${suffix}').academicTower`, ctx);
+    for (const legacy of [
+      { kind: 'meaning-links', schemaVersion: 1, taskIndex: 1, phase: 'review', placements: {}, answers: {} },
+      { kind: 'claim-revision', schemaVersion: 3, caseIndex: 1, phase: 'revision' },
+      { kind: 'expectation-sort', schemaVersion: 1, caseIndex: 2, phase: 'sort' },
+      { kind: 'replacement-link', schemaVersion: 2, caseIndex: 1, phase: 'place-results' }
+    ]) {
+      assert.equal(M.isValidState(config, legacy), false);
+      const recovered = V.normalizeState(legacy, config);
+      assert.deepEqual(plain(recovered), plain(V.createState(config)));
+    }
+  }
+  const ran = vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-03a-ran-family').academicTower", ctx);
+  const broken = plain(M.createState(ran)); broken.selectedCharacter = 42; broken.phase = 'work';
+  assert.equal(M.normalizeMeaning(ran, broken).phase, 'work');
+  assert.ok(ran.tasks.filter(t => t.type === 'read').every(t => t.slots.length === 0 && !t.relations));
 });
 
 test('03A migrates old discovery without discarding later work and enters observation after the story',()=>{
@@ -442,12 +462,14 @@ test('03A migrates old discovery without discarding later work and enters observ
  assert.ok(c.tasks.filter(t=>t.id.startsWith('apply-')).every(t=>!t.characterGuide));
 });
 
-test('01 contrasts relations then repairs an inference; old keep-both answers are not new success',()=>{
- const M=mechanics(),c=vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-01-que').academicTower",contentContext());
- assert.equal(c.tasks[0].relation,'contrast');assert.equal(c.tasks[0].slots.length,0);
- assert.equal(c.tasks[1].directSlot,'to');assert.equal(c.tasks[1].relations,undefined);
- const old={...M.createState(c),taskIndex:1,phase:'complete',answers:{practice:{placements:{},relation:'keep'},transfer:{placements:{},relation:'keep'}}};
- const next=M.normalizeMeaning(c,old);assert.equal(next.taskIndex,0);assert.equal(next.phase,'work');assert.ok(next.migrationNotice);
+test('01 and 02 contrast within-sentence 卻 against 而且 and cross-record 然而', () => {
+  const ctx = contentContext();
+  const c1 = vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-01-que').academicTower", ctx);
+  const c2 = vm.runInContext("STAGES.find(s=>s.id==='academic-tower-turn-02-raner').academicTower", ctx);
+  assert.deepEqual(plain(c1.terms), ['卻', '而且']);
+  assert.deepEqual(plain(c2.terms), ['卻', '然而']);
+  assert.deepEqual(plain(c1.tasks.map(t => t.kind)), ['contrast-lab', 'forward-clause', 'in-text-scope', 'reading']);
+  assert.deepEqual(plain(c2.tasks.map(t => t.kind)), ['contrast-lab', 'forward-clause', 'in-text-scope', 'reading']);
 });
 
 

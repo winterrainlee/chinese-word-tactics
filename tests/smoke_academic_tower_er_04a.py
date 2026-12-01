@@ -117,6 +117,10 @@ try:
             if width == 375 and height == 640:
                 page.screenshot(path=str(OUT / "04a-T1-first-observation-375x640.png"))
             assert page.locator('[data-academic-action="er-observe"]').count() == 2
+            assert page.locator('[data-academic-action="er-observe"][lang="zh-Hant"]').count() == 0
+            assert page.locator(".academicErFlowPanel, .academicErFlowMini").count() == 0
+            assert page.locator('.academicErGloss[data-mvp-detail="er-gloss-t1"]').count() == 1
+            assert page.locator('.academicErGloss[data-mvp-detail="er-gloss-t1"]').get_attribute("open") is None
             assert page.locator("#academicMvpConfirm").is_disabled()
             assert "높은 석틈에 풀잎이 걸려 있어" not in page.locator("#grid").inner_text()
             click(page, "er-observe", "a-current-level")
@@ -137,16 +141,31 @@ try:
             click(page, "er-confirm")
             assert page.evaluate("state.academicTower.phase") == "review"
             assert "而且" in page.locator("#grid").inner_text()
+            assert page.locator('.academicErFlowPanel[data-flow-sign="erqie"] svg.fs-svg').count() == 1
+            layout(page, width)
             click(page, "er-next")
 
             assert page.evaluate("state.academicTower.taskIndex") == 1
             assert page.locator(".academicErRoute").count() == 1
             assert page.locator('.academicOriginal > .academicRegionLabel').inner_text() == '관측 자료'
+            assert page.locator(".academicErTranslation").count() == 0
+            assert page.locator(".academicErFlowPanel").count() == 0
+            assert page.locator('.academicErChoice[lang="zh-Hant"]').count() == 3
+            assert "原因先保留" in page.locator('[data-value="check-between-b-c"]').inner_text()
+            t2_gloss = page.locator('.academicErGloss[data-mvp-detail="er-gloss-t2"]')
+            assert t2_gloss.count() == 1 and t2_gloss.get_attribute("open") is None
+            t2_gloss.locator("summary").click()
+            assert t2_gloss.get_attribute("open") is not None
+            assert t2_gloss.locator(".academicErGlossBody").is_visible()
+            layout(page, width)
             if width == 375 and height == 640:
                 page.screenshot(path=str(OUT / "04a-T2-source-route-375x640.png"))
             assert "아직 확인하지 않은 구간" in page.locator("#grid").inner_text()
             click(page, "er-select", "check-between-b-c")
+            assert t2_gloss.get_attribute("open") is not None
             click(page, "er-confirm")
+            assert page.locator('.academicErFlowPanel[data-flow-sign="raner"] svg.fs-svg').count() == 1
+            layout(page, width)
             click(page, "er-next")
             assert page.locator("#storyView").is_visible()
             assert page.evaluate("state.academicTower.sceneId") == "retrace"
@@ -159,6 +178,8 @@ try:
             assert page.evaluate("state.academicTower.openingFound") is False
             assert page.locator('[data-value="flow-out"]').count() == 0
             assert page.locator('.academicErWaterDiagram.found').count() == 0
+            assert page.locator('.academicErGloss, .academicErFlowPanel').count() == 0
+            assert page.locator('[data-academic-action="er-search"][lang="zh-Hant"]').count() == 0
             assert "이 수로는 공방으로 이어져" in page.locator("#grid").inner_text()
             assert "수풀의 빗물이 수로로 들어오는" not in page.locator("#grid").inner_text()
             assert page.locator('.academicOriginal > .academicRegionLabel').inner_text() == '현장 관찰'
@@ -175,6 +196,8 @@ try:
             assert page.locator('.controls .academicErFooterPrompt').count() == 0
             assert page.evaluate("state.academicTower.openingFound") is True
             assert page.locator("#grid").evaluate("el => el.scrollTop") <= 4
+            assert page.locator(".academicErFlowPanel").count() == 0
+            assert page.locator('.academicErGloss[data-mvp-detail="er-gloss-t3"]').count() == 1
             layout(page, width)
             if width == 375 and height == 640:
                 page.screenshot(path=str(OUT / "04a-T3-opening-discovered-375x640.png"))
@@ -195,16 +218,20 @@ try:
                 assert page.evaluate("GameFlow.resume()")
                 assert page.evaluate("state.academicTower.openingFound") is True
 
-            assert "수로의 물 일부가 측벽의 틈으로 갈라져 나가" in page.locator("#grid").inner_text()
+            assert "原本流向工坊的水，有一部分反而從側壁的孔口分流出去" in page.locator("#grid").inner_text()
+            assert page.locator('.academicErChoice[lang="zh-Hant"]').count() == 2
             click(page, "er-select", "flow-in")
             click(page, "er-confirm")
             assert page.evaluate("state.academicTower.phase") == "work"
             assert page.evaluate("state.academicTower.openingFound") is True
+            assert page.locator(".academicErFlowPanel").count() == 0
             click(page, "er-select", "flow-out")
             click(page, "er-confirm")
             assert page.evaluate("state.academicTower.phase") == "review"
             assert "有一部分反而從旁邊的孔口流走了" in page.locator("#grid").inner_text()
             assert "일부가 옆으로 유출" in page.locator("#grid").inner_text()
+            assert page.locator('.academicErFlowPanel[data-flow-sign="faner"] svg.fs-svg').count() == 1
+            layout(page, width)
             click(page, "er-next")
             assert page.locator("#storyView").is_visible()
             assert "有一部分水從旁邊流走了" in page.locator("#storyZh").inner_text()
@@ -213,25 +240,41 @@ try:
             assert page.locator(".academicErStone").count() == 1
             assert page.locator('.academicOriginal > .academicRegionLabel').inner_text() == '현장·도면 대조'
             assert page.locator('[data-academic-action="er-inspect-d"]').count() == 1
+            assert page.locator(".academicErGloss, .academicErFlowPanel, .academicErTranslation").count() == 0
             assert "反覆鑿刻的痕跡" not in page.locator("#grid").inner_text()
             click(page, "er-inspect-d")
             assert page.evaluate("state.academicTower.t4Inspected") is True
             assert "反覆鑿刻的痕跡" in page.locator("#grid").inner_text()
+            assert page.locator(".academicErTranslation, .academicErFlowPanel").count() == 0
+            assert page.locator('.academicErChoice[lang="zh-Hant"]').count() == 2
+            assert page.locator('.academicErGloss[data-mvp-detail="er-gloss-t4a"]').count() == 1
+            layout(page, width)
             if width == 375 and height == 640:
                 page.screenshot(path=str(OUT / "04a-T4-toolmarks-inspected-375x640.png"))
             click(page, "er-select", "natural-crack")
             click(page, "er-confirm")
             assert page.evaluate("state.academicTower.step") == "correct"
+            assert page.locator(".academicErFlowPanel").count() == 0
             click(page, "er-select", "artificial-passage")
             click(page, "er-confirm")
             assert page.evaluate("state.academicTower.step") == "scope"
             assert page.locator(".academicErPlans").count() == 1
+            assert page.locator('.academicErFlowPanel[data-flow-sign="ershi"] svg.fs-svg').count() == 1
+            assert page.locator('.academicErFlowPanel[data-flow-sign="eryi"]').count() == 0
+            assert page.locator('.academicErChoice[lang="zh-Hant"]').count() == 3
+            assert page.locator('.academicErGloss[data-mvp-detail="er-gloss-t4b"]').count() == 1
             assert page.locator("#grid").evaluate("el => el.scrollTop") <= 4
+            layout(page, width)
             click(page, "er-select", "scope-original-only")
             click(page, "er-confirm")
+            assert page.locator('.academicErFlowPanel[data-flow-sign="eryi"] svg.fs-svg').count() == 1
+            layout(page, width)
             click(page, "er-next")
             assert page.evaluate("state.academicTower.taskIndex") == 4
             assert page.locator('.academicOriginal > .academicRegionLabel').inner_text() == '관측 기록'
+            assert page.locator(".academicErFlowPanel, .academicErFlowMini").count() == 0
+            assert page.locator('.academicErChoice[lang="zh-Hant"]').count() == 6
+            assert page.locator('.academicErGloss[data-mvp-detail="er-gloss-t5"]').count() == 1
             layout(page, width)
             click(page, "er-note", "method:method-compare")
             click(page, "er-note", "action:notify-manager")
@@ -240,6 +283,10 @@ try:
             click(page, "er-confirm")
             assert page.evaluate("state.academicTower.phase") == "complete"
             assert page.locator(".academicErFinalReport").count() == 1
+            assert page.locator('.academicErFinalReport .academicErFlowMini[data-flow-sign="conger"] svg.fs-svg').count() == 1
+            assert page.locator('.academicErFinalReport .academicErFlowMini[data-flow-sign="yiner"] svg.fs-svg').count() == 1
+            assert page.locator('.academicErFinalReport .academicErFlowMini[data-flow-sign="jiner"] svg.fs-svg').count() == 1
+            layout(page, width)
             if width == 375 and height == 640:
                 page.screenshot(path=str(OUT / "04a-T5-completed-report-375x640.png"))
             assert "從而確認" in page.locator(".academicErFinalReport").inner_text()

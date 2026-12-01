@@ -662,26 +662,29 @@
     "從而": {
       "regionId": "academic-tower",
       "targetStageIds": [
-        "academic-tower-turn-04a-er-family"
+        "academic-tower-turn-04a-er-family",
+        "academic-tower-turn-04b-er-progression"
       ],
       "reuseScope": "region",
-      "note": "04A 현장 조사에서 의미 행동을 학습한다. 한 연구 안의 단계별 공개/재사용이며 공식 등급은 별도 확인."
+      "note": "04A 현장 답사와 3층 자유 연구(3-3)에서 조치→달성 전개를 대조한다."
     },
     "因而": {
       "regionId": "academic-tower",
       "targetStageIds": [
-        "academic-tower-turn-04a-er-family"
+        "academic-tower-turn-04a-er-family",
+        "academic-tower-turn-04b-er-progression"
       ],
       "reuseScope": "region",
-      "note": "04A 현장 조사에서 의미 행동을 학습한다. 한 연구 안의 단계별 공개/재사용이며 공식 등급은 별도 확인."
+      "note": "04A 현장 답사와 3층 자유 연구(3-3)에서 원인→결과 전개를 대조한다."
     },
     "進而": {
       "regionId": "academic-tower",
       "targetStageIds": [
-        "academic-tower-turn-04a-er-family"
+        "academic-tower-turn-04a-er-family",
+        "academic-tower-turn-04b-er-progression"
       ],
       "reuseScope": "region",
-      "note": "04A 현장 조사에서 의미 행동을 학습한다. 한 연구 안의 단계별 공개/재사용이며 공식 등급은 별도 확인."
+      "note": "04A 현장 답사와 3층 자유 연구(3-3)에서 1차→다음 단계 확장을 대조한다."
     },
     "該": {
       "regionId": "council-town",

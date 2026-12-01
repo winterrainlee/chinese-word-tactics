@@ -1348,7 +1348,10 @@
     const sentence = item.kind === 'decision' ? escapeHtml(selected || item.promptZh) : `${escapeHtml(item.beforeZh)}${selected ? mvpMarked(selected, selected) : '<span class="academicClozeBlank">＿＿</span>'}${escapeHtml(item.afterZh)}${escapeHtml(item.tailZh || '')}`;
     const archive = config.blanks.filter(blank => workbench.completedBlankIds.includes(blank.id) && blank.id !== item.id).map(blank => `<article class="academicArchive"><h3>${escapeHtml(blank.sectionKo)}</h3>${blank.contextZh ? `<p lang="zh-Hant">${escapeHtml(blank.contextZh)}</p>` : ''}${renderClozeSentence(blank, blank.correctConnectorId)}</article>`).join('');
     const feedback = done ? item.successFeedbackKo : workbench.lastCheck?.correct === false ? item.optionFeedback?.[selected] || config.connectorFeedback[selected] : '';
-    return `<div class="academicCaseProgress">${escapeHtml(item.sectionKo)} · ${workbench.blankIndex + 1} / ${config.blanks.length}</div>${archive ? mvpDetails('archive', `복원한 기록 ${workbench.completedBlankIds.length}개 다시 읽기`, archive) : ''}<article class="academicMvpSource academicClozeRecord"><h2>${item.kind === 'decision' ? '공방에 전달할 메모' : '현재 복원 중인 기록'}</h2>${item.contextZh ? `<p class="academicClozeContext" lang="zh-Hant">${escapeHtml(item.contextZh)}</p>` : ''}<p class="academicMvpPreview" lang="zh-Hant">${sentence}</p>${mvpFeedback(feedback)}${done ? '' : `<h3>${escapeHtml(item.questionKo || '앞뒤 관계를 잇는 말')}</h3><div class="${item.kind === 'decision' ? 'academicMvpDecisions' : 'academicMvpLinks'}">${(workbench.optionOrders[item.id] || item.options).map(option => mvpButton('select-connector', option, `<span lang="zh-Hant">${escapeHtml(option)}</span>`, selected === option)).join('')}</div>`}</article>`;
+    const signHtml = (workbench.phase === 'review' || workbench.phase === 'complete') && item.sign && globalThis.FlowSigns?.svg
+      ? `<div class="v03FlowStage v03RevealPanel" style="background:var(--v03-stage,#f4f0e6);border:1px solid var(--v03-line,#d4cdc0);border-radius:10px;margin-top:10px">${globalThis.FlowSigns.svg(item.sign)}</div>`
+      : '';
+    return `<div class="academicCaseProgress">${escapeHtml(item.sectionKo)} · ${workbench.blankIndex + 1} / ${config.blanks.length}</div>${archive ? mvpDetails('archive', `복원한 기록 ${workbench.completedBlankIds.length}개 다시 읽기`, archive) : ''}<article class="academicMvpSource academicClozeRecord"><h2>${item.kind === 'decision' ? '공방에 전달할 메모' : '현재 복원 중인 기록'}</h2>${item.contextZh ? `<p class="academicClozeContext" lang="zh-Hant">${escapeHtml(item.contextZh)}</p>` : ''}<p class="academicMvpPreview" lang="zh-Hant">${sentence}</p>${mvpFeedback(feedback)}${signHtml}${done ? '' : `<h3>${escapeHtml(item.questionKo || '앞뒤 관계를 잇는 말')}</h3><div class="${item.kind === 'decision' ? 'academicMvpDecisions' : 'academicMvpLinks'}">${(workbench.optionOrders[item.id] || item.options).map(option => mvpButton('select-connector', option, `<span lang="zh-Hant">${escapeHtml(option)}</span>`, selected === option)).join('')}</div>`}</article>`;
   }
 
   function renderRanWorkbench(config, workbench) {
@@ -1413,8 +1416,24 @@
     return `<button type="button" id="academicMvpConfirm" class="control academicConfirm" data-academic-action="${action}" ${enabled ? '' : 'disabled'}>${label}</button>`;
   }
 
+  function showFanerRanPrelude(stage, workbench) {
+    if (stage?.id !== 'academic-tower-turn-04-faner') return false;
+    if ((workbench?.index ?? workbench?.caseIndex ?? 0) !== 0) return false;
+    if (stageSession?.mode === 'replay') return false;
+    const progress = window.GameFlow?.progress?.();
+    return Boolean(
+      progress?.completedStages?.includes('academic-tower-turn-03a-ran-family') &&
+      !progress.completedStages.includes(stage.id)
+    );
+  }
+
   function renderWorkbench(config, workbench) {
-    if (isMvp()) return `${workbench.ranPrelude && workbench.caseIndex === 0 ? '<p class="academicMvpHint">소년: 이번에는 然이 없네요.<br>연구원: 그러니 글자 하나가 아니라 앞뒤 관계를 봐.</p>' : ''}${renderMvp(config, workbench)}`;
+    if (isMvp()) {
+      const prelude = showFanerRanPrelude(current(), workbench)
+        ? '<p class="academicMvpHint">소년: 이번에는 然이 없네요.<br>연구원: 그러니 글자 하나가 아니라 앞뒤 관계를 봐.</p>'
+        : '';
+      return `${prelude}${renderMvp(config, workbench)}`;
+    }
     if (config.kind === 'claim-revision') return renderClaimRevisionWorkbench(config, workbench);
     if (config.kind === 'expectation-sort') return renderExpectationWorkbench(config, workbench);
     if (config.kind === 'replacement-link') return renderReplacementWorkbench(config, workbench);
@@ -1639,10 +1658,6 @@
     if ((config.villageResearch || config.kind==='er-fieldwork') && workbench.phase === 'scene') {
       showVillageScene(config,workbench);
       return;
-    }
-    if (config.kind === 'replacement-link' && workbench.ranPrelude === undefined) {
-      const progress = window.GameFlow?.progress?.();
-      workbench.ranPrelude = stageSession.mode !== 'replay' && progress?.completedStages?.includes('academic-tower-turn-03a-ran-family') && !progress.completedStages.includes(stage.id);
     }
     if (config.kind === 'ran-observation' && !workbench.introVariant) {
       workbench.introVariant = window.GameFlow?.progress?.().completedMilestones?.includes('academic-tower-turn-foundation') ? 'late' : 'early';

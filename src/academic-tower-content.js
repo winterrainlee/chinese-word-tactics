@@ -62,8 +62,7 @@
         noteKo: '서류상의 추정을 확인하고 원인과 다음 단계를 정리하는 층.',
         plannedSlots: [
           { code: '3-1', titleKo: '첨가와 초점 정정', expressions: ['而且', '不是…而是'] },
-          { code: '3-2', titleKo: '범위 한정과 제한', expressions: ['而已', '只是', '不過'] },
-          { code: '3-3', titleKo: '원인·방법·진전', expressions: ['因而', '從而', '進而'] }
+          { code: '3-2', titleKo: '범위 한정과 제한', expressions: ['而已', '只是', '不過'] }
         ]
       },
       {
@@ -121,8 +120,8 @@
     ]
   };
 
-  const claim = (id, labelKo, feedbackKo) => ({ id, labelKo, feedbackKo });
-  const revision = (id, labelKo, feedbackKo, labelZh) => ({ id, labelKo, feedbackKo, labelZh });
+  const v03Opt = (id, textZh, feedbackKo = '') => ({ id, textZh, feedbackKo });
+  const v03Gloss = (word, pron, meaningKo, inferHintKo = '') => ({ word, pron, meaningKo, inferHintKo });
 
   STAGES.push({
     id: 'academic-tower-turn-01-que',
@@ -130,60 +129,118 @@
     subtitle: '수로 이용 검토',
     kicker: '학술탑 · 방향이 바뀌는 문장 01',
     grid: ['S'],
-    goal: '找出記錄沒有支持的判斷，再修正筆記。',
-    rule: '두 사실 중 하나를 버리지 말고, 사실에서 너무 빨리 내린 판단만 고쳐.',
+    goal: '找出句中轉折後的關鍵事實，保留前後兩端再作判斷。',
+    rule: '앞 사실을 지우지 말고, 문장 안에서 방향이 꺾인 뒤 내용까지 함께 읽어.',
     words: ['卻'],
     win: [],
     story: '수로가 짧다는 사실과 비 오는 날의 위험을 함께 남기고, 성급한 이용 판단만 고쳤다.',
     completionTitle: '✓ 두 사실을 살려 메모를 고침',
     completionAction: '이야기 계속',
     academicTower: {
-      schemaVersion: 3,
-      kind: 'claim-revision',
+      kind: 'reading-v03',
+      schemaVersion: 1,
       introStory: 'academic-tower-turn-intro',
-      cases: [
+      terms: ['卻', '而且'],
+      sign: 'que',
+      tasks: [
         {
-          id: 'practice', mode: 'guided', scope: 'sentence', connectorZh: '卻',
-          questionKo: '비 오는 날 이 수로를 이용할 때, 기록이 뒷받침하지 않는 메모는?',
-          draftKo: '검토 초안 · 짧으니 비 오는 날 이용하기 좋다.',
-          sources: [
-            { id: 'short', text: '這條水道比較短', labelKo: '수로가 더 짧다' },
-            { id: 'rain-danger', text: '雨天卻更危險。', labelKo: '비 오는 날에는 더 위험하다', connectorZh: '卻' }
-          ],
-          claims: [
-            claim('fact-short', '이 수로는 더 짧다.', '위험하다는 내용이 수로의 길이를 바꾸지는 않아.'),
-            claim('overreach-use', '짧으니 비 오는 날 이용하기 좋다.', '짧다는 사실에서 이용 판단으로 넘어간 부분을 찾았어.'),
-            claim('fact-danger', '비 오는 날에는 더 위험하다.', '위험은 기록에 직접 적혀 있어. 앞의 장점과 함께 살펴봐.'),
-            claim('supported-both', '이 수로는 더 짧지만, 비 오는 날에는 더 위험하다.', '두 사실을 그대로 합친 문장이야. 고칠 대상은 여기서 더 나아간 이용 판단이야.')
-          ],
-          repairTargetId: 'overreach-use',
-          revisions: [
-            revision('keep-both', '짧다는 장점은 있다. 우천 시 위험도 이용 판단에 반영한다.', ''),
-            revision('ignore-danger', '짧다는 장점은 있다. 우천 시 위험은 이용 판단에서 제외한다.', '길이의 장점만으로 비 오는 날의 위험을 빼면 안 돼.'),
-            revision('cancel-short', '우천 시 더 위험하다. 따라서 수로가 짧다는 기록을 취소한다.', '위험하다고 해서 짧다는 사실까지 틀린 것은 아니야.'),
-            revision('overcorrect-ban', '우천 시 더 위험하다. 따라서 비 오는 날에는 이 수로 이용을 전면 금지한다.', '기록은 위험도가 더 높다고 했을 뿐, 이용을 전면 금지하라고 하지는 않아.')
-          ],
-          correctRevisionId: 'keep-both',
-          successFeedbackKo: '짧다는 사실은 남겼고, 그 장점만으로 이용을 결정하는 판단을 고쳤어.',
-          connectionKo: '卻 뒤의 위험 기록이 “짧으니 이용하기 좋다”는 추론을 다시 검토하게 했다.'
+          id: 'f1-que-lab',
+          kind: 'contrast-lab',
+          title: '의미 흐름 표지판 · 卻 / 而且',
+          variants: [
+            {
+              id: 'que',
+              sign: 'que',
+              label: '卻',
+              pron: 'ㄑㄩㄝˋ',
+              meaning: '그런데, 하지만 (문장 안 역접)',
+              sentence: '這家位於巷尾的老麵攤不僅位置偏僻、店面也相當簡陋，每到傍晚卻總是吸引不少上班族特地繞路前來排隊。',
+              markers: ['卻'],
+              note: '앞의 사실(외지고 허름함)을 지우지 않은 채, 한 문장 안에서 예상과 어긋나는 흐름으로 꺾어 낸다.',
+              glosses: [
+                v03Gloss('偏僻', 'ㄆㄧㄢ ㄆㄧˋ', '외지다, 한적하다', '중심가에서 떨어진 위치'),
+                v03Gloss('簡陋', 'ㄐㄧㄢˇ ㄌㄡˋ', '허름하다, 소박하다', '가게 시설이 단출한 모습'),
+                v03Gloss('繞路', 'ㄖㄠˋ ㄌㄨˋ', '길을 돌아가다', '일부러(特地) 먼 길로 들름')
+              ]
+            },
+            {
+              id: 'erqie',
+              sign: 'erqie',
+              label: '而且',
+              pron: 'ㄦˊ ㄑㄧㄝˇ',
+              meaning: '게다가, 또한 (같은 방향 추가)',
+              sentence: '這家新開的社區圖書館距離車站步行只要五分鐘，而且週末傍晚也照常開放給民眾借閱圖書。',
+              markers: ['而且'],
+              note: '앞 흐름의 방향을 꺾지 않고, 같은 방향의 장점이나 조건을 하나 더 얹어 힘을 보탠다.',
+              glosses: [
+                v03Gloss('照常', 'ㄓㄠˋ ㄔㄤˊ', '평소대로, 변함없이', '주말에도 평소와 같이 문을 염'),
+                v03Gloss('借閱', 'ㄐㄧㄝˋ ㄩㄝˋ', '대출해 열람하다', '도서관에서 책을 빌려 읽음')
+              ]
+            }
+          ]
         },
         {
-          id: 'transfer', mode: 'transfer', scope: 'sentence', connectorZh: '卻',
-          questionKo: '새 기록의 두 사실을 모두 살린 메모는?',
-          draftKo: '새 기록 · 오래된 장치의 현재 상태를 정리하자.',
-          sources: [
-            { id: 'old', text: '這個裝置很舊', labelKo: '장치가 오래되었다' },
-            { id: 'working', text: '卻還能正常運作。', labelKo: '지금도 정상 작동한다', connectorZh: '卻' }
+          id: 'f1-que-forward',
+          kind: 'forward-clause',
+          sign: 'que',
+          flowTag: '앞 사실을 남긴 채 문장 안에서 방향 꺾기',
+          prefix: '這條通往工坊谷的舊水道比山坡外圍的新渠短了將近一半，一到連日陰雨的季節，石階卻',
+          markers: ['卻'],
+          question: '앞 문장에 자연스럽게 이어질 중국어 구절은?',
+          options: [
+            v03Opt('same-add', '不僅視野開闊，也省下不少往返搬運貨物的體力。', '그건 길이가 짧다는 장점을 같은 방향으로 보태는 내용이야. 문장 안에서 방향이 꺾이는 뒤 내용을 골라.'),
+            v03Opt('slippery-danger', '因苔蘚溼滑而格外危險，連熟悉路況的工匠都得放慢腳步。'),
+            v03Opt('cancel-short', '因此根本比不上外圍新渠短，早就沒人願意改道了。', '앞의 "짧다"는 사실 자체를 지워 버렸어. 앞 사실은 남긴 채 예상과 어긋나는 위험을 잇는 구절을 찾아.')
           ],
-          revisions: [
-            revision('cancel-old', '정상 작동하므로 오래되었다는 기록을 취소한다.', '현재의 작동 상태가 장치의 나이를 바꾸지는 않아.', '裝置運作正常，所以它並不舊。'),
-            revision('old-not-working', '오래되었으므로 현재 정상 작동한다는 기록을 취소한다.', '오래되었다는 이유로 확인된 작동 상태를 지우지는 마.', '裝置很舊，所以正常運作的記錄不可信。'),
-            revision('old-and-working', '장치는 오래되었다. 그래도 지금은 정상 작동한다.', '', '裝置很舊，目前仍能正常運作。'),
-            revision('skip-maintenance', '오래됐지만 정상 작동하므로 점검이나 수리는 필요 없다.', '현재 작동한다는 사실만으로 앞으로의 점검 필요성까지 판단할 수는 없어.', '裝置很舊，但運作正常，以後不必檢查。')
+          answer: 'slippery-danger',
+          result: '수로가 짧다는 사실은 그대로 남긴 채, 비 오는 날 이끼 때문에 미끄럽고 위험하다는 반전으로 자연스럽게 이어졌어.',
+          glosses: [
+            v03Gloss('外圍', 'ㄨㄞˋ ㄨㄟˊ', '바깥쪽, 외곽', '산비탈 바깥을 도는 새 수로 위치'),
+            v03Gloss('苔蘚', 'ㄊㄞˊ ㄒㄧㄢˇ', '이끼', '비 오는 날 돌계단을 미끄럽게 만드는 원인'),
+            v03Gloss('格外', 'ㄍㄜˊ ㄨㄞˋ', '유난히, 특히', '평소보다 한층 더 심한 정도')
+          ]
+        },
+        {
+          id: 'f1-que-scope',
+          kind: 'in-text-scope',
+          sign: 'que',
+          flowTag: '앞 사실 보존과 뒤쪽 반전 짚기',
+          question: '앞 사실에서 생길 법한 예상을 꺾고 뒤에서 새로 붙은 사실을 원문에서 눌러 보자.',
+          promptHint: '',
+          segments: [
+            { text: '這座共用的舊調節器' },
+            { id: 'q-old', text: '外殼滿是水垢，連銘牌上的刻痕也早已磨得模糊不清', role: 'fact', roleLabel: '앞 사실', feedbackKo: '이 부분은 겉모습이 낡고 닳았다는 앞 사실이야. 여기서 예상과 다르게 꺾여 나온 뒤 사실을 찾아봐.' },
+            { text: '，內部齒輪卻' },
+            { id: 'q-working', text: '至今依然咬合緊密，每次拉動水閘都能穩定分流', role: 'target', roleLabel: '꺾인 뒤 사실', feedbackKo: '' },
+            { text: '，' },
+            { id: 'q-note', text: '因此工坊谷的師傅仍固定在月初上油保養並記錄轉速', role: 'observed', roleLabel: '후속 관리', feedbackKo: '이 부분은 정상 작동을 바탕으로 이어지는 정기 관리 기록이야. 앞의 낡음과 맞서 방향이 꺾인 핵심 사실을 골라.' },
+            { text: '。' }
           ],
-          correctRevisionId: 'old-and-working',
-          successFeedbackKo: '오래되었다는 사실과 현재의 작동 상태를 함께 남겼어.',
-          connectionKo: '卻 뒤의 작동 기록이 “오래되면 작동하지 못한다”는 예상을 고치게 했다.'
+          answer: 'q-working',
+          result: '겉이 낡았다는 사실은 지우지 않으면서도, 내부 톱니가 여전히 안정적으로 맞물려 돌아간다는 핵심 반전을 정확히 짚었어.',
+          glosses: [
+            v03Gloss('水垢', 'ㄕㄨㄟˇ ㄍㄡˋ', '물때, 침전물', '오래된 수로 장치 겉면에 낀 자국'),
+            v03Gloss('咬合緊密', 'ㄧㄠˇ ㄏㄜˊ ㄐㄧㄣˇ ㄇㄧˋ', '톱니가 단단히 맞물리다', '내부 기계가 헐겁지 않고 정확히 돌아가는 상태'),
+            v03Gloss('分流', 'ㄈㄣ ㄌㄧㄡˊ', '물을 나누어 흘려보내다', '여러 공방으로 수량을 배분하는 기능')
+          ]
+        },
+        {
+          id: 'f1-que-reading',
+          kind: 'reading',
+          paragraph: '工坊谷南側的這條捷徑水道距離最短，平日挑水往返十分省力，雨天卻因坡度較陡、石面容易積泥而格外濕滑。去年剛進工坊的新徒弟只看了距離紀錄，便在審閱筆記裡寫道「此路較短，雨天也最適合通行」，結果差點在石階轉角滑倒。師傅看完後提醒他，短與危險兩件事同時成立，做判斷時不能只挑方便的那一半來讀。',
+          question: '원문의 내용과 맞는 판단은?',
+          options: [
+            v03Opt('ban-all', '這條水道既然在雨天容易濕滑，表示距離紀錄有誤，平日也不該通行。', '비가 올 때 미끄럽다고 해서 평소에 짧고 편하다는 사실까지 틀린 건 아니야.'),
+            v03Opt('keep-both', '這條水道平日固然短而省力，雨天卻較濕滑，審閱通行時須同時考量兩者。'),
+            v03Opt('always-best', '只要是距離最短的水道，不論晴天或雨天都同樣適合搬運通行。', '짧다는 앞 사실만 읽고 빗길의 위험을 짚은 뒷내용을 빠뜨렸어.')
+          ],
+          answer: 'keep-both',
+          result: '길이가 짧다는 사실과 빗길 위험을 함께 남기고, 한쪽만 보고 성급히 내린 통행 판단을 바로잡았어.',
+          glosses: [
+            v03Gloss('捷徑', 'ㄐㄧㄝˊ ㄐㄧㄥˋ', '지름길', '距離最短(가장 짧은 길)과 이어지는 표현'),
+            v03Gloss('積泥', 'ㄐㄧ ㄋㄧˊ', '진흙이 쌓이다', '비 오는 날 돌 표면에 흙이 고여 미끄러워지는 이유'),
+            v03Gloss('審閱筆記', 'ㄕㄣˇ ㄩㄝˋ ㄅㄧˇ ㄐㄧˋ', '검토 메모', '기록을 살펴본 뒤 적어 둔 판단 메모')
+          ]
         }
       ]
     },
@@ -201,56 +258,138 @@
     subtitle: '예상과 실제',
     kicker: '학술탑 · 방향이 바뀌는 문장 03',
     grid: ['S'],
-    goal: '比較預想和實際結果，把記錄放到正確的位置。',
-    rule: '결과의 좋고 나쁨이 아니라, 앞서 적은 예상과 실제 결과가 같은지 비교해.',
+    goal: '比較事前預計與實際結果，不以好壞誤判兩者關係。',
+    rule: '결과의 좋고 나쁨이 아니라, 앞서 세운 예상과 실제 결과가 맞았는지 어긋났는지 비교해.',
     words: ['果然', '竟然'],
     win: [],
     story: '좋은 결과와 나쁜 결과를 기준으로 삼지 않고, 예상과 실제의 일치 여부로 네 기록을 다시 분류했다.',
     completionTitle: '✓ 예상과 실제의 관계를 분류함',
     completionAction: '연구실로',
     academicTower: {
+      kind: 'reading-v03',
       schemaVersion: 1,
-      kind: 'expectation-sort',
-      relations: [
-        { id: 'matched', labelKo: '예상대로', labelZh: '果然', hintKo: '예상과 실제가 같다' },
-        { id: 'surprising', labelKo: '예상 밖', labelZh: '竟然', hintKo: '예상과 실제가 다르다' }
-      ],
-      cases: [
+      terms: ['果然', '竟然'],
+      sign: 'guoran',
+      tasks: [
         {
-          id: 'positive-matched', mode: 'guided', valence: 'positive', relation: 'matched', markerZh: '果然',
-          expectationZh: '水量增加了。預計：水車會轉得更快。',
-          expectationKo: '수량이 늘었다. 예상: 수차가 더 빨리 돌 것이다.',
-          resultZh: '水車轉得更快了。', resultKo: '수차가 더 빨리 돌았다.',
-          reviewZh: '水車果然轉得更快了。',
-          successFeedbackKo: '좋은 결과라서가 아니라, 더 빨라질 것이라는 예상과 실제가 맞았어.',
-          wrongFeedbackKo: '예상에도 더 빨라진다고 적혀 있어. 실제 결과와 같은지 다시 비교해 봐.'
+          id: 'f1-exp-lab',
+          kind: 'contrast-lab',
+          title: '의미 흐름 표지판 · 果然 / 竟然',
+          variants: [
+            {
+              id: 'guoran',
+              sign: 'guoran',
+              label: '果然',
+              pron: 'ㄍㄨㄛˇ ㄖㄢˊ',
+              meaning: '과연, 역시 (예상 적중)',
+              sentence: '氣象預報昨天就提醒山區午後會起濃霧，我們今天下午開車上山，半路果然遇上白茫茫一片、能見度極低。',
+              markers: ['果然'],
+              note: '결과가 좋다는 뜻이 아니다. 나쁜 상황이라도 앞서 세운 예상과 실제로 딱 맞아떨어지면 果然을 쓴다.',
+              glosses: [
+                v03Gloss('濃霧', 'ㄋㄨㄥˊ ㄨˋ', '짙은 안개', '오후 산간 지역에 끼는 자욱한 안개'),
+                v03Gloss('白茫茫', 'ㄅㄞˊ ㄇㄤˊ ㄇㄤˊ', '온통 희뿌연 모양', '안개로 앞이 하얗게 가려진 모습'),
+                v03Gloss('能見度', 'ㄋㄥˊ ㄐㄧㄢˋ ㄉㄨˋ', '가시거리, 시야 확보 거리', '운전할 때 앞을 볼 수 있는 거리')
+              ]
+            },
+            {
+              id: 'jingran',
+              sign: 'jingran',
+              label: '竟然',
+              pron: 'ㄐㄧㄥˋ ㄖㄢˊ',
+              meaning: '뜻밖에도 (예상 이탈)',
+              sentence: '大家原本以為這間偏遠小鎮的二手書店沒幾天就會歇業，沒想到半年過去，它竟然成了週末旅人最愛造訪的去處。',
+              markers: ['竟然'],
+              note: '결과가 나쁘다는 뜻이 아니다. 좋은 결과라도 앞서 세운 예상 궤도에서 크게 벗어나면 竟然을 쓴다.',
+              glosses: [
+                v03Gloss('歇業', 'ㄒㄧㄝ ㄧㄝˋ', '폐업하다, 문을 닫다', '장사를 그만둠'),
+                v03Gloss('去處', 'ㄑㄩˋ ㄔㄨˋ', '갈 만한 곳, 명소', '여행객들이 즐겨 찾는 장소')
+              ]
+            }
+          ]
         },
         {
-          id: 'negative-surprising', mode: 'guided', valence: 'negative', relation: 'surprising', markerZh: '竟然',
-          expectationZh: '齒輪修復了。預計：水車會重新轉動。',
-          expectationKo: '톱니를 수리했다. 예상: 수차가 다시 움직일 것이다.',
-          resultZh: '水車還是沒有轉動。', resultKo: '수차가 여전히 움직이지 않았다.',
-          reviewZh: '水車竟然還是沒有轉動。',
-          successFeedbackKo: '나쁜 결과라서가 아니라, 다시 움직일 것이라는 예상에서 벗어났어.',
-          wrongFeedbackKo: '예상은 다시 움직이는 것이었지만 실제로는 움직이지 않았어. 두 기록의 차이를 봐.'
+          id: 'f1-exp-forward-neg-match',
+          kind: 'forward-clause',
+          sign: 'guoran',
+          flowTag: '나쁜 결과라도 예상 적중',
+          prefix: '工匠上午巡查時就發現水車齒輪的裂痕比上週深了許多，擔心午後滿載運轉撐不住；到了傍晚，水車果然',
+          markers: ['果然'],
+          question: '앞 문장의 흐름에 자연스럽게 이어질 실제 결과는?',
+          options: [
+            v03Opt('neg-matched', '在滿載運轉不久後就發出異響，最後徹底停了下來。'),
+            v03Opt('pos-surprise', '不僅毫髮無傷，轉速還比剛裝好那年快上許多。', '균열이 깊어져 버티지 못하리라 걱정했던 예상과 정반대야. 예상과 실제가 맞아떨어지는 결과를 골라.'),
+            v03Opt('unrelated', '改由鎮上另一處新開的市集負責日常維護與記帳。', '앞에서 우려한 톱니 균열과 무관한 화제야. 걱정하던 예상이 그대로 적중한 결과를 찾아.')
+          ],
+          answer: 'neg-matched',
+          result: '멈추는 나쁜 결과라도, 앞서 우려한 예상과 그대로 맞아떨어졌기 때문에 자연스럽게 이어졌어.',
+          glosses: [
+            v03Gloss('滿載運轉', 'ㄇㄢˇ ㄗㄞˋ ㄩㄣˋ ㄓㄨㄢˇ', '최대 부하로 가동되다', '수차가 최대 힘으로 돌아가는 상태'),
+            v03Gloss('異響', 'ㄧˋ ㄒㄧㄤˇ', '이상한 소리', '고장 직전 기계에서 나는 비정상적인 소리'),
+            v03Gloss('毫髮無傷', 'ㄏㄠˊ ㄈㄚˇ ㄨˊ ㄕㄤ', '털끝 하나 다치지 않다', '전혀 손상이 없다는 뜻')
+          ]
         },
         {
-          id: 'negative-matched', mode: 'transfer', valence: 'negative', relation: 'matched', markerZh: '果然',
-          expectationZh: '齒輪的裂痕更深了。預計：水車會停下來。',
-          expectationKo: '톱니의 균열이 더 깊어졌다. 예상: 수차가 멈출 것이다.',
-          resultZh: '水車停了下來。', resultKo: '수차가 멈췄다.',
-          reviewZh: '水車果然停了下來。',
-          successFeedbackKo: '나쁜 결과여도 예상과 실제가 맞으면 果然이야.',
-          wrongFeedbackKo: '멈출 것이라는 예상과 실제로 멈춘 결과가 같아. 결과의 좋고 나쁨은 기준이 아니야.'
+          id: 'f1-exp-forward-pos-surprise',
+          kind: 'forward-clause',
+          sign: 'jingran',
+          flowTag: '좋은 결과라도 예상 이탈',
+          prefix: '上游舊水道的石壁還沒排期修繕，研究員原先判斷這個月的水量絕不可能回升；沒想到今早實測時，水量竟然',
+          markers: ['竟然'],
+          question: '앞 문장의 흐름에 자연스럽게 이어질 실제 결과는?',
+          options: [
+            v03Opt('still-low', '照著原先的推算持續偏低，跟上個月的數據幾乎完全相同。', '예상대로 낮았다면 예상에서 벗어난 상황이 아니야. 기존 판단을 깬 뜻밖의 결과를 골라.'),
+            v03Opt('pos-surprising', '悄悄恢復了平日的穩定標準，連下游幾座水車都順利轉了起來。'),
+            v03Opt('never-checked', '因為沒人記得帶水尺出門，只好改天再重新測量一次。', '측정을 못 한 사정일 뿐, 수량에 대한 기존 예상을 벗어난 실제 결과가 아니야.')
+          ],
+          answer: 'pos-surprising',
+          result: '수량이 회복된 좋은 결과여도 "회복되지 않으리라"는 기존 예상에서 벗어났기 때문에 뜻밖의 흐름으로 이어졌어.',
+          glosses: [
+            v03Gloss('排期', 'ㄆㄞˊ ㄑㄧˊ', '작업 일정을 배정하다', '보수 날짜를 잡음'),
+            v03Gloss('回升', 'ㄏㄨㄟˊ ㄕㄥ', '다시 올라가다, 회복되다', '줄었던 수량이 다시 늘어남'),
+            v03Gloss('實測', 'ㄕˊ ㄘㄜˋ', '직접 측정하다', '현장에서 실제로 수치를 잼')
+          ]
         },
         {
-          id: 'positive-surprising', mode: 'transfer', valence: 'positive', relation: 'surprising', markerZh: '竟然',
-          expectationZh: '舊水道還沒有修復。預計：水量不會恢復正常。',
-          expectationKo: '옛 수로는 아직 수리되지 않았다. 예상: 수량이 정상으로 돌아오지 않을 것이다.',
-          resultZh: '水量恢復正常了。', resultKo: '수량이 정상으로 돌아왔다.',
-          reviewZh: '水量竟然恢復正常了。',
-          successFeedbackKo: '좋은 결과여도 예상에서 벗어나면 竟然이야.',
-          wrongFeedbackKo: '예상은 정상으로 돌아오지 않는 것이었지만 실제 수량은 회복됐어. 방향이 달라.'
+          id: 'f1-exp-scope',
+          kind: 'in-text-scope',
+          sign: 'jingran',
+          flowTag: '예상 궤도에서 벗어난 실제 결과 짚기',
+          question: '앞에서 세운 예상 궤도에서 벗어나 실제로 확인된 결과를 원문에서 눌러 보자.',
+          promptHint: '',
+          segments: [
+            { text: '上週修好水車齒輪後，工坊上下原本以為' },
+            { id: 'e-exp', text: '只要一拉開上游水閘，水車就會立刻恢復原先的轉速', role: 'premise', roleLabel: '사전 예상', feedbackKo: '이 부분은 수리 뒤에 품었던 "사전 예상"이야. 그 예상에서 벗어나 실제로 확인된 결과를 찾아봐.' },
+            { text: '，沒想到試轉了半個時辰，' },
+            { id: 'e-actual', text: '水輪竟然依舊卡在原處紋絲不動，只有水流白白從側槽溢了出去', role: 'target', roleLabel: '예상 밖 실제', feedbackKo: '' },
+            { text: '，' },
+            { id: 'e-action', text: '師傅只好暫時放回木栓，把這份異常紀錄送往學術塔對照', role: 'observed', roleLabel: '후속 조치', feedbackKo: '이건 이상을 확인한 뒤 취한 후속 조치야. 예상과 어긋난 실제 결과를 원문에서 눌러 봐.' },
+            { text: '。' }
+          ],
+          answer: 'e-actual',
+          result: '수리했으니 곧장 돌 것이라는 예상과, 실제로는 꼼짝도 않고 물만 넘쳤다는 예상 밖 결과를 정확히 갈라냈어.',
+          glosses: [
+            v03Gloss('半個時辰', 'ㄅㄢˋ ㄍㄜ˙ ㄕˊ ㄔㄣˊ', '약 한 시간', '옛 시간 단위인 1시진(2시간)의 절반'),
+            v03Gloss('紋絲不動', 'ㄨㄣˊ ㄙ ㄅㄨˊ ㄉㄨㄥˋ', '조금도 움직이지 않다', '수차가 꽉 막혀 꼼짝도 하지 않는 상태'),
+            v03Gloss('溢了出去', 'ㄧˋ ㄌㄜ˙ ㄔㄨ ㄑㄩˋ', '넘쳐 흘러나갔다', '수차가 돌지 못해 물이 옆으로 넘친 모습')
+          ]
+        },
+        {
+          id: 'f1-exp-reading',
+          kind: 'reading',
+          paragraph: '這個月工坊連續記下兩回水車測試。第一回測試前，師傅見主軸已有些微鬆動，便預先記下「加壓後恐怕會停轉」；開閘後不到一刻鐘，水車果然發出悶響停了下來。第二回測試時，舊水道尚未清淤，眾人本以為水流絕無可能達標，結果那座水車竟然平穩運轉了整整半日。研究員合上本子說，看這兩個詞別光憑結果是好是壞，得先對照前面原本怎麼預計。',
+          question: '원문의 두 기록을 바르게 정리한 문장은?',
+          options: [
+            v03Opt('valence-wrong', '第一回停轉是壞消息，第二回運轉是好消息，因此兩回分別代表「壞結果」與「好結果」。', '결과의 좋고 나쁨으로만 나눴어. 원문은 두 기록 모두 앞선 예상과 맞았는지 어긋났는지가 기준이라고 강조해.'),
+            v03Opt('expectation-match', '第一回雖是停轉卻符合事前擔憂；第二回雖是平穩運轉，卻超出原本以為無法達標的預計。'),
+            v03Opt('both-expected', '兩回測試的實際結果都跟工坊事先寫下的預計完全一致，沒有任何意外。', '두 번째 시험은 기준에 못 미치리라는 예상을 깨고 반나절이나 안정적으로 돌아갔어.')
+          ],
+          answer: 'expectation-match',
+          result: '긍·부정과 무관하게 "예상 적중(나쁜 결과) vs 예상 이탈(좋은 결과)"의 기준을 표지판 없이 깔끔히 읽어 냈어.',
+          glosses: [
+            v03Gloss('悶響', 'ㄇㄣˋ ㄒㄧㄤˇ', '둔탁하고 묵직한 소리', '기계가 멈추기 직전에 난 무거운 소리'),
+            v03Gloss('清淤', 'ㄑㄧㄥ ㄩ', '퇴적물을 치우다, 준설하다', '수로 바닥에 쌓인 진흙을 걷어내는 작업'),
+            v03Gloss('達標', 'ㄉㄚˊ ㄅㄧㄠ', '기준에 도달하다', '정해진 표준 수량에 미침')
+          ]
         }
       ]
     },
@@ -272,63 +411,118 @@
     subtitle: '장치 복구 검토',
     kicker: '학술탑 · 방향이 바뀌는 문장 02',
     grid: ['S'],
-    goal: '讀完兩份記錄，修正證據不足的報告。',
-    rule: '부분적인 결과와 장치 전체의 상태를 구별해 복구 보고를 고쳐.',
+    goal: '讀完兩份記錄，辨清局部改善與整體判斷的界線。',
+    rule: '앞 기록의 성과를 지우지 말고, 뒤 기록으로 판단 범위를 어디까지 제한해야 하는지 읽어.',
     words: ['然而'],
     win: [],
     story: '수량이 늘어난 부분 성과와 아직 정상은 아닌 장치 상태를 함께 남겨 복구 보고를 고쳤다.',
     completionTitle: '✓ 두 기록을 살려 보고를 고침',
     completionAction: '연구실로',
     academicTower: {
-      schemaVersion: 3,
-      kind: 'claim-revision',
-      cases: [
+      kind: 'reading-v03',
+      schemaVersion: 1,
+      terms: ['卻', '然而'],
+      sign: 'raner',
+      tasks: [
         {
-          id: 'practice', mode: 'guided', scope: 'records', connectorZh: '然而',
-          questionKo: '두 기록을 함께 읽으면, 복구 보고의 어느 주장을 고쳐야 할까?',
-          draftKo: '복구 초안 · 수량이 늘었으니 장치 전체도 정상으로 돌아왔다.',
-          draftParts: [
-            { claimId: 'fact-increased', text: '수로를 수리한 뒤 수량이 늘었다.' },
-            { claimId: 'overreach-restored', text: '그러므로 장치 전체도 정상으로 돌아왔다.' }
-          ],
-          sources: [
-            { id: 'water-increased', text: '修復舊水道後，水量增加了。', labelKo: '수로 수리 뒤 수량이 늘었다' },
-            { id: 'device-not-restored', text: '然而，這個裝置還沒有恢復正常。', labelKo: '장치는 아직 정상으로 돌아오지 않았다', connectorZh: '然而' }
-          ],
-          claims: [
-            claim('fact-increased', '수로를 수리한 뒤 수량이 늘었다.', '장치에 이상이 남아도 수량 증가 기록은 사라지지 않아.'),
-            claim('fact-not-restored', '장치는 아직 정상으로 돌아오지 않았다.', '수량이 늘었다는 사실만으로 점검 결과를 취소할 수 없어.'),
-            claim('overreach-restored', '수량이 늘었으니 장치 전체도 정상으로 돌아왔다.', '수량의 변화로 장치 전체를 판단한 부분을 찾았어.'),
-            claim('supported-both', '수량은 늘었지만, 장치 전체는 아직 정상으로 돌아오지 않았다.', '두 기록을 그대로 합친 판단이야. 고칠 곳은 부분 개선을 전체 회복으로 넓힌 주장이야.')
-          ],
-          repairTargetId: 'overreach-restored',
-          revisions: [
-            revision('cancel-improvement', '장치는 아직 정상 아님. 따라서 수량 증가 기록도 취소한다.', '전체가 정상은 아니어도 일부 개선은 있을 수 있어.'),
-            revision('keep-both', '수량은 늘었다. 장치 전체는 아직 정상으로 돌아오지 않았다.', ''),
-            revision('restore-all', '수량은 늘었다. 따라서 장치 전체도 정상으로 처리한다.', '수량의 개선과 장치 전체의 정상 여부는 같은 판단이 아니야.'),
-            revision('predict-decline', '장치는 아직 정상이 아니다. 따라서 늘어난 수량도 곧 다시 줄 것이다.', '현재 기록만으로 앞으로 수량이 다시 줄 것이라고 예측할 수는 없어.')
-          ],
-          correctRevisionId: 'keep-both',
-          successFeedbackKo: '수량의 개선은 남기고, 장치 전체가 정상이라는 판단을 고쳤어.',
-          connectionKo: '然而 뒤의 점검 기록이 “부분 개선이면 전체도 정상”이라는 추론을 제한했다.'
+          id: 'f1-raner-lab',
+          kind: 'contrast-lab',
+          title: '의미 흐름 표지판 · 卻 / 然而',
+          variants: [
+            {
+              id: 'que',
+              sign: 'que',
+              label: '卻',
+              pron: 'ㄑㄩㄝˋ',
+              meaning: '그런데 (한 문장 안에서 꺾임)',
+              sentence: '這間巷弄裡的修錶鋪已經營業超過四十年，店內陳設雖然老舊，老師傅修起精密機芯卻依然手勢沉穩。',
+              markers: ['卻'],
+              note: '한 문장의 주어·술어 흐름 안에서 곧바로 기대를 꺾는다. 문장 맨 앞을 끊고 새 문장을 열지는 않는다.',
+              glosses: [
+                v03Gloss('陳設', 'ㄔㄣˊ ㄕㄜˋ', '진열, 가게 안 배치', '가게 내부의 가구와 꾸밈'),
+                v03Gloss('精密機芯', 'ㄐㄧㄥ ㄇㄧˋ ㄐㄧ ㄒㄧㄣ', '정밀 시계 무브먼트(내부 부품)', '시계 안의 정교한 기계 장치'),
+                v03Gloss('沉穩', 'ㄔㄣˊ ㄨㄣˇ', '침착하고 안정적이다', '오랜 경력의 장인이 다루는 안정된 손놀림')
+              ]
+            },
+            {
+              id: 'raner',
+              sign: 'raner',
+              label: '然而',
+              pron: 'ㄖㄢˊ ㄦˊ',
+              meaning: '그러나, 그렇지만 (기록·문장 전환)',
+              sentence: '這條捷運支線通車後，平日尖峰時段的通勤時間大幅縮短了。然而，夜間末班車班距過長的問題至今仍未改善。',
+              markers: ['然而'],
+              note: '앞 문장의 성과를 그대로 인정해 세워 둔 뒤, 경계선 너머 새 문장에서 남은 한계로 시선을 전환한다.',
+              glosses: [
+                v03Gloss('支線', 'ㄓ ㄒㄧㄢˋ', '지선, 보조 노선', '본선에서 갈라져 나온 노선'),
+                v03Gloss('通勤', 'ㄊㄨㄥ ㄑㄧㄣˊ', '통근하다', '출퇴근 이동'),
+                v03Gloss('班距', 'ㄅㄢ ㄐㄩˋ', '배차 간격', '대만 교통 안내에서 자주 쓰이는 표현')
+              ]
+            }
+          ]
         },
         {
-          id: 'transfer', mode: 'transfer', scope: 'records', connectorZh: '然而',
-          questionKo: '새 기록 두 장을 함께 반영한 메모는?',
-          draftKo: '새 기록 · 미수리 상태와 현재 수량을 함께 정리하자.',
-          sources: [
-            { id: 'not-repaired', text: '舊水道還沒有修復。工匠先看了水量，再調整裝置。', labelKo: '옛 수로는 아직 수리되지 않았다. 장인은 수량을 살피고 장치를 조정했다' },
-            { id: 'water-restored', text: '然而，調整裝置以後，水量已經恢復正常。', labelKo: '장치 조정 뒤 수량은 정상으로 돌아왔다', connectorZh: '然而' }
+          id: 'f1-raner-forward',
+          kind: 'forward-clause',
+          sign: 'raner',
+          flowTag: '앞 기록 인정 뒤 한계로 전환',
+          prefix: '工坊修補完北段舊水道的裂縫後，流進水車槽的水量確實比上個月充沛許多。然而，',
+          markers: ['然而'],
+          question: '앞 기록 뒤에 자연스럽게 이어질 후속 점검 내용은?',
+          options: [
+            v03Opt('all-fixed', '這正好證明水車的所有零件都已經徹底恢復正常，不必再檢修。', '부분 성과(수량 증가)를 장치 전체의 완전 복구로 넓혀 버렸어. 앞 성과를 인정하되 남은 한계를 짚는 뒤 기록이 필요해.'),
+            v03Opt('still-off', '調節器主軸的轉速依然忽快忽慢，整體運作尚未恢復正常。'),
+            v03Opt('same-good', '而且附近幾間工坊的蓄水槽也跟著在半日內順利注滿。', '앞 성과에 좋은 결과를 더 보태는 흐름이야. 경계선 너머로 판단 방향을 전환하는 내용을 골라.')
           ],
-          revisions: [
-            revision('assume-repaired', '수량이 정상이므로 옛 수로도 수리 완료로 처리한다.', '수량 회복이 옛 수로의 수리 완료를 뜻하지는 않아.', '水量正常，表示舊水道也已修復。'),
-            revision('keep-both', '옛 수로는 아직 미수리 상태다. 장치 조정 뒤 수량은 정상이다.', '', '舊水道尚未修復，調整裝置後水量已正常。'),
-            revision('deny-water', '옛 수로가 미수리 상태이므로 수량 회복 기록을 취소한다.', '옛 수로 상태만으로 장치 조정 뒤의 수량을 부정할 수 없어.', '水道未修復，水量恢復的記錄一定有錯。'),
-            revision('skip-repair', '수량이 정상으로 돌아왔으므로 옛 수로는 더 수리할 필요가 없다.', '현재 수량만으로 미수리 수로의 정비 필요성까지 판단할 수는 없어.', '水量正常，以後不必修復舊水道。')
+          answer: 'still-off',
+          result: '수량이 늘어난 부분 성과는 그대로 둔 채, 조절기 회전이 여전히 불안정하다는 후속 기록으로 전체 결론을 제한했어.',
+          glosses: [
+            v03Gloss('充沛', 'ㄔㄨㄥ ㄆㄟˋ', '충분하다, 풍부하다', '물의 양이 넉넉하게 차오른 상태'),
+            v03Gloss('主軸', 'ㄓㄨˇ ㄓㄡˊ', '주축, 중심 축', '회전 장치의 중심이 되는 축'),
+            v03Gloss('忽快忽慢', 'ㄏㄨ ㄎㄨㄞˋ ㄏㄨ ㄇㄢˋ', '빨라졌다 느려졌다 하다', '일정하지 않고 흔들리는 회전 속도')
+          ]
+        },
+        {
+          id: 'f1-raner-scope',
+          kind: 'in-text-scope',
+          sign: 'raner',
+          flowTag: '경계선 너머로 판단을 제한하는 기록 짚기',
+          question: '앞 기록만 보고 성급히 결론 내리지 못하게 판단 범위를 제한하는 기록을 원문에서 눌러 보자.',
+          promptHint: '',
+          segments: [
+            { id: 'r-old-pipe', text: '舊水道東側的引水石槽尚未完成修補，這份報修單上週才剛送交工坊', role: 'fact', roleLabel: '앞 기록 (미수리)', feedbackKo: '이 부분은 옛 수로 동쪽이 아직 수리 전이라는 첫 기록이야. 뒤에서 판단을 제한하며 전환하는 기록을 찾아봐.' },
+            { text: '。然而，' },
+            { id: 'r-adjusted', text: '工匠先依據現場水壓微調了分流閘門，目前下游水車槽的水量已經恢復穩定', role: 'target', roleLabel: '전환 기록', feedbackKo: '' },
+            { text: '；' },
+            { id: 'r-keep-watch', text: '工坊仍打算待月底物料送達後，再排程徹底補砌東側石槽', role: 'observed', roleLabel: '후속 계획', feedbackKo: '이건 앞으로 자재가 오면 수리하겠다는 후속 계획이야. 앞 기록과 맞서 현재 수량 판단을 바꾸게 한 기록을 골라.' },
+            { text: '。' }
           ],
-          correctRevisionId: 'keep-both',
-          successFeedbackKo: '미수리 상태와 수량 회복을 함께 남겼어. 앞 기록만으로 뒤 결과를 지우지 않았어.',
-          connectionKo: '然而 뒤의 수량 기록이 “미수리면 수량도 정상일 수 없다”는 예상을 고치게 했다.'
+          answer: 'r-adjusted',
+          result: '옛 수로가 아직 미수리라는 기록은 지우지 않으면서도, 수문 미세 조정으로 현재 수량이 안정됐다는 전환 기록을 정확히 짚었어.',
+          glosses: [
+            v03Gloss('報修單', 'ㄅㄠˋ ㄒㄧㄡ ㄉㄢ', '수리 요청서', '고장이나 파손을 접수하는 문서'),
+            v03Gloss('微調', 'ㄨㄟˊ ㄊㄧㄠˊ', '미세 조정하다', '수압에 맞춰 조금씩 조절함'),
+            v03Gloss('排程', 'ㄆㄞˊ ㄔㄥˊ', '일정을 잡다', '자재 도착 뒤 작업 순서를 배치함')
+          ]
+        },
+        {
+          id: 'f1-raner-reading',
+          kind: 'reading',
+          paragraph: '上個月工坊清理了舊水道的淤泥並修補了破損的木槽，引進來的水量很快比原先增加了三成。單看入口水尺的數字，大家一度以為整套引水裝置已經完全復原。然而，連日試轉的紀錄顯示，只要同時開啟兩間工坊的分支水門，主軸轉速就會明顯掉下來，顯示內部的老舊齒輪仍承受不住高負荷。整理報告時若只抄錄前半段的水量數據，就會把局部改善誤寫成全面正常。',
+          question: '이 보고를 정리할 때 가장 알맞은 요약은?',
+          options: [
+            v03Opt('all-ok', '修補木槽使水量增加了三成，可見整套引水裝置已經全面恢復正常。', '앞 기록의 수량 증가만 보고, 동시 개방 시 회전이 떨어지는 뒤 점검 기록을 빼먹었어.'),
+            v03Opt('cancel-water', '因為主軸轉速在高負荷時會下降，先前水量增加三成的測量紀錄應予作廢。', '장치에 한계가 남았다고 해서 수량이 늘어난 사실 자체를 폐기할 수는 없어.'),
+            v03Opt('balanced-report', '清理與修補確實讓水量明顯增加，但高負荷下轉速仍會下降，裝置尚未全面復原。')
+          ],
+          answer: 'balanced-report',
+          result: '수량 증가라는 부분 개선과 고부하 시 회전 저하라는 한계를 모두 남겨, 과장 없는 복구 보고를 읽어 냈어.',
+          glosses: [
+            v03Gloss('水尺', 'ㄕㄨㄟˇ ㄔˇ', '수위 자, 수량 눈금자', '물의 높이와 양을 재는 눈금'),
+            v03Gloss('復原', 'ㄈㄨˋ ㄩㄢˊ', '원상태로 회복되다', '고장이나 손상에서 완전히 되돌아옴'),
+            v03Gloss('高負荷', 'ㄍㄠ ㄈㄨˋ ㄏㄜˊ', '높은 부하, 과중한 부담', '두 공방 수문을 동시에 열어 장치에 걸리는 큰 힘'),
+            v03Gloss('局部', 'ㄐㄩˊ ㄅㄨˋ', '부분적인, 국부적인', '전체(全面)와 대비되는 일부 범위')
+          ]
         }
       ]
     },
@@ -348,58 +542,152 @@
     subtitle: '예상 대신 생긴 결과',
     kicker: '학술탑 · 방향이 바뀌는 문장 04',
     grid: ['S'],
-    goal: '找出沒有發生的預想和實際結果，再把它們連起來。',
-    rule: '단순히 놀라운 결과를 찾는 데서 멈추지 말고, 생기지 않은 예상과 그 자리를 대신한 실제 결과를 함께 남겨.',
+    goal: '看清未發生的期待與反方向出現的替代結果。',
+    rule: '단순한 놀람이나 대조를 넘어, 기대한 방향 대신 정반대 결과가 되튀어 나타난 역전을 읽어.',
     words: ['反而'],
     win: [],
     story: '생기지 않은 예상과 그 대신 생긴 실제 결과를 함께 남겨 두 기록을 고쳤다.',
     completionTitle: '✓ 예상과 대체 결과를 연결함',
     completionAction: '이야기 계속',
     academicTower: {
-      schemaVersion: 2,
-      kind: 'replacement-link',
-      correctLinkId: 'faner',
-      linkOptions: [
-        { id: 'que', labelZh: '卻', feedbackKo: '대조하는 문장으로는 가능해. 이번 기록에서는 대조에 더해, 기대한 효과 대신 생긴 결과를 강조하려고 해.' },
-        { id: 'raner', labelZh: '然而', feedbackKo: '앞뒤를 전환하는 문장으로는 가능해. 이번에는 기대한 효과 대신 생긴 결과를 강조해 남겨 보자.' },
-        { id: 'jingran', labelZh: '竟然', feedbackKo: '실제 결과가 뜻밖이라는 평가는 붙였어. 이제 생기지 않은 예상과 그 대신 나타난 결과를 직접 이어야 해.' },
-        { id: 'faner', labelZh: '反而', feedbackKo: '' }
-      ],
-      cases: [
+      kind: 'reading-v03',
+      schemaVersion: 1,
+      terms: ['竟然', '反而', '卻'],
+      sign: 'faner',
+      tasks: [
         {
-          id: 'water-increased', mode: 'guided',
-          expectationZh: '水量增加了。預計：水車會轉得更快。',
-          actualZh: '水車停了下來。',
-          absentResultId: 'faster', actualResultId: 'stopped',
-          completedZh: '水量增加以後，水車沒有轉得更快，反而停了下來。',
-          cards: [
-            { id: 'faster', sourceZh: '轉得更快', textZh: '轉得更快', absentFeedbackKo: '', actualFeedbackKo: '이것은 기록에 적힌 예상이야. 실제로 생긴 결과를 골라.' },
-            { id: 'stopped', sourceZh: '停了下來', textZh: '停了下來', absentFeedbackKo: '이것은 실제로 생긴 결과야. 생기지 않은 예상을 골라.', actualFeedbackKo: '' },
-            { id: 'more-water', sourceZh: '水量增加', textZh: '水量增加', absentFeedbackKo: '이것은 예상 결과가 아니라 먼저 확인된 조건이야.', actualFeedbackKo: '이것은 뒤에 생긴 결과가 아니라 먼저 확인된 조건이야.' },
-            { id: 'destroyed', textZh: '裝置完全損壞', absentFeedbackKo: '기록에 없던 결과야. 적힌 예상 가운데 생기지 않은 것을 찾아.', actualFeedbackKo: '기록은 멈췄다고만 했어. 완전히 망가졌다고 넓히지 마.' }
-          ],
-          successFeedbackKo: '더 빨라질 것이라는 예상은 생기지 않았고, 그 대신 멈추는 결과가 나타났어.'
+          id: 'f1-faner-lab',
+          kind: 'contrast-lab',
+          title: '의미 흐름 표지판 · 竟然 / 反而 / 卻',
+          variants: [
+            {
+              id: 'jingran',
+              sign: 'jingran',
+              label: '竟然',
+              pron: 'ㄐㄧㄥˋ ㄖㄢˊ',
+              meaning: '뜻밖에도 (예상 이탈 놀람)',
+              sentence: '這間老茶行平時連熟客都很少推門進來，今天這場新茶試喝會竟然坐滿了從外縣市特地趕來的年輕人。',
+              markers: ['竟然'],
+              note: '예상 궤도에서 벗어난 결과 자체에 놀라움의 느낌표를 찍는다. 앞 행동이 정반대 효과를 불렀다는 역전이 꼭 필요하진 않다.',
+              glosses: [
+                v03Gloss('試喝會', 'ㄕˋ ㄏㄜ ㄏㄨㄟˋ', '시음회', '새 차를 맛보는 행사'),
+                v03Gloss('外縣市', 'ㄨㄞˋ ㄒㄧㄢˋ ㄕˋ', '다른 현·시, 타지역', '대만 일상에서 다른 지방을 가리키는 말')
+              ]
+            },
+            {
+              id: 'faner',
+              sign: 'faner',
+              label: '反而',
+              pron: 'ㄈㄢˇ ㄦˊ',
+              meaning: '오히려 (기대 방향의 정반대 역전)',
+              sentence: '他原本想熬夜多背幾頁單字來衝高分數，沒想到隔天精神不濟，考試成績沒有進步，反而比平時退步了不少。',
+              markers: ['沒有', '反而'],
+              note: '기대한 방향(성적 향상)으로 가지 못하고, 그 행동 때문에 정반대 결과(성적 하락)로 되튀어 대체되는 역전을 강조한다.',
+              glosses: [
+                v03Gloss('熬夜', 'ㄠˊ ㄧㄝˋ', '밤을 새우다', '잠을 안 자고 공부함'),
+                v03Gloss('精神不濟', 'ㄐㄧㄥ ㄕㄣˊ ㄅㄨˊ ㄐㄧˋ', '기력이 떨어지다, 집중력이 흐려지다', '밤샘 뒤 피로로 컨디션이 나쁜 상태'),
+                v03Gloss('退步', 'ㄊㄨㄟˋ ㄅㄨˋ', '뒤처지다, 떨어지다', '進步(향상)와 정반대 방향의 결과')
+              ]
+            },
+            {
+              id: 'que',
+              sign: 'que',
+              label: '卻',
+              pron: 'ㄑㄩㄝˋ',
+              meaning: '그런데 (사실 간 문장 내 대조)',
+              sentence: '這家手工麵包店開在捷運站出口旁、人潮一向眾多，店裡卻只保留了四張木桌，其餘空間全拿來擺放發酵箱。',
+              markers: ['卻'],
+              note: '기대한 효과가 거꾸로 뒤집혔다기보다, 앞의 사실(유동 인구가 많음)과 어긋나는 뒤 사실(좌석이 적음)을 차분히 대조한다.',
+              glosses: [
+                v03Gloss('人潮', 'ㄖㄣˊ ㄔㄠˊ', '인파, 오가는 사람 물결', '역 출구 앞의 붐비는 사람들'),
+                v03Gloss('發酵箱', 'ㄈㄚ ㄐㄧㄠˋ ㄒㄧㄤ', '발효기, 반죽 숙성고', '빵 반죽을 부풀리는 장비')
+              ]
+            }
+          ]
         },
         {
-          id: 'water-decreased', mode: 'infer-expectation',
-          inferenceZh:'水量減少以後，水車反而恢復了正常。',
-          inferenceKo:'물을 줄인 뒤 수차는 오히려 정상으로 돌아왔다.',
-          expectationOptions:[
-            {id:'stop',text:'물을 줄이면 수차가 멈출 것이다',feedback:''},
-            {id:'normal',text:'물을 줄이면 수차가 정상으로 돌아올 것이다',feedback:'그렇게 예상했다면 실제 결과가 예상대로 나온 셈이야. 反而가 나타내는 어긋남을 다시 읽어 봐.'},
-            {id:'unknown',text:'수차가 어떻게 될지 아무 예상도 없었다',feedback:'反而는 실제 결과가 앞서 생각한 방향과 어긋남을 나타내. 정상으로 돌아온 결과와 대비되는 예상을 찾아봐.'}
+          id: 'f1-faner-forward-increase',
+          kind: 'forward-clause',
+          sign: 'faner',
+          flowTag: '가속 기대 대신 멈춤으로 역전',
+          prefix: '工匠為了趕在傍晚前磨完穀物，特地把進水閘門多拉高了兩格；不料水量增加以後，水車沒有轉得更快，反而',
+          markers: ['沒有', '反而'],
+          question: '기대한 방향과 맞서 자연스럽게 이어질 중국어 구절은?',
+          options: [
+            v03Opt('faster', '在短短半個時辰內就提早完成了原本排定的全部工作。', '그건 물을 늘리며 기대했던 방향 그대로야. 기대한 효과 대신 정반대로 되튄 결과를 골라.'),
+            v03Opt('stopped', '因水壓過大導致齒輪卡死，整座水車當場停了下來。'),
+            v03Opt('same-speed', '照著原本不快不慢的節奏，一路平穩轉到天黑才收工。', '그냥 평소와 같은 상태가 이어졌을 뿐, 기대 방향과 정반대로 뒤집힌 역전이 아니야.')
           ],
-          expectationZh: '水量減少了。預計：水車會停下來。',
-          actualZh: '水車恢復了正常。',
-          absentResultId: 'stop', actualResultId: 'normal',
-          completedZh: '水量減少以後，水車沒有停下來，反而恢復了正常。',
-          cards: [
-            { id: 'stop', sourceZh: '停下來', textZh: '停下來', absentFeedbackKo: '', actualFeedbackKo: '이것은 기록에 적힌 예상이야. 실제 결과는 다른 곳에 있어.' },
-            { id: 'normal', sourceZh: '恢復了正常', textZh: '恢復正常', absentFeedbackKo: '이것은 실제로 생긴 결과야. 생기지 않은 예상을 먼저 찾아.', actualFeedbackKo: '' },
-            { id: 'less-water', sourceZh: '水量減少', textZh: '水量減少', absentFeedbackKo: '이것은 예상 결과가 아니라 먼저 확인된 조건이야.', actualFeedbackKo: '이것은 뒤에 생긴 결과가 아니라 먼저 확인된 조건이야.' },
-            { id: 'all-repaired', textZh: '所有水道都修復', absentFeedbackKo: '기록에 없던 결과야. 적힌 예상 가운데 생기지 않은 것을 찾아.', actualFeedbackKo: '수차가 정상으로 돌아왔다고 모든 수로가 수리된 것은 아니야.' }
+          answer: 'stopped',
+          result: '더 빨라질 것이라는 기대가 이뤄지지 않고, 수압 과다로 아예 멈춰 버린 정반대 역전을 정확히 이어 붙였어.',
+          glosses: [
+            v03Gloss('磨完穀物', 'ㄇㄛˊ ㄨㄢˊ ㄍㄨˇ ㄨˋ', '곡식을 다 빻다', '수차 동력으로 제분 작업을 마침'),
+            v03Gloss('水壓過大', 'ㄕㄨㄟˇ ㄧㄚ ㄍㄨㄛˋ ㄉㄚˋ', '수압이 지나치게 세다', '수문을 두 칸 더 올려 생긴 원인'),
+            v03Gloss('卡死', 'ㄎㄚˇ ㄙˇ', '꽉 끼어 멈추다', '톱니가 물려 돌아가지 않는 상태')
+          ]
+        },
+        {
+          id: 'f1-faner-forward-decrease',
+          kind: 'forward-clause',
+          sign: 'faner',
+          flowTag: '정지 우려 대신 정상 회복으로 역전',
+          prefix: '這座舊水車原本水量就不算充裕，師傅決定再把進水口調小一格時，旁人都擔心它會徹底停擺；沒想到水量減少以後，水車反而',
+          markers: ['反而'],
+          question: '우려하던 방향과 정반대로 이어질 중국어 구절은?',
+          options: [
+            v03Opt('normal', '卸下了過重的水壓，重新恢復了均勻而穩定的轉速。'),
+            v03Opt('stopped-soon', '如大家事前擔心的那樣，沒轉幾圈便徹底停擺不動。', '그건 주변 사람들이 우려한 그대로야. 우려와 정반대로 뒤집힌 결과를 골라.'),
+            v03Opt('broke-all', '連同旁邊另一條備用水道的石牆也一併被沖出了裂縫。', '물을 줄였는데 수압으로 옆 수로가 부서진다는 건 앞 맥락과 맞지 않아. 멈출 것이라는 우려와 정반대 역전을 찾아.')
           ],
-          successFeedbackKo: '멈출 것이라는 예상은 생기지 않았고, 정상으로 돌아온 결과가 그 자리를 대신했어.'
+          answer: 'normal',
+          result: '물을 줄이면 멈추리라던 우려를 뒤집고, 과한 수압이 빠져 정상으로 돌아온 역전을 정확히 잡았어.',
+          glosses: [
+            v03Gloss('充裕', 'ㄔㄨㄥ ㄩˋ', '넉넉하다, 여유롭다', '수량이 충분한 상태'),
+            v03Gloss('停擺', 'ㄊㄧㄥˊ ㄅㄞˇ', '가동이 멈추다', '기계나 작업이 완전히 중단됨'),
+            v03Gloss('卸下', 'ㄒㄧㄝˋ ㄒㄧㄚˋ', '내려놓다, 덜어내다', '무거운 수압 부담을 덜어 냄')
+          ]
+        },
+        {
+          id: 'f1-faner-scope',
+          kind: 'in-text-scope',
+          sign: 'faner',
+          flowTag: '기대 효과 대신 나타난 정반대 결과 짚기',
+          question: '기대했던 효과 대신 정반대로 나타난 결과를 원문에서 눌러 보자.',
+          promptHint: '',
+          segments: [
+            { text: '工匠替舊水車換上更厚的木板，原以為' },
+            { id: 'f-expect', text: '葉片吃水更深之後，就能大幅提高每小時的轉動效率', role: 'premise', roleLabel: '기대한 효과', feedbackKo: '이 부분은 두꺼운 판자로 바꾸며 기대했던 효과야. 그 대신 정반대로 나타난 실제 결과를 찾아봐.' },
+            { text: '，然而實際放水試轉後，' },
+            { id: 'f-reverse', text: '過重的木板沒有帶來更快轉速，反而拖慢了主軸並加重軸承磨損', role: 'target', roleLabel: '정반대 역전', feedbackKo: '' },
+            { text: '，' },
+            { id: 'f-fix', text: '最後只好拆下厚板，改回原先輕巧的舊式規格重新測試', role: 'observed', roleLabel: '사후 조치', feedbackKo: '이건 역전 결과를 확인한 뒤 원래 규격으로 되돌린 조치야. 기대와 반대로 벌어진 결과를 골라.' },
+            { text: '。' }
+          ],
+          answer: 'f-reverse',
+          result: '효율이 오르리라는 기대가 사라지고, 무거운 판자가 회전 속도를 늦추고 마모까지 키운 정반대 역전을 정확히 짚었어.',
+          glosses: [
+            v03Gloss('葉片', 'ㄧㄝˋ ㄆㄧㄢˋ', '수차 날개(물받이 판)', '물을 받아 수차를 돌리는 판자'),
+            v03Gloss('軸承磨損', 'ㄓㄡˊ ㄔㄥˊ ㄇㄛˊ ㄙㄨㄣˇ', '베어링·축받이 마모', '무거운 하중으로 축이 닳는 현상'),
+            v03Gloss('規格', 'ㄍㄨㄟ ㄍㄜˊ', '규격, 치수 기준', '부품의 원래 크기와 무게 기준')
+          ]
+        },
+        {
+          id: 'f1-faner-reading',
+          kind: 'reading',
+          paragraph: '工坊谷的老水車近期留下兩則令人意外的操作紀錄。頭一回，新來的學徒以為水越大轉得越快，便一口氣把進水閘門拉到最高，結果水車沒有加快，反而因軸心受力過猛而突然卡停。第二回，老師傅反向將水門往下壓回兩格，旁人原擔心水勢減弱會讓輪子停擺，水車卻在減壓後卸去了阻力，反而平穩地恢復了正常運轉。可見調控水量並非越多越好，得先弄清裝置能承受的範圍。',
+          question: '원문의 두 조작 기록을 바르게 이해한 문장은?',
+          options: [
+            v03Opt('more-better', '拉高進水閘門雖然讓軸心受力增加，但只要維持最大水量，水車就能一直轉得最快。', '수문을 최대로 올렸더니 빨라지기는커녕 축에 무리가 가 멈춰 버렸어.'),
+            v03Opt('reverse-both', '急著加大水量沒有提速，反而使水車卡停；適度減小水量並未停擺，反而讓水車恢復平穩。'),
+            v03Opt('always-less', '這兩則紀錄證明水量越少越好，日後只要把水門壓到最低就能確保永遠正常。', '적정 범위를 확인해야 한다고 했을 뿐, 무조건 최소로 줄이면 영원히 안전하다는 뜻은 아니야.')
+          ],
+          answer: 'reverse-both',
+          result: '물을 늘릴 때의 역전(가속 기대 → 정지)과 물을 줄일 때의 역전(정지 우려 → 정상 회복)을 표지판 없이 한 번에 읽어 냈어.',
+          glosses: [
+            v03Gloss('軸心', 'ㄓㄡˊ ㄒㄧㄣ', '중심축', '수차 날개를 지탱하며 도는 중심 막대'),
+            v03Gloss('阻力', 'ㄗㄨˇ ㄌㄧˋ', '저항력, 걸리는 힘', '회전을 방해하는 힘'),
+            v03Gloss('調控', 'ㄊㄧㄠˊ ㄎㄨㄥˋ', '조절하고 제어하다', '수량을 알맞게 맞추는 작업')
+          ]
         }
       ]
     },
@@ -439,82 +727,83 @@
       },
       blanks: [
         {
-          id: 'r1', sectionKo: '기록 1',
-          contextZh: '研究員先前預計：「增加水量後，水車會轉得更快。」',
-          beforeZh: '第一次增加水量後，水車', afterZh: '轉得更快。',
+          id: 'r1', sectionKo: '기록 1', sign: 'guoran',
+          questionKo: '앞뒤 문맥에 맞는 표현을 골라 복원해 보자.',
+          contextZh: '研究員在初次測試前先記下預計：「只要適度增加進水量，水車轉速應會明顯提升。」',
+          beforeZh: '第一次調高進水閘門後，水車', afterZh: '如先前預計般轉得更快，蓄水槽也很快注滿。',
           correctConnectorId: '果然', options: ['果然', '竟然', '然後', '所以'],
-          successFeedbackKo: '더 빨라질 것이라는 예상과 실제 결과가 같아서 果然이야.'
+          successFeedbackKo: '더 빨라질 것이라는 사전 예상과 실제 결과가 그대로 맞아떨어져 果然이야.'
         },
         {
-          id: 'r2-a', sectionKo: '기록 2 · 첫 문장',
-          questionKo: '놀라움의 평가를 덧붙이지 않고, 예상과 다른 사실을 대조하려면?',
-          contextZh: '第二次增加水量前，研究員仍預計水車會轉得更快。',
-          beforeZh: '第二次增加水量後，水車', afterZh: '沒有轉得更快。',
-          correctConnectorId: '卻', options: ['卻', '竟然', '所以', '而且'],
-          successFeedbackKo: '한 문장 안에서 앞선 예상과 다른 사실을 卻로 대조했어.'
+          id: 'r2-a', sectionKo: '기록 2 · 첫 문장', sign: 'que',
+          questionKo: '앞뒤 문맥에 맞는 표현을 골라 복원해 보자.',
+          contextZh: '第二次測試前，研究員仍依照上次經驗，預計水勢加大後轉速會再提高。',
+          beforeZh: '第二次再度增加水量後，進水口的水勢明顯比上回更強，水車', afterZh: '始終沒有轉得更快。',
+          correctConnectorId: '卻', options: ['卻', '所以', '而且', '然後'],
+          successFeedbackKo: '물살이 세졌다는 앞 사실과 빨라지지 않은 뒤 사실을 한 문장 안에서 卻로 대조했어.'
         },
         {
-          id: 'r2-b', sectionKo: '기록 2 · 둘째 문장',
-          contextZh: '記錄旁寫著：「沒想到會完全停下來。」',
-          beforeZh: '水車', afterZh: '完全停了下來。',
+          id: 'r2-b', sectionKo: '기록 2 · 둘째 문장', sign: 'jingran',
+          questionKo: '앞뒤 문맥에 맞는 표현을 골라 복원해 보자.',
+          contextZh: '記錄旁另有一行小字註明：「眾人原以為最多只是轉速停滯，誰也沒想到會徹底停擺。」',
+          beforeZh: '開閘不到半刻鐘，水車', afterZh: '發出悶響並完全停了下來。',
           correctConnectorId: '竟然', options: ['竟然', '果然', '然後', '所以'],
-          successFeedbackKo: '완전히 멈춘 실제 결과가 예상 밖이어서 竟然이야.'
+          successFeedbackKo: '완전히 멈춰 선 실제 결과가 모두의 예상에서 크게 벗어나 竟然이야.'
         },
         {
-          id: 'r3-a', sectionKo: '기록 3 · 첫 문장',
+          id: 'r3-a', sectionKo: '기록 3 · 첫 문장', sign: 'raner',
+          questionKo: '앞뒤 문맥에 맞는 표현을 골라 복원해 보자.',
           contextZh: '',
-          beforeZh: '增加水量通常能讓水車轉得更快。', afterZh: '，這次增加水量沒有幫助。',
-          questionKo: '앞의 일반적인 효과와 이번 기록을 문장 사이에서 대조하려면?',
+          beforeZh: '依過往經驗，適度增加水量通常能讓這類舊水車轉得更順暢。', afterZh: '，第三回測試的現場紀錄顯示，這次加大水量並沒有帶來任何幫助。',
           correctConnectorId: '然而', options: ['然而', '果然', '所以', '而且'],
-          successFeedbackKo: '앞의 일반 기록을 인정하면서 이번 기록으로 판단을 제한해 然而가 맞아.'
+          successFeedbackKo: '앞의 일반 경험을 인정하면서 이번 현장 기록으로 판단을 제한해 然而가 맞아.'
         },
         {
-          id: 'r3-b', sectionKo: '기록 3 · 둘째 문장',
-          contextZh: '原本希望水車轉得更快。',
-          questionKo: '피해를 추가로 나열하기보다, 기대한 효과 대신 손상이 생겼음을 강조하려면?',
-          beforeZh: '這次增加水量沒有幫助，', afterZh: '使另一個齒輪損壞。',
-          correctConnectorId: '反而', options: ['反而', '竟然', '所以', '而且'],
+          id: 'r3-b', sectionKo: '기록 3 · 둘째 문장', sign: 'faner',
+          questionKo: '앞뒤 문맥에 맞는 표현을 골라 복원해 보자.',
+          contextZh: '工匠原本希望藉由再次加壓，把先前卡住的輪軸重新帶動起來。',
+          beforeZh: '這次加大水量不僅沒有帶動輪軸，', afterZh: '讓另一側原本完好的齒輪承受過度衝擊而受損。',
+          correctConnectorId: '反而', options: ['反而', '果然', '所以', '而且'],
           optionFeedback: {
-            '而且': '추가 피해를 나열하는 문장으로는 가능해. 이번에는 기대한 효과와 반대로 생긴 결과를 강조하려고 해.',
-            '竟然': '뜻밖이라는 평가도 가능해. 이번 기록의 목적은 예상했던 효과 대신 손상이 생겼다는 관계를 남기는 거야.'
+            '而且': '앞의 不僅沒有와 짝을 이뤄 기대한 효과와 반대되는 결과를 강조하는 자리야. 단순 추가보다 역전 흐름을 봐.'
           },
-          successFeedbackKo: '도움이 되지 않았을 뿐 아니라 그 대신 손상이라는 결과가 생겨 反而야.'
+          successFeedbackKo: '도움이 되지 않았을 뿐 아니라 정반대로 톱니 손상까지 이어져 反而가 맞아.'
         },
         {
-          id: 's-a', sectionKo: '안전 기록 · 첫 빈칸',
-          contextZh: '舊圖旁另有警語：「水量超過安全範圍，裝置可能損壞。」但圖上的水量刻度已經模糊。',
-          questionKo: '앞의 효과를 인정하면서 뒤의 주의사항으로 전환하려면?',
-          beforeZh: '雖然增加水量可以讓水流更快，', afterZh: '如果水量超過安全範圍，',
-          tailZh: '剛修復的裝置也可能損壞。',
-          correctConnectorId: '然而', options: ['然而', '竟然', '所以', '而且'],
-          successFeedbackKo: '앞의 효과를 인정한 뒤 안전 조건으로 판단을 제한해 然而가 맞아.'
+          id: 's-a', sectionKo: '안전 기록 · 첫 빈칸', sign: 'raner',
+          questionKo: '앞뒤 문맥에 맞는 표현을 골라 복원해 보자.',
+          contextZh: '舊圖邊角另有小字警語：「水量一旦超過安全範圍，裝置便有損壞之虞。」但圖紙受潮，水量刻度早已模糊不清。',
+          beforeZh: '適度增加水量固然能加快水流、提升轉速。', afterZh: '，若水量超過裝置所能負荷的安全範圍，',
+          tailZh: '剛修復好的齒輪便可能再次受損。',
+          correctConnectorId: '然而', options: ['然而', '果然', '所以', '而且'],
+          successFeedbackKo: '앞의 효과를 인정한 뒤 안전 범위 조건으로 판단을 전환해 然而가 맞아.'
         },
         {
-          id: 's-b', sectionKo: '안전 기록 · 둘째 빈칸',
-          questionKo: '효과를 기대한 조작이 손상을 부를 수 있다는 역전을 강조하려면?',
-          contextZh: '雖然增加水量可以讓水流更快，然而如果水量超過安全範圍，',
-          beforeZh: '剛修復的裝置', afterZh: '可能損壞。',
+          id: 's-b', sectionKo: '안전 기록 · 둘째 빈칸', sign: 'faner',
+          questionKo: '앞뒤 문맥에 맞는 표현을 골라 복원해 보자.',
+          contextZh: '適度增加水量固然能加快水流、提升轉速。然而，若水量超過裝置所能負荷的安全範圍，',
+          beforeZh: '急著加大水量不但無法維持效率，剛修復好的裝置', afterZh: '可能因負荷過重而損壞。',
           correctConnectorId: '反而', options: ['反而', '果然', '然後', '所以'],
-          successFeedbackKo: '더 빨라질 것이라는 기대 대신 손상이 생길 수 있어 反而가 맞아.'
+          successFeedbackKo: '효율을 유지하려던 조작이 정반대로 손상을 부를 수 있어 反而가 맞아.'
         },
         {
           id: 'dispatch', kind: 'decision', sectionKo: '전달할 판단',
-          contextZh: '同一座水車在不同日期有不同結果。舊圖提醒不可超過安全範圍，但水量刻度已經模糊。',
-          promptZh: '現在可以把哪一項判斷送到工坊？',
-          questionKo: '관찰된 사실을 지키고, 아직 모르는 범위는 확정하지 않는 판단은?',
-          correctConnectorId: '不能只憑這些記錄決定水量，還要確認裝置的情況。',
+          contextZh: '同一座水車在不同日期的測試裡出現了截然不同的結果。舊圖雖提醒不可超過安全範圍，但標示刻度早已受潮模糊。',
+          promptZh: '現在應該把哪一項判斷附在副本裡送往工坊？',
+          questionKo: '관찰된 사실에 맞고, 아직 모르는 범위는 단정하지 않는 판단은?',
+          correctConnectorId: '不能只憑這幾份舊紀錄決定水量，須先確認裝置現況與安全範圍。',
           options: [
-            '不能只憑這些記錄決定水量，還要確認裝置的情況。',
-            '第一次增加水量有效，以後也應該繼續增加。',
-            '增加水量曾造成損壞，以後一律減少就安全。',
-            '已經知道確切的安全水量，不用再檢查。'
+            '不能只憑這幾份舊紀錄決定水量，須先確認裝置現況與安全範圍。',
+            '第一次增加水量確實有效，往後運作一律繼續加大水量即可。',
+            '增加水量曾造成齒輪受損，今後只要全面減少水量就絕對安全。',
+            '舊圖已經記下確切的安全水量刻度，工坊可直接照圖操作不必再測。'
           ],
           optionFeedback: {
-            '第一次增加水量有效，以後也應該繼續增加。': '첫 기록의 효과를 다른 시기와 장치 상태까지 넓힌 판단이야. 뒤 기록도 함께 봐.',
-            '增加水量曾造成損壞，以後一律減少就安全。': '증가가 위험했던 사례만으로 항상 감소가 안전하다고 할 수는 없어.',
-            '已經知道確切的安全水量，不用再檢查。': '주의사항은 남았지만 눈금은 흐려졌어. 정확한 적정량은 아직 확인하지 못했어.'
+            '第一次增加水量確實有效，往後運作一律繼續加大水量即可。': '첫 기록의 효과를 다른 시기와 장치 상태까지 넓힌 판단이야. 뒤 기록도 함께 봐.',
+            '增加水量曾造成齒輪受損，今後只要全面減少水量就絕對安全。': '증가가 위험했던 사례만으로 항상 감소가 안전하다고 단정할 수는 없어.',
+            '舊圖已經記下確切的安全水量刻度，工坊可直接照圖操作不必再測。': '주의사항은 남았지만 눈금은 습기에 흐려졌어. 정확한 적정량은 아직 확인하지 못했어.'
           },
-          successFeedbackKo: '무조건 늘리거나 줄이지 않고 장치 상태와 적정량을 확인해야 한다는 주의사항을 남겼어.'
+          successFeedbackKo: '무조건 늘리거나 줄이지 않고 장치 상태와 안전 범위를 먼저 확인해야 한다는 주의사항을 남겼어.'
         }
       ]
     }
@@ -550,65 +839,8 @@
     }
   });
 
-  // Rebuild R1: stable source IDs are the selectable objects, never answer positions.
+  // 03A meaning-links observation tasks (Floor 1 rooms 01-04 now use reading-v03 and 05 uses connector-cloze).
   const room = suffix => STAGES.find(stage => stage.id === `academic-tower-turn-${suffix}`).academicTower;
-  room('01-que').legacyCasesEquivalent=false;
-  room('01-que').tasks = room('01-que').cases.map((item,index) => ({
-    id:item.id, word:'卻',
-    sources:item.sources.map(source=>({id:source.id,text:source.text})),
-    translation:item.sources.map(source=>source.labelKo).join(' / '),
-    slots:[], answer:{},
-    ...(index===0 ? {
-      title:'卻는 두 사실을 어떻게 이어 줄까?',
-      relations:[
-        {id:'cause',text:'수로가 짧아서 비 오는 날 더 위험하다'},
-        {id:'contrast',text:'수로가 짧은데도 비 오는 날 더 위험하다'},
-        {id:'sequence',text:'수로가 짧아진 다음 비 오는 날 더 위험해졌다'}
-      ], relation:'contrast',confirmLabel:'관계 확인',
-      success:'짧으면 이용하기 좋겠다고 기대할 수 있지만, 비 오는 날에는 더 위험하대. 卻는 그 기대와 어긋나는 사실을 이어 줘.',
-      wrong:{cause:'원문은 짧기 때문에 위험하다고 설명하지 않아. 짧다는 장점에서 생긴 기대와 뒤의 위험을 비교해 봐.',sequence:'원문은 수로가 짧아진 뒤 위험해졌다는 시간 순서가 아니야. 짧다는 장점과 어긋나는 위험을 이어 주고 있어.'}
-    } : {
-      title:'오래된 장치에 대한 메모에서 고칠 부분은?',
-      targets:[{id:'age',text:'장치는 오래됐다.'},{id:'assumption',text:'그러니 지금은 정상 작동하지 못할 것이다.'}],
-      slots:[{id:'to',label:'고칠 판단'}],answer:{to:'assumption'},directSlot:'to',
-      confirmLabel:'메모 고치기',workLabel:'내 점검 메모',
-      correction:'장치는 오래됐지만 지금도 정상으로 작동한다.',
-      success:'卻 뒤의 정상 작동은 “오래됐으니 작동하지 못할 것”이라는 예상과 어긋나. 장치의 나이가 아니라 그 예상을 고쳤어.',
-      slotFeedback:{to:'오래됐다는 사실은 기록에도 있어. 卻 뒤의 작동 상태와 맞지 않는 판단을 찾아봐.'}
-    })
-  }));
-  room('03-expectation').tasks = room('03-expectation').cases.map(item => ({
-    id:item.id, title:'예상과 실제를 각각 짚고 이어 보자.',
-    sources:[{id:'expectation',text:item.expectationZh},{id:'actual',text:item.resultZh}],
-    translation: `${item.expectationKo} ${item.resultKo}`,
-    slots:[{id:'from',label:'어떻게 될 거라고 봤어?',style:'expected'}, {id:'to',label:'실제로는 어떻게 됐어?',style:'actual'}],
-    answer:{from:'expectation',to:'actual'},
-    relations:[{id:'matched',text:'果然',label:'예상과 같아'}, {id:'surprising',text:'竟然',label:'예상과 달라'}],
-    relation:item.relation, success:item.successFeedbackKo, memo:item.reviewZh,
-    wrong:{matched:item.wrongFeedbackKo,surprising:item.wrongFeedbackKo}
-  }));
-
-  // R2: attach a later inspection to the exact inference it changes.
-  room('02-raner').tasks = room('02-raner').cases.map(item => ({
-    id:item.id, title:'뒤 기록을 보고, 내 보고에서 고칠 판단에 붙여 보자.',
-    sources:item.sources.map(source => ({id:source.id,text:source.text})),
-    translation:item.sources.map(source => source.labelKo).join(' / '),
-    targets:item.id==='practice' ? [
-      {id:'water-fact',text:'수로를 수리한 뒤 수량이 늘었다.'},
-      {id:'whole-judgment',text:'그러므로 장치 전체도 정상으로 돌아왔다.'}
-    ] : [
-      {id:'repair-fact',text:'옛 수로는 아직 수리되지 않았다.'},
-      {id:'water-judgment',text:'그러니 지금 수량도 정상일 수 없다.'},
-      {id:'future-judgment',text:'앞으로 수로를 더 수리할 필요는 없다.'}
-    ],
-    slots:[{id:'from',label:'판단을 바꾸게 한 기록'}, {id:'to',label:'내 보고에서 고칠 부분'}],
-    answer:{from:item.sources[1].id,to:item.id==='practice' ? 'whole-judgment' : 'water-judgment'},
-    word:'然而', memo:item.revisions.find(r=>r.id===item.correctRevisionId).labelKo,
-    success:item.successFeedbackKo,
-    slotFeedback:{from:'뒤 점검 결과까지 읽어 봐. 앞 기록도 원본에 그대로 남겨 두자.',to:'기록에 직접 적힌 사실을 취소하거나 앞으로의 정비까지 확정하지 마. 뒤 기록과 맞지 않는 현재 판단을 찾아보자.'}
-  }));
-
-  // R3: discover the shared character, then operate on each sentence's scope.
   const ran=room('03a-ran-family');
   const observed = (id,word,left,right,leftLabel,rightLabel,extra={}) => ({
     id,word,title:'표현을 읽고, 앞뒤 구절을 이어 보자.',
@@ -641,62 +873,10 @@
   WORDS['既然'].rule='발화에서 받아들인 전제에서 다음 판단을 시작해. 如果는 조건으로 제시하며, 반드시 모르는 사실만 말하는 것은 아니야.';
   ran.applications[0].feedback='如果도 문법적으로 가능해. 여기서는 손상을 받아들인 전제로 삼아 다음 판단을 잇는 既然을 연습해.';
 
-  // R4: preserve all seven former relations, not seven identical cloze interactions.
-  const synthesis=room('05-synthesis'), oldBlank=id=>synthesis.blanks.find(b=>b.id===id);
-  const safety='雖然增加水量可以讓水流更快，然而如果水量超過安全範圍，剛修復的裝置反而可能損壞。';
-  const archive=[
-    '研究員先前預計水量增加後，水車會轉得更快。第一次增加水量後，水車果然轉得更快了。',
-    '第二次增加水量前，研究員仍預計水車會轉得更快。第二次增加水量後，水車卻沒有轉得更快。記錄旁寫著：「沒想到會完全停下來。」水車竟然完全停了下來。',
-    '增加水量通常能讓水車轉得更快。然而，這次增加水量沒有幫助。原本希望水車轉得更快。這次增加水量沒有幫助，反而使另一個齒輪損壞。',
-    '舊圖旁另有警語：「水量超過安全範圍，裝置可能損壞。」但圖上的水量刻度已經模糊。'+safety
-  ];
-  synthesis.tasks=[
-    observed('r1-match','果然','研究員先前預計水量增加後，水車會轉得更快。','第一次增加水量後，水車果然轉得更快了。','原先預計','實際記錄',{
-      title:'예상과 실제를 짚어 같은 결과를 이어 보자.',
-      slots:[{id:'from',label:'어떻게 될 거라고 봤어?',style:'expected'},{id:'to',label:'실제로는 어떻게 됐어?',style:'actual'}],
-      success:oldBlank('r1').successFeedbackKo,archiveIndex:0}),
-    observed('r2-contrast','卻','第二次增加水量前，研究員仍預計水車會轉得更快。','第二次增加水量後，水車卻沒有轉得更快。','앞에서 예상한 내용','뒤에서 확인한 사실',{
-      success:oldBlank('r2-a').successFeedbackKo,archiveIndex:1}),
-    {id:'r2-evaluation',word:'竟然',title:'이 기록에 적힌 놀라움을 되살리려면?',
-      context:'記錄旁寫著：「沒想到會完全停下來。」',sources:[{id:'result',text:'水車＿＿完全停了下來。'}],slots:[],answer:{},
-      relations:oldBlank('r2-b').options.map(word=>({id:word,text:word})),relation:'竟然',
-      success:oldBlank('r2-b').successFeedbackKo,wrong:synthesis.connectorFeedback,
-      memo:'水車竟然完全停了下來。',archiveIndex:1},
-    observed('r3-general','然而','增加水量通常能讓水車轉得更快。','然而，這次增加水量沒有幫助。','일반적으로 기대하는 효과','이번에 확인한 결과',{
-      success:oldBlank('r3-a').successFeedbackKo,archiveIndex:2}),
-    observed('r3-replacement','反而','原本希望水車轉得更快。','這次增加水量沒有幫助，反而使另一個齒輪損壞。','기대했던 결과','그 대신 생긴 결과',{
-      slots:[{id:'from',label:'기대했던 결과',style:'expected'},{id:'to',label:'그 대신 생긴 결과',style:'actual'}],
-      success:oldBlank('r3-b').successFeedbackKo,archiveIndex:2}),
-    {id:'safety-scope',word:'反而',title:'어떤 경우에 손상될 수 있다는 말일까?',
-      context:'舊圖旁另有警語：「水量超過安全範圍，裝置可能損壞。」但圖上的水量刻度已經模糊。',
-      sources:[{id:'effect',text:'雖然增加水量可以讓水流更快，'},{id:'condition',text:'然而如果水量超過安全範圍，'},{id:'risk',text:'剛修復的裝置反而可能損壞。'}],
-      slots:[{id:'effect',label:'앞에서 인정한 효과'},{id:'from',label:'어떤 경우라면?',style:'expected'},{id:'to',label:'그때 생길 수 있는 일',style:'possible'}],
-      answer:{effect:'effect',from:'condition',to:'risk'},archiveIndex:3,
-      hint:'칸을 누르고 해당 구절을 골라. 可能이 있는 결과는 이미 일어난 일과 구별해서 남겨 줘.',
-      success:'수량을 늘리는 효과는 남겼어. 안전 범위를 넘으면 손상될 수 있지만, 이미 손상됐다고 확정하지 않았어.',
-      slotFeedback:{effect:'앞의 효과도 인정하고 있어. 위험이 있다고 그 효과를 지우지는 마.',from:'손상 가능성은 모든 수량 증가가 아니라 안전 범위를 넘는 경우에 붙어 있어.',to:'可能을 포함한 구절을 그대로 남겨. 아직 일어난 사건으로 확정하지 말자.'}},
-    {id:'reread',title:'기호를 잠시 내려놓고 기록을 이어 읽어 보자.',type:'read',sources:archive.map((text,i)=>({id:'record-'+i,text})),slots:[],answer:{},success:'기록마다 결과가 달랐고, 안전한 수량의 눈금은 아직 흐려져 있어.',confirmLabel:'전체 기록을 읽었어',archiveIndex:4},
-    {id:'dispatch',title:'공방에 어디까지 전달할 수 있을까?',type:'decision',
-      sources:[{id:'context',text:oldBlank('dispatch').contextZh}],slots:[],answer:{},
-      relations:oldBlank('dispatch').options.map((text,i)=>({id:'decision-'+i,text})),relation:'decision-0',
-      wrong:Object.fromEntries(oldBlank('dispatch').options.map((text,i)=>['decision-'+i,oldBlank('dispatch').optionFeedback?.[text]])),
-      success:oldBlank('dispatch').successFeedbackKo,confirmLabel:'이 판단 전달',archiveIndex:4}
-  ];
-  synthesis.readingArchive=archive;
-
-  // Only decisions are interactive; source order is already visible on the page.
   const showPair = task => {
     task.displayPaths = task.slots.map(slot => ({...slot, sourceId:task.answer[slot.id]}));
     task.slots=[]; task.answer={};
   };
-  for (const task of room('03-expectation').tasks) {
-    showPair(task); task.title='예상과 실제가 같았을까?';
-  }
-  for (const task of room('02-raner').tasks) {
-    task.slots=task.slots.filter(slot=>slot.id==='to');
-    task.answer={to:task.answer.to}; task.directSlot='to';
-    task.title='보고에서 고쳐야 할 부분은?'; task.confirmLabel='보고 고치기';
-  }
   for (const task of ran.tasks) {
     showPair(task);
     if (!task.relations) {task.type='read';task.title=task.word;task.confirmLabel='다음 기록';}
@@ -707,25 +887,6 @@
   premise.relations=[{id:'accepted',text:'손상을 받아들이고 수리를 결정한다'},{id:'conditional',text:'손상됐을 경우에만 수리하기로 한다'}];
   premise.relation='accepted';premise.confirmLabel='판단 확인';
   premise.wrong={conditional:'여기서는 손상을 이미 확인했어. 既然은 그 사실을 받아들이고 다음 판단을 이어 줘.'};
-  const interpretations={
-    'r1-match':['예상했던 결과가 나왔다','예상과 다른 결과가 나왔다'],
-    'r2-contrast':['예상했던 속도 증가가 나타나지 않았다','물을 더 넣지 않았다는 기록이다'],
-    'r3-general':['보통의 효과와 이번 결과가 달랐다','물이 늘면 언제나 효과가 없다는 뜻이다'],
-    'r3-replacement':['빨라지기를 바랐지만 다른 톱니가 손상됐다','빨라졌고 톱니도 함께 손상됐다']
-  };
-  for (const task of synthesis.tasks) {
-    if (interpretations[task.id]) {
-      showPair(task);task.title='이 기록은 어떤 뜻일까?';
-      task.relations=interpretations[task.id].map((text,i)=>({id:'reading-'+i,text}));task.relation='reading-0';
-      task.confirmLabel='해석 확인';
-    }
-    if (task.id==='safety-scope') {
-      task.displayPaths=[{id:'risk',label:'생길 수 있는 일',style:'possible',sourceId:'risk'}];
-      task.slots=task.slots.filter(slot=>slot.id==='from');task.answer={from:'condition'};
-      task.directSlot='from';task.title='어떤 경우에 장치가 손상될 수 있을까?';task.confirmLabel='조건 확인';
-      task.hint='';
-    }
-  }
 
   ran.introStory = 'academic-tower-ran-intro';
   ran.introduction = [
@@ -1041,9 +1202,6 @@
       rule: '화자의 개인적 확신(當然)이나 관찰 추론(顯然)과 달리, 조건이 맞물리면 피할 수 없는 인과 궤도를 말해.'
     }
   });
-
-  const v03Opt = (id, textZh, feedbackKo = '') => ({ id, textZh, feedbackKo });
-  const v03Gloss = (word, pron, meaningKo, inferHintKo = '') => ({ word, pron, meaningKo, inferHintKo });
 
   bundle.rooms.push({
     id: 'academic-tower-turn-03d-concession',
@@ -1426,6 +1584,184 @@
             v03Gloss('勉強開合', 'ㄇㄧㄢˇ ㄑㄧㄤˇ ㄎㄞ ㄏㄜˊ', '간신히 여닫히다', '완전 정상은 아니지만 움직이긴 함'),
             v03Gloss('石槽', 'ㄕˊ ㄘㄠˊ', '돌 홈, 석조 수로 틀', '수문 바닥을 받치는 돌 홈'),
             v03Gloss('來襲', 'ㄌㄞˊ ㄒㄧˊ', '덮치다, 몰아치다', '폭우가 다시 들이닥침')
+          ]
+        }
+      ]
+    }
+  });
+
+  bundle.rooms.push({
+    id: 'academic-tower-turn-04b-er-progression',
+    number: '3-3',
+    floor: 3,
+    floorCode: '3-3',
+    roomKind: 'reading-v03',
+    titleKo: '원인·방법·진전',
+    titleZh: '因而、從而、進而',
+    expressions: ['因而', '從而', '進而'],
+    implemented: true,
+    optional: true,
+    freeEntry: true,
+    introStoryId: 'academic-tower-f3-er-progression-intro',
+    requires: []
+  });
+
+  STAGES.push({
+    id: 'academic-tower-turn-04b-er-progression',
+    title: '원인·방법·진전',
+    subtitle: '원인·방법·진전',
+    kicker: '학술탑 · 3층 현장 답사·검증실 3-3',
+    grid: ['S'],
+    goal: '在檢修與調查報告裡分辨原因、方法與進一步推進。',
+    rule: '앞의 원인이 낳은 결과인지, 조치로 달성한 성과인지, 다음 단계로의 확장인지 흐름을 가려 읽어.',
+    words: ['因而', '從而', '進而'],
+    win: [],
+    story: '암거 점검 보고서에서 원인·조치·다음 계획의 세 갈래 전개를 표지판 없이 읽어 냈다.',
+    completionTitle: '✓ 원인·방법·진전의 흐름을 가름',
+    completionAction: '정리 마치기',
+    academicTower: {
+      kind: 'reading-v03',
+      schemaVersion: 1,
+      introStory: 'academic-tower-f3-er-progression-intro',
+      terms: ['因而', '從而', '進而'],
+      sign: 'yiner',
+      tasks: [
+        {
+          id: 'f3-lab-progression',
+          kind: 'contrast-lab',
+          title: '의미 흐름 표지판 · 因而 / 從而 / 進而',
+          variants: [
+            {
+              id: 'yiner',
+              sign: 'yiner',
+              label: '因而',
+              pron: 'ㄧㄣ ㄦˊ',
+              meaning: '그래서, 그로 인해 (원인 → 결과)',
+              sentence: '連日山區午後強降雨導致土石鬆動，這條觀光步道因而暫時封閉，預計等邊坡穩固後再重新開放。',
+              markers: ['因而'],
+              note: '앞의 원인이 곧바로 뒤의 결과를 낳는다. 의도적 수단이나 단계 확장보다 「원인 → 직결 결과」가 핵심.',
+              glosses: [
+                v03Gloss('強降雨', 'ㄑㄧㄤˊ ㄐㄧㄤˋ ㄩˇ', '강한 비, 집중호우', '기상 예보·보도에서 폭우를 가리킬 때 자주 쓰임'),
+                v03Gloss('土石鬆動', 'ㄊㄨˇ ㄕˊ ㄙㄨㄥ ㄉㄨㄥˋ', '토석이 느슨해지다', '비로 산비탈 흙과 돌이 흔들리는 상태'),
+                v03Gloss('邊坡穩固', 'ㄅㄧㄢ ㄆㄛ ㄨㄣˇ ㄍㄨˋ', '비탈면이 안정되다', '길 옆 경사면이 무너지지 않을 만큼 단단해짐')
+              ]
+            },
+            {
+              id: 'conger',
+              sign: 'conger',
+              label: '從而',
+              pron: 'ㄘㄨㄥˊ ㄦˊ',
+              meaning: '그로써, 그것을 통해 (조치 → 달성)',
+              sentence: '社區圖書館重新整理了借還動線並增設自助機台，從而大幅縮短週末尖峰時段的排隊時間。',
+              markers: ['從而'],
+              note: '앞의 조치·수단을 관문처럼 거쳐 뒤의 성과에 도달한다. 단순 원인보다 「방법 실행 → 효과 달성」의 결.',
+              glosses: [
+                v03Gloss('借還動線', 'ㄐㄧㄝˋ ㄏㄨㄢˊ ㄉㄨㄥˋ ㄒㄧㄢˋ', '대출·반납 동선', '도서관에서 책을 빌리고 반납하는 이동 경로'),
+                v03Gloss('自助機台', 'ㄗˋ ㄓㄨˋ ㄐㄧ ㄊㄞˊ', '무인 기기, 셀프 단말기', '스스로 대출·반납을 처리하는 기계'),
+                v03Gloss('尖峰時段', 'ㄐㄧㄢ ㄈㄥ ㄕˊ ㄉㄨㄢˋ', '혼잡 시간대, 피크 타임', '주말 등 이용객이 가장 몰리는 시간')
+              ]
+            },
+            {
+              id: 'jiner',
+              sign: 'jiner',
+              label: '進而',
+              pron: 'ㄐㄧㄣˋ ㄦˊ',
+              meaning: '더 나아가, 한 걸음 더 (1차 → 확장)',
+              sentence: '這份調查先記錄了老街各店家的營業時間與客源分布，進而規劃出適合平日午間的導覽路線。',
+              markers: ['進而'],
+              note: '앞의 1차 성과를 발판 삼아 한 계단 더 높은 2차 목표·계획으로 나아간다. 「기초 작업 → 다음 단계 확장」.',
+              glosses: [
+                v03Gloss('客源分布', 'ㄎㄜˋ ㄩㄢˊ ㄈㄣ ㄅㄨˋ', '손님층·방문객 분포', '어디서 어떤 손님이 오는지 나뉜 현황'),
+                v03Gloss('規劃', 'ㄍㄨㄟ ㄏㄨㄚˋ', '기획하다, 계획을 짜다', '조사 자료를 바탕으로 노선·일정을 설계함'),
+                v03Gloss('導覽路線', 'ㄉㄠˇ ㄌㄢˇ ㄌㄨˋ ㄒㄧㄢˋ', '안내 코스, 투어 동선', '옛 거리를 둘러보도록 짠 탐방 경로')
+              ]
+            }
+          ]
+        },
+        {
+          id: 'f3-forward-conger',
+          kind: 'forward-clause',
+          sign: 'conger',
+          flowTag: '조치·수단을 거쳐 성과 달성',
+          prefix: '工坊把三處分流閘門的刻度全部重新校準，從而',
+          markers: ['從而'],
+          question: '앞 문장에 자연스럽게 이어질 중국어 구절은?',
+          options: [
+            v03Opt('achieved', '讓下游各座水車在枯水期也能穩定維持相近的轉速。'),
+            v03Opt('contradict', '卻發現這批閘門早在十年前就已經徹底停用了。', '앞 조치를 통해 달성한 성과가 아니라 흐름을 꺾는 역접(卻)이야. 눈금을 다시 맞춘 조치 덕분에 얻은 효과를 골라.'),
+            v03Opt('prior-cause', '是因為去年秋天的枯水期比往年來得更早一些。', '조치의 결과를 말해야 할 자리에 앞선 배경 원인을 거꾸로 붙였어. 조치를 거쳐 도달한 성과를 찾아.')
+          ],
+          answer: 'achieved',
+          result: '수문 눈금을 다시 맞춘 조치(수단)를 거쳐 하류 수차 회전이 안정되는 성과에 도달하는 흐름을 정확히 잡았어.',
+          glosses: [
+            v03Gloss('分流閘門', 'ㄈㄣ ㄌㄧㄡˊ ㄓㄚˊ ㄇㄣˊ', '분류 수문', '물길을 나누어 흘려보내는 수문'),
+            v03Gloss('重新校準', 'ㄔㄨㄥˊ ㄒㄧㄣ ㄐㄧㄠˋ ㄓㄨㄣˇ', '다시 눈금을 맞추다, 재보정하다', '오차가 난 刻度(눈금)를 정확히 조정함'),
+            v03Gloss('枯水期', 'ㄎㄨ ㄕㄨㄟˇ ㄑㄧˊ', '갈수기, 물이 적은 시기', '수량이 줄어들어 수차 유지가 까다로운 계절')
+          ]
+        },
+        {
+          id: 'f3-forward-jiner',
+          kind: 'forward-clause',
+          sign: 'jiner',
+          flowTag: '1차 성과를 디딤돌로 다음 단계 확장',
+          prefix: '研究員先將這五年來各河段的淤積紀錄按季節歸類，進而',
+          markers: ['進而'],
+          question: '앞 문장에 자연스럽게 이어질 중국어 구절은?',
+          options: [
+            v03Opt('cancel-work', '決定把五年前所有的舊筆記都直接丟棄不再保留。', '앞선 1차 정리를 발판으로 확장하는 대신 작업을 뒤엎고 있어. 분류 결과를 토대로 한 단계 더 나아가는 내용을 골라.'),
+            v03Opt('next-step', '整理出一套汛期前優先清淤的巡查順序，交給鎮上參考。'),
+            v03Opt('weather-cause', '造成今年春天的溪水水位比去年同期明顯偏低。', '기록을 분류했다고 강 수위가 낮아지는 자연 인과가 생기지는 않아. 기록 정리를 딛고 이어지는 다음 계획을 찾아.')
+          ],
+          answer: 'next-step',
+          result: '5년치 퇴적 기록을 계절별로 분류한 1차 작업을 디딤돌 삼아, 홍수기 전 우선 준설 순찰표라는 다음 단계로 확장했어.',
+          glosses: [
+            v03Gloss('淤積', 'ㄩ ㄐㄧ', '흙과 모래가 쌓이다, 퇴적되다', '물길 바닥에 진흙이 쌓이는 현상'),
+            v03Gloss('歸類', 'ㄍㄨㄟ ㄌㄟˋ', '분류하다', '계절별로 기록을 나누어 정리함'),
+            v03Gloss('清淤', 'ㄑㄧㄥ ㄩ', '준설하다, 퇴적물을 치우다', '清(치우다) + 淤(퇴적물)')
+          ]
+        },
+        {
+          id: 'f3-scope-yiner',
+          kind: 'in-text-scope',
+          sign: 'yiner',
+          flowTag: '원인이 낳은 직결 결과 짚기',
+          question: '앞선 사정 때문에 실제로 벌어진 결과를 원문에서 눌러 보자.',
+          promptHint: '',
+          segments: [
+            { text: '由於' },
+            { id: 's-cause1', text: '上游引水渠的石縫長期未經補砌', role: 'premise', roleLabel: '원인 1', feedbackKo: '이 부분은 由於 뒤에 나온 첫 번째 원인(돌틈 미보수)이야. 그 때문에 실제로 생긴 결과를 찾아봐.' },
+            { text: '，再加上' },
+            { id: 's-cause2', text: '近期夜間氣溫驟降使石材接縫進一步收縮', role: 'premise', roleLabel: '원인 2', feedbackKo: '기온 급강하로 이음새가 줄어든 것도 원인을 보태는 절이야. 원인이 낳은 뒤쪽 결과를 끝까지 읽어 봐.' },
+            { text: '，' },
+            { id: 's-effect', text: '該區段因而出現持續滲水，連帶影響了鄰近農田的灌溉進度', role: 'conclusion', roleLabel: '직결 결과', feedbackKo: '' },
+            { text: '。' }
+          ],
+          answer: 's-effect',
+          result: '두 겹의 원인(오랜 미보수 + 야간 기온 급강하)을 지나와, 그 때문에 실제로 발생한 지속 누수와 관개 지연 결과를 한 번에 짚어 냈어.',
+          glosses: [
+            v03Gloss('補砌', 'ㄅㄨˇ ㄑㄧˋ', '돌이나 벽돌 틈을 메워 보수하다', '石縫(돌틈)을 다시 메워 쌓는 작업'),
+            v03Gloss('驟降', 'ㄗㄡˋ ㄐㄧㄤˋ', '갑자기 뚝 떨어지다', '기온이 급격히 내려가는 상황'),
+            v03Gloss('滲水', 'ㄕㄣˋ ㄕㄨㄟˇ', '물이 스며 나오다, 누수되다', '틈새로 물이 새어 나오는 현상'),
+            v03Gloss('灌溉進度', 'ㄍㄨㄢˋ ㄍㄞˋ ㄐㄧㄣˋ ㄉㄨˋ', '농지 관개(물 대기) 일정', '인근 논밭에 물을 대는 작업 진행')
+          ]
+        },
+        {
+          id: 'f3-reading-final',
+          kind: 'reading',
+          paragraph: '三溪鎮北側的引水暗渠建於二十多年前，由於多年來只做表面清理而未徹底檢修，渠道內壁逐漸出現裂紋，因而每到雨季就容易發生滲漏。這回工匠與研究員先逐段繪製了裂紋分布圖，從而準確鎖定三處失水最嚴重的接點，進而擬定了分階段修補與後續監測的方案，避免整條暗渠同時停水影響下游工坊。',
+          question: '원문의 흐름과 일치하는 내용은?',
+          options: [
+            v03Opt('skip-map', '因為北側暗渠早就全面停水，工匠無須繪製分布圖便直接一次翻修整條水道。', '단계별 보수로 전체 단수를 피하려 했고, 먼저 균열 분포도를 그려 누수 지점을 좁혔어. 원문과 반대야.'),
+            v03Opt('accurate', '暗渠因長年未徹底檢修而出現雨季滲漏；團隊先繪製分布圖鎖定關鍵接點，再擬定分階段修補與監測方案。'),
+            v03Opt('no-leak', '表面清理已經完全解決了滲漏問題，因此往後不再需要任何後續監測。', '표면 청소만 해 온 탓에 균열과 누수가 생겼고, 보수 뒤에도 후속 모니터링 계획을 세웠어.')
+          ],
+          answer: 'accurate',
+          result: '원인→누수, 분포도 작성→핵심 지점 특정, 단계별 보수·감시 계획 확장의 세 결을 표지판 없이 한 호흡으로 읽어 냈어.',
+          glosses: [
+            v03Gloss('引水暗渠', 'ㄧㄣˇ ㄕㄨㄟˇ ㄢˋ ㄑㄩˊ', '물을 끌어오는 지하 수로(암거)', '땅속이나 덮개 아래로 물을 보내는 수로'),
+            v03Gloss('逐段繪製', 'ㄓㄨˊ ㄉㄨㄢˋ ㄏㄨㄟˋ ㄓˋ', '구간마다 하나씩 그리다', '수로 각 구역을 차례대로 도면에 옮김'),
+            v03Gloss('準確鎖定', 'ㄓㄨㄣˇ ㄑㄩㄝˋ ㄙㄨㄛˇ ㄉㄧㄥˋ', '정확히 좁혀 특정하다', '가장 심각한 누수 지점 세 곳을 정확히 집어냄'),
+            v03Gloss('擬定', 'ㄋㄧˇ ㄉㄧㄥˋ', '초안을 잡다, 계획을 수립하다', '단계별 보수와 모니터링 방안을 마련함')
           ]
         }
       ]

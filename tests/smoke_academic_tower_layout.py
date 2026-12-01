@@ -109,32 +109,16 @@ try:
             assert page.evaluate("getComputedStyle(document.body, '::before').content") == "none"
             page.evaluate("AcademicTowerRuntime.showHub()")
 
-            for suffix in ['01-que','02-raner','03-expectation','03a-ran-family','05-synthesis']:
-                page.evaluate('(suffix)=>TacticalGame.playStage("academic-tower-turn-"+suffix,{mode:"replay",returnTo:"academic-tower"})',suffix)
-                def check(page,task,phase):
-                    assert_view(page,'#tutorialView',width,height,f'{suffix}-{task["id"]}-{phase}')
+            for suffix in ['01-que', '02-raner', '03-expectation', '04-faner', '03a-ran-family', '05-synthesis']:
+                page.evaluate('(suffix)=>TacticalGame.playStage("academic-tower-turn-"+suffix,{mode:"replay",returnTo:"academic-tower"})', suffix)
+                def check(page, task, phase):
+                    assert_view(page, '#tutorialView', width, height, f'{suffix}-{task["id"]}-{phase}')
                     assert page.locator('#grid').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
-                    if task['id'] in ['safety-scope','reread'] and phase=='selected':
-                        page.screenshot(path=str(OUT/f'{task["id"]}-{width}x{height}.png'),full_page=True)
-                solve(page,check)
-                page.screenshot(path=str(OUT/f'{suffix}-{width}x{height}.png'),full_page=True)
-            page.evaluate("TacticalGame.playStage('academic-tower-turn-04-faner', {mode:'replay', returnTo:'academic-tower'})")
-            assert "수량이 늘었다" not in " ".join(page.locator(".academicMvpSource").all_inner_texts())
-            assert_view(page, "#tutorialView", width, height, f"04-initial-{width}x{height}")
-            for slot, value in [("absent", "faster"), ("actual", "stopped")]:
-                page.locator(f'[data-academic-action="select-slot"][data-value="{slot}"]').click()
-                page.locator(f'[data-academic-action="select-result"][data-value="{value}"]').click()
-            page.locator('[data-academic-action="submit-results"]').click()
-            page.locator('[data-academic-action="next-case"]').click()
-            assert page.locator('[data-academic-action="select-slot"]').count()==0
-            assert_view(page, "#tutorialView", width, height, f"04-inference-{width}x{height}")
-            page.locator('[data-academic-action="select-result"][data-value="normal"]').click()
-            page.locator('[data-academic-action="submit-results"]').click()
-            assert '예상대로' in page.locator('.academicMvpFeedback').inner_text()
-            page.screenshot(path=str(OUT / f"academic-tower-04-{width}x{height}.png"), full_page=True)
-            page.locator('[data-academic-action="select-result"][data-value="stop"]').click()
-            page.locator('[data-academic-action="submit-results"]').click()
-            assert page.evaluate('state.academicTower.phase')=='complete'
+                    if suffix == '05-synthesis' and task['id'] == 's-a' and phase == 'confirmed':
+                        assert page.locator('.v03FlowStage.v03RevealPanel .fs-svg').count() == 1
+                        page.screenshot(path=str(OUT / f'05-cloze-sign-{width}x{height}.png'), full_page=True)
+                solve(page, check)
+                page.screenshot(path=str(OUT / f'{suffix}-{width}x{height}.png'), full_page=True)
 
             context.close()
         assert not errors, errors

@@ -92,15 +92,21 @@ try:
 
         page.wait_for_function("TacticalGame.stageId() === 'academic-tower-turn-01-que'")
         assert page.locator("#tutorialView").is_visible()
-        page.locator('[data-mvp-detail="task-words"] summary').click()
-        page.locator('[data-academic-word="卻"]').click()
-        assert "그런데" in page.locator("#sheet").inner_text()
-        page.locator("#sheet .sheetactions button").click()
-        choose(page,'meaning-relation','contrast');choose(page,'meaning-confirm');choose(page,'meaning-next')
-        choose(page,'meaning-source','age');choose(page,'meaning-confirm')
-        saved=page.evaluate('state.academicTower')
-        page.reload();page.wait_for_function('!!window.AcademicTowerRuntime');assert page.evaluate('GameFlow.resume()')
-        assert page.evaluate('state.academicTower')==saved
+        assert "그런데" in page.locator(".v03MeaningBar").inner_text()
+        assert page.locator('[data-academic-action="v03-explore"]').count() == 2
+        assert page.locator('.fs-svg').count() >= 1
+        choose(page, 'v03-toggle-gloss')
+        assert page.locator('.v03GlossChip').count() >= 2
+        choose(page, 'v03-gloss', '偏僻')
+        assert '외지다' in page.locator('.v03GlossDetail').inner_text()
+        choose(page, 'v03-explore', 'erqie')
+        choose(page, 'v03-next')
+        assert page.locator('.fs-svg').count() == 0
+        choose(page, 'v03-answer', 'same-add')
+        assert page.locator('.fs-svg.fs-pending').count() >= 1
+        saved = page.evaluate('state.academicTower')
+        page.reload(); page.wait_for_function('!!window.AcademicTowerRuntime'); assert page.evaluate('GameFlow.resume()')
+        assert page.evaluate('state.academicTower') == saved
         solve(page)
         if page.locator('[data-academic-action="finish-mvp"]').count():
             choose(page, "finish-mvp")
@@ -142,25 +148,23 @@ try:
         assert page.locator('[data-room-id="academic-tower-turn-04-faner"]').get_attribute("data-state") == "available"
 
         page.locator('[data-room-id="academic-tower-turn-04-faner"]').click()
-        replacement_records = " ".join(page.locator(".academicMvpSource").all_inner_texts())
-        assert "水量增加了" in replacement_records
-        assert "수량이 늘었다" not in replacement_records
-        choose(page, "select-result", "stopped")
-        choose(page, "select-slot", "actual")
-        choose(page, "select-result", "stopped")
-        choose(page, "submit-results")
-        assert "실제로 생긴 결과" in page.locator(".academicMvpFeedback" if page.locator(".academicTowerMvp").count() else "#status").inner_text()
-        choose(page, "select-slot", "absent")
-        choose(page, "select-result", "faster")
-        choose(page, "submit-results")
-        assert "反而" in page.locator(".academicMvpMemo").inner_text()
-        choose(page, "next-case")
-        choose(page,'select-result','normal');choose(page,'submit-results')
-        saved=page.evaluate('state.academicTower')
-        page.reload();page.wait_for_function('!!window.AcademicTowerRuntime');assert page.evaluate('GameFlow.resume()')
-        assert page.evaluate('state.academicTower')==saved
-        choose(page, "select-result", "stop")
-        choose(page, "submit-results")
+        assert page.locator('[data-academic-action="v03-explore"]').count() == 3
+        assert page.locator('.fs-svg').count() >= 1
+        choose(page, 'v03-explore', 'faner')
+        choose(page, 'v03-next')
+        assert "水車" in page.locator(".v03SourceText").inner_text()
+        assert page.locator('.fs-svg').count() == 0
+        choose(page, 'v03-answer', 'faster')
+        assert page.locator('.fs-svg.fs-pending').count() >= 1
+        assert "정반대" in page.locator('.v03Feedback').inner_text()
+        choose(page, 'v03-answer', 'stopped')
+        assert page.locator('.fs-svg').count() >= 1 and page.locator('.fs-svg.fs-pending').count() == 0
+        choose(page, 'v03-next')
+        choose(page, 'v03-answer', 'stopped-soon')
+        saved = page.evaluate('state.academicTower')
+        page.reload(); page.wait_for_function('!!window.AcademicTowerRuntime'); assert page.evaluate('GameFlow.resume()')
+        assert page.evaluate('state.academicTower') == saved
+        solve(page)
         choose(page, "finish-mvp")
         page.locator("#flowNext").wait_for(state="visible")
         page.locator("#flowNext").click()
@@ -171,20 +175,23 @@ try:
         assert page.locator('[data-room-id="academic-tower-turn-05-synthesis"]').get_attribute("data-state") == "available"
 
         page.locator('[data-room-id="academic-tower-turn-05-synthesis"]').click()
-        def check_synthesis(page,task,phase):
-            if task['id']=='safety-scope':
-                original=page.locator('[data-academic-zone="original"]').inner_text()
-                assert '雖然增加水量可以讓水流更快' in original
-                assert '反而可能損壞' in original
-                assert page.locator('.academicMeaningPath.actual').count()==0
-                assert page.locator('.academicMeaningPath.possible').count()==1
-            if task['id']=='reread':
-                original=page.locator('[data-academic-zone="original"]').inner_text()
-                assert '第一次增加水量後' in original and '安全範圍' in original and '＿＿' not in original
-            if task['id']=='dispatch' and phase=='initial':
-                choose(page,'meaning-relation','decision-3');choose(page,'meaning-confirm')
+        def check_synthesis(page, blank, phase):
+            if blank.get('sign'):
+                if phase in ('initial', 'selected'):
+                    assert page.locator('.v03FlowStage .fs-svg').count() == 0, (blank['id'], phase)
+                elif phase == 'confirmed':
+                    assert page.locator('.v03FlowStage.v03RevealPanel .fs-svg').count() == 1, blank['id']
+            if blank['id'] == 'r1' and phase == 'initial':
+                choose(page, 'select-connector', '竟然')
+                choose(page, 'submit-connector')
+                assert page.locator('.v03FlowStage .fs-svg').count() == 0
+                assert page.locator('.academicMvpFeedback').get_attribute('data-verdict') == 'incorrect'
+            if blank['id'] == 'dispatch' and phase == 'initial':
+                choose(page, 'select-connector', '舊圖已經記下確切的安全水量刻度，工坊可直接照圖操作不必再測。')
+                choose(page, 'submit-connector')
                 assert '정확한 적정량' in page.locator('.academicMvpFeedback').inner_text()
-        solve(page,check_synthesis)
+                assert page.locator('.v03FlowStage .fs-svg').count() == 0
+        solve(page, check_synthesis)
         choose(page, "finish-mvp")
         page.locator("#flowNext").wait_for(state="visible")
         assert "기록과 전달할 판단을 정리함" in page.locator("#completionBar").inner_text()

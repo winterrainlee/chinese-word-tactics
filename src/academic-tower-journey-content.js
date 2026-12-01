@@ -247,6 +247,28 @@
         { speaker: 'towerResearcher', zh: '「完全沒用」說起來最輕鬆，也最容易漏掉有用的線索。肯退一步把話說準，比說得響亮難得多。', ko: '‘전혀 쓸모없다’고 잘라 말하는 게 제일 쉽고, 또 유용한 단서를 놓치기도 제일 쉽지. 한 걸음 물러나 말을 정확히 쓰는 게 목소리 크게 말하는 것보다 훨씬 어려운 일이야.' },
         { speaker: 'towerResearcher', zh: '這疊明天送回管理人員那裡。哪天鎮上要坐下來商量大事，今天練出的這點耐心會用得上。', ko: '이 묶음은 내일 관리자들에게 돌려보내야겠네. 언젠가 마을 사람들이 한자리에 모여 큰일을 의논하게 되면, 오늘 들인 이 차분함이 분명 쓸모가 있을 거야.' }
       ]
+    },
+    'academic-tower-f3-er-progression-intro': {
+      id: 'academic-tower-f3-er-progression-intro', chapterId: 'academic-tower-research',
+      titleKo: '원인·방법·진전', background: 'academic-tower',
+      placeZh: '學術塔三樓', placeKo: '학술탑 3층 · 현장 답사·검증실',
+      beats: [
+        { speaker: 'narrator', zh: '三樓桌上攤著幾張水渠檢修單，紅筆在段落之間畫出了一道道長短不一的箭頭。', ko: '3층 탁자 위에는 수로 점검표 몇 장이 펼쳐져 있었고, 문단 사이마다 붉은 붓으로 크기가 다른 화살표들이 그어져 있었다.' },
+        { speaker: 'boy', zh: '這些箭頭看起來都在往後指，它們的意思一樣嗎？', ko: '이 화살표들은 다 뒤쪽을 가리키는 것 같은데, 뜻이 다 똑같은 건가요?' },
+        { speaker: 'towerResearcher', zh: '看方向都很像，寫在報告裡卻差很多。有的是原因帶出結果，有的是靠方法做到，還有的會往下一階段推進。', ko: '방향만 보면 비슷해 보여도 보고서에 적히면 뜻이 크게 달라져. 원인이 결과를 낳는 것도 있고, 방법으로 해낸 것도 있고, 다음 단계로 밀고 나가는 것도 있거든.' },
+        { speaker: 'boy', zh: '如果全看成一樣的順接，就會分不清哪些已經發生、哪些是下一步計畫了。', ko: '전부 똑같은 순접으로 읽어 버리면, 이미 일어난 일과 다음 단계 계획을 헷갈리겠네요.' },
+        { speaker: 'towerResearcher', zh: '沒錯。先把這三種推進的語氣分清楚，以後看現場報告才不會把原因和對策混成一團。', ko: '맞아. 먼저 이 세 가지 전개 결을 또렷하게 나눠 둬야 나중에 현장 보고서를 읽을 때 원인과 대책이 뒤섞이지 않아.' }
+      ]
+    },
+    'academic-tower-f3-er-progression-result': {
+      id: 'academic-tower-f3-er-progression-result', chapterId: 'academic-tower-research',
+      titleKo: '세 결로 나눈 보고서', background: 'academic-tower',
+      placeZh: '學術塔三樓', placeKo: '학술탑 3층 · 현장 답사·검증실',
+      beats: [
+        { speaker: 'narrator', zh: '少年把核對好的暗渠修補單放回木盤。原因、方法與下一步安排，各自落在了清楚的位置上。', ko: '소년은 대조를 마친 암거 보수표를 나무 쟁반에 돌려놓았다. 원인, 방법, 다음 일정이 각자 제자리에 분명하게 나뉘었다.' },
+        { speaker: 'boy', zh: '原來長長的檢修報告拆開來，就是先交代問題怎麼來的，再寫怎麼鎖定位置，最後才安排修補。', ko: '길어 보이던 점검 보고서도 뜯어보니 문제가 왜 생겼는지 밝히고, 어떻게 지점을 찾았는지 적은 다음, 마지막에 보수 일정을 잡는 흐름이네요.' },
+        { speaker: 'towerResearcher', zh: '讀得很好。能一邊往前讀、一邊看出句子是停在結果還是正要跨進下一步，報告再長也不會亂。', ko: '아주 잘 읽었어. 앞에서부터 밀고 읽으면서 이 문장이 결과에 머무는지, 다음 단계로 넘어가려는지 구분할 수 있으면 보고서가 아무리 길어도 흐트러지지 않아.' }
+      ]
     }
   });
 
@@ -350,6 +372,16 @@
         { type: 'story', id: 'academic-tower-f4-judgment-intro', requires: ['story:academic-tower-arrival'] },
         { type: 'stage', id: 'academic-tower-turn-03c-epistemic', requires: ['story:academic-tower-f4-judgment-intro'], returnToRegionHubAfter: 'academic-tower' },
         { type: 'story', id: 'academic-tower-f4-judgment-result', requires: ['stage:academic-tower-turn-03c-epistemic'], returnToRegionHubAfter: 'academic-tower' }
+      ]
+    },
+    {
+      id: 'academic-tower-optional-f3-er-progression', regionId: 'academic-tower',
+      plannedStageCount: 1, nameKo: '3층 · 원인·방법·진전', stageLabel: '연구',
+      revealRequires: ['story:academic-tower-arrival'], chooseOnMap: true,
+      sequence: [
+        { type: 'story', id: 'academic-tower-f3-er-progression-intro', requires: ['story:academic-tower-arrival'] },
+        { type: 'stage', id: 'academic-tower-turn-04b-er-progression', requires: ['story:academic-tower-f3-er-progression-intro'], returnToRegionHubAfter: 'academic-tower' },
+        { type: 'story', id: 'academic-tower-f3-er-progression-result', requires: ['stage:academic-tower-turn-04b-er-progression'], returnToRegionHubAfter: 'academic-tower' }
       ]
     }]
   });

@@ -244,12 +244,39 @@
   const source = (label,zh,ko='') => '<div class="academicErSourceLine"><small>' + html(label) +
     '</small><p lang="zh-Hant">' + html(zh) + '</p>' +
     (ko ? '<p class="academicErTranslation">' + html(ko) + '</p>' : '') + '</div>';
-  const choice = (action,id,text,state,extra='') => '<button type="button" class="academicMvpChoice academicErChoice' +
+  const choice = (action,id,text,state,extra='',lang='') => '<button type="button" class="academicMvpChoice academicErChoice' +
     (state===id ? ' selected' : '') + '" data-academic-action="' + html(action) +
-    '" data-value="' + html(id) + '" aria-pressed="' + (state===id) +
-    '">' + html(text) + (extra ? '<small>' + html(extra) + '</small>' : '') + '</button>';
-  const controls = (list,action,state) => '<div class="academicErChoices">' +
-    list.map(([id,label,sub])=>choice(action,id,label,state,sub)).join('') + '</div>';
+    '" data-value="' + html(id) + '" aria-pressed="' + (state===id) + '"' +
+    (lang ? ' lang="' + html(lang) + '"' : '') +
+    '>' + html(text) + (extra ? '<small>' + html(extra) + '</small>' : '') + '</button>';
+  const controls = (list,action,state,lang='zh-Hant') => '<div class="academicErChoices">' +
+    list.map(([id,label,sub])=>choice(action,id,label,state,sub,lang)).join('') + '</div>';
+  const glossDrawer = (key,items,note='') =>
+    '<details class="academicErGloss" data-mvp-detail="' + html(key) + '">' +
+    '<summary>표현 · 어휘 힌트 보기</summary>' +
+    '<div class="academicErGlossBody"><ul class="academicErGlossList">' +
+    items.map(([zh,pron,ko])=>
+      '<li><strong lang="zh-Hant">' + html(zh) + '</strong>' +
+      '<span class="academicErGlossPron">' + html(pron) + '</span>' +
+      '<span>' + html(ko) + '</span></li>'
+    ).join('') +
+    '</ul>' + (note ? '<p class="academicErGlossNote">' + html(note) + '</p>' : '') +
+    '</div></details>';
+  const flowSign = (signId,opts={}) => {
+    const fn = globalThis.FlowSigns && typeof globalThis.FlowSigns.svg === 'function' ? globalThis.FlowSigns.svg : null;
+    return fn ? fn(signId,opts) : '';
+  };
+  const flowPanel = (signId,word,caption='',compact=false) => {
+    const svg = flowSign(signId,compact ? { mini:true } : {});
+    if (!svg) return '';
+    return '<div class="academicErFlowPanel' + (compact ? ' compact' : '') + '" data-flow-sign="' + html(signId) + '">' +
+      '<div class="academicErFlowHead"><strong lang="zh-Hant">' + html(word) + '</strong>' +
+      (caption ? '<span>' + html(caption) + '</span>' : '') + '</div>' + svg + '</div>';
+  };
+  const flowMini = signId => {
+    const svg = flowSign(signId,{ mini:true });
+    return svg ? '<div class="academicErFlowMini" data-flow-sign="' + html(signId) + '">' + svg + '</div>' : '';
+  };
   const waterDiagram = (found) => '<div class="academicErWaterDiagram' + (found?' found':'') +
     '" role="img" aria-label="' + (found
       ? '공방 수로 왼쪽 돌벽에 작은 네모난 틈이 드러났어. 실제 방향은 잎의 움직임을 관찰해야 해.'
@@ -330,9 +357,9 @@
       ? '先記下孔口的位置和水流方向，進而規劃在確認安全後觀察下游出口。'
       : '先記下孔口的位置和水流方向，進而安排查閱後來的修繕紀錄。';
     return '<div class="academicErFinalReport" aria-label="소년과 연구원이 완성한 현장 조사 기록">' +
-      '<div><small>확인한 결과 · 從而</small><p lang="zh-Hant">我們對照現場和原圖，從而確認這裡有一條原圖沒有標出的通道。</p></div>' +
-      '<div><small>필요한 조치 · 因而</small><p lang="zh-Hant">現場發現有水從原圖未標出的通道流出，因而需要通知管理人員，請他們核對紀錄。</p></div>' +
-      '<div><small>다음 조사 · 進而</small><p lang="zh-Hant">' + html(next) + '</p></div></div>';
+      '<div><small>확인한 결과 · 從而</small><p lang="zh-Hant">我們對照現場和原圖，從而確認這裡有一條原圖沒有標出的通道。</p>' + flowMini('conger') + '</div>' +
+      '<div><small>필요한 조치 · 因而</small><p lang="zh-Hant">現場發現有水從原圖未標出的通道流出，因而需要通知管理人員，請他們核對紀錄。</p>' + flowMini('yiner') + '</div>' +
+      '<div><small>다음 조사 · 進而</small><p lang="zh-Hant">' + html(next) + '</p>' + flowMini('jiner') + '</div></div>';
   };
   const section = (name,body,kind,author='') => '<section class="' + (kind==='original'?'academicOriginal':'academicMvpMemo') +
     ' academicErZone" data-academic-zone="' + kind + '"' +
@@ -350,6 +377,10 @@
     let original='',work='';
     const d=s.drafts, done=s.phase==='review' || s.phase==='complete';
     if (s.taskIndex===0) {
+      const t1Gloss = done
+        ? [['石壁','ㄕˊ ㄅㄧˋ','돌벽'], ['高水位','ㄍㄠ ㄕㄨㄟˇ ㄨㄟˋ','높은 수위'],
+           ['痕跡','ㄏㄣˊ ㄐㄧ','흔적, 자국'], ['石縫','ㄕˊ ㄈㄥˋ','돌틈, 석틈'], ['卡著','ㄎㄚˇ ㄓㄜ˙','걸려·끼어 있다']]
+        : [['石壁','ㄕˊ ㄅㄧˋ','돌벽'], ['高水位','ㄍㄠ ㄕㄨㄟˇ ㄨㄟˋ','높은 수위'], ['痕跡','ㄏㄣˊ ㄐㄧ','흔적, 자국']];
       original='<p class="academicErSubinfo">A · 상류 수위 눈금과 돌벽</p>' +
         upstreamDiagram(s) +
         '<p class="academicErHint">높은 물 자국은 이미 봤어. 돌벽 주변을 더 살펴보자.</p>' +
@@ -364,28 +395,39 @@
       work=source('소년이 이미 기록한 관찰','石壁上留著這次大雨的高水位痕跡。') +
         question('이번 큰비에 물이 여기까지 올라왔음을 보여 주는 또 다른 흔적은?') +
         (done
-          ? tentative('石壁上留著這次大雨的高水位痕跡，而且高處的石縫裡還卡著草葉。')
+          ? tentative('石壁上留著這次大雨的高水位痕跡，而且高處的石縫裡還卡著草葉。') +
+            flowPanel('erqie','而且','같은 방향 근거 추가')
           : s.t1ObservedIds.includes('a-grass-high')
             ? '<p class="academicErHint">방금 살펴본 높은 석틈의 풀잎을 이번 큰비의 흔적에 더할 수 있어.</p>'
             : '<p class="academicErHint">그림에서 높은 석틈을 관찰하면 새 흔적을 메모에 더할 수 있어.</p>') +
         (s.t1CurrentRecorded
           ? '<p class="academicErToday"><strong>오늘의 관측</strong> · 지금 수면은 이번 큰비 때 남은 물 자국보다 낮아.</p>'
           : '') +
+        glossDrawer('er-gloss-t1',t1Gloss) +
         '<div class="academicErWordHelp">' + wordBtn('而且') + '</div>' + verdict(s);
     } else if (s.taskIndex===1) {
       original=routeDiagram() +
         source('B · 수문 관리 담당자의 기록','管理人員在雨後調整過進水口，現在仍有水流進工坊水道。') +
-        source('C · 소년의 현재 관찰','到了工坊附近，水流沒有我原先想的那麼急。',
-          '큰비 뒤 더 거셀 줄 알았지만 소년의 예상보다 약했어. 평소보다 낮다고 측정한 것은 아니야.');
+        source('C · 소년의 현재 관찰','到了工坊附近，水流沒有我原先想的那麼急。');
       work=question('두 사실을 함께 기록한다면 어디까지 말할 수 있을까?') +
         (done
           ? tentative('進水口還有水流入工坊水道。然而，到了工坊附近，水流沒有少年預想的那麼急。') +
-            '<p class="academicErHint">둘 다 사실이지만 원인은 아직 몰라. 연구원은 B~C의 안전한 점검길을 확인하자고 해.</p>'
+            '<p class="academicErHint">둘 다 사실이지만 원인은 아직 몰라. 연구원은 B~C의 안전한 점검길을 확인하자고 해.</p>' +
+            flowPanel('raner','然而','앞 사실 유지 · 방향 전환')
           : controls([
-            ['check-between-b-c','B의 유입과 C의 예상 밖 흐름을 둘 다 남기고, 원인은 보류한다.'],
-            ['deny-b-intake','C의 흐름이 약하니 B의 유입 기록은 잘못됐을 거야.'],
-            ['conclude-gate-broken','수문 조절이 고장의 원인이라고 확정해 보고한다.']
+            ['check-between-b-c','進水口仍有水流入，然而工坊附近的水流偏弱，原因先保留，再往中間路段確認。'],
+            ['deny-b-intake','工坊水流既然偏弱，就表示進水口仍有水流入的紀錄一定寫錯了。'],
+            ['conclude-gate-broken','水流沒有預想的那麼急，所以可以直接認定是水門調節出了故障。']
           ],'er-select',s.selected)) +
+        glossDrawer('er-gloss-t2',[
+          ['進水口','ㄐㄧㄣˋ ㄕㄨㄟˇ ㄎㄡˇ','수로로 물이 들어오는 입구'],
+          ['調整','ㄊㄧㄠˊ ㄓㄥˇ','조절하다, 조정하다'],
+          ['偏弱','ㄆㄧㄢ ㄖㄨㄛˋ','다소 약하다'],
+          ['保留','ㄅㄠˇ ㄌㄧㄡˊ','(원인·결론을) 보류하다'],
+          ['路段','ㄌㄨˋ ㄉㄨㄢˋ','구간'],
+          ['認定','ㄖㄣˋ ㄉㄧㄥˋ','단정하다'],
+          ['故障','ㄍㄨˋ ㄓㄤˋ','고장']
+        ],'C의 기록은 큰비 뒤 더 거셀 줄 알았던 소년의 예상보다 약했다는 관찰이야. 평소 수위보다 낮다고 측정한 것은 아니야.') +
         '<div class="academicErWordHelp">' + wordBtn('然而') + '</div>' + verdict(s);
     } else if(s.taskIndex===2) {
       original='<p class="academicErSubinfo">B~C 사이 · 조금 전 도식의 미조사 구간</p>' +
@@ -399,11 +441,20 @@
       work=question(s.openingFound ? '공방으로 이어지는 수로에서 물 일부는 어디로 움직일까?' : '소리가 나는 쪽을 살펴보자.') +
         (s.openingFound ? (done ?
           '<p class="academicErPreview"><span>원래 물길 · 공방 방향</span><span>새로 확인한 갈래 · 일부가 옆으로 유출</span></p>' +
-          tentative('原以為水會順著水道流向工坊，沒想到有一部分反而從旁邊的孔口流走了。') :
+          tentative('原以為水會順著水道流向工坊，沒想到有一部分反而從旁邊的孔口流走了。') +
+          flowPanel('faner','反而','예상 방향과 정반대') :
           controls([
-            ['flow-out','수로의 물 일부가 측벽의 틈으로 갈라져 나가.'],
-            ['flow-in','수풀 쪽 물이 틈을 통해 수로에 합쳐져.']
-          ],'er-select',s.selected)) :
+            ['flow-out','原本流向工坊的水，有一部分反而從側壁的孔口分流出去。'],
+            ['flow-in','樹叢那邊的積水順著石壁孔口匯進了這條工坊水道。']
+          ],'er-select',s.selected)) +
+          glossDrawer('er-gloss-t3',[
+            ['側壁','ㄘㄜˋ ㄅㄧˋ','옆벽, 측벽'],
+            ['孔口','ㄎㄨㄥˇ ㄎㄡˇ','구멍 입구, 작은 틈'],
+            ['分流','ㄈㄣ ㄌㄧㄡˊ','물줄기가 갈라져 나가다'],
+            ['樹叢','ㄕㄨˋ ㄘㄨㄥˊ','수풀, 덤불'],
+            ['積水','ㄐㄧ ㄕㄨㄟˇ','고인 물'],
+            ['匯進','ㄏㄨㄟˋ ㄐㄧㄣˋ','합류해 들어가다']
+          ]) :
           '<p class="academicErHint">이 수로는 공방으로 이어져 있어. 소년은 수풀 옆에서도 물소리가 들리는 이유가 궁금해졌어.</p>') +
         '<div class="academicErWordHelp">' + wordBtn('反而') + '</div>' + verdict(s);
     } else if(s.taskIndex===3) {
@@ -411,30 +462,47 @@
         original='<p class="academicErSubinfo">D · T3에서 찾은 바로 그 입구</p>' +
           stoneDiagram(s.t4Inspected) +
           (s.t4Inspected
-            ? source('가까이서 확인한 돌벽','石壁上的孔口很整齊，還留著反覆鑿刻的痕跡。',
-                '네모난 모서리를 따라 도구 자국이 반복돼.')
+            ? source('가까이서 확인한 돌벽','石壁上的孔口很整齊，還留著反覆鑿刻的痕跡。')
             : '<p class="academicErHint">이 틈이 비로 생겼을까? 돌벽의 표면을 더 가까이 살펴볼 수 있어.</p>' +
               '<button type="button" class="academicMvpChoice academicErInspect" data-academic-action="er-inspect-d">돌벽의 모서리와 표면 살펴보기</button>');
         work=question('이 틈은 비로 생긴 균열일까?') +
           (s.t4Inspected
-            ? controls([['artificial-passage','자연 균열이 아니라 사람이 도구로 만든 통로'],
-                        ['natural-crack','큰비에 자연히 깨진 돌벽']],
-                'er-select',s.selected)
+            ? controls([['artificial-passage','這不是大雨沖出的自然裂縫，而是有人用工具鑿出的通道。'],
+                        ['natural-crack','這只是大雨沖刷石壁後自然裂開的縫隙。']],
+                'er-select',s.selected) +
+              glossDrawer('er-gloss-t4a',[
+                ['整齊','ㄓㄥˇ ㄑㄧˊ','가지런하다, 반듯하다'],
+                ['反覆','ㄈㄢˇ ㄈㄨˋ','반복해서'],
+                ['鑿刻','ㄗㄠˊ ㄎㄜˋ','끌 등으로 쪼고 새기다'],
+                ['沖刷','ㄔㄨㄥ ㄕㄨㄚ','물살이 씻어 내다'],
+                ['裂縫','ㄌㄧㄝˋ ㄈㄥˋ','갈라진 틈, 균열'],
+                ['通道','ㄊㄨㄥ ㄉㄠˋ','통로']
+              ],'원문: 돌벽의 구멍 입구가 가지런하고 반복해 쪼아 낸 자국이 남아 있어.')
             : '<p class="academicErHint">그림을 더 자세히 관찰한 뒤 어느 해석에 근거가 있는지 정해 보자.</p>') +
           '<div class="academicErWordHelp">' + wordBtn('而是') + '</div>' + verdict(s);
       } else {
         original=stoneDiagram(true)+planComparison() +
-          source('연구원이 가진 원래 설계도','原圖沒有標出這個孔。',
-            '이후에 만든 변경·보수 기록이 있는지는 아직 조사하지 않았어.');
+          source('연구원이 가진 원래 설계도','原圖沒有標出這個孔。');
         work=tentative('這不是大雨沖出的裂縫，而是有人鑿出的通道。') +
+          flowPanel('ershi','而是','앞 추측 부정 · 사실 정정',true) +
           question('원래 설계도 한 장으로 어디까지 말할 수 있지?') +
           (done
-            ? tentative('圖上沒有標這條通道而已。後來有沒有修改紀錄，還需要再查。')
+            ? tentative('圖上沒有標這條通道而已。後來有沒有修改紀錄，還需要再查。') +
+              flowPanel('eryi','而已','범위를 여기까지로 한정')
             : controls([
-              ['scope-original-only','원래 도면에 표시가 없어. 이후 변경 기록은 아직 몰라.'],
-              ['scope-all-records-missing','원래 도면에 없으니 이후 변경 기록도 전혀 없을 거야.'],
-              ['scope-theft-certain','사람이 팠고 물이 나가니 절도가 확실해.']
+              ['scope-original-only','目前只確認原圖沒有標出這條通道而已，後來有沒有修繕紀錄還不能確定。'],
+              ['scope-all-records-missing','既然原圖沒有標出，後來就絕對不會有任何修改或補建紀錄。'],
+              ['scope-theft-certain','有人鑿孔又有水流走，這就足以斷定是有人蓄意偷水。']
             ],'er-select',s.selected)) +
+          glossDrawer('er-gloss-t4b',[
+            ['原圖','ㄩㄢˊ ㄊㄨˊ','원래 설계도·도면'],
+            ['標出','ㄅㄧㄠ ㄔㄨ','표시해 두다'],
+            ['修繕','ㄒㄧㄡ ㄕㄢˋ','보수, 수리'],
+            ['補建','ㄅㄨˇ ㄐㄧㄢˋ','추가로 짓다'],
+            ['斷定','ㄉㄨㄢˋ ㄉㄧㄥˋ','단정하다'],
+            ['蓄意','ㄒㄩˋ ㄧˋ','고의로, 일부러'],
+            ['偷水','ㄊㄡ ㄕㄨㄟˇ','물을 몰래 끌어 쓰다']
+          ],'지금 가진 것은 원래 설계도 한 장뿐이고, 이후의 변경·보수 기록은 아직 조사하지 않았어.') +
           '<div class="academicErWordHelp">' + wordBtn('而是') + wordBtn('而已') + '</div>' + verdict(s);
       }
     } else if(s.taskIndex===4) {
@@ -447,21 +515,30 @@
       work=question('확인한 결과와 다음 계획을 구별해 기록하자.') +
         (done ? finalReport(d) : (
         '<div class="academicErRecordRow"><small>從而 · 조사로 실제 확인한 결과</small>' +
-        controls([['method-compare','D 현장과 원래 도면을 대조해 미표시 통로를 확인했어.'],
-          ['method-guess','C의 흐름이 예상보다 약한 것만으로 새 통로를 확인했어.']],
+        controls([['method-compare','對照現場與原圖，從而確認此處有一條原圖未標出的通道。'],
+          ['method-guess','單憑 C 點水流比預想弱，就能從而確認石壁上一定有新通道。']],
           'er-note',d.method || '').replaceAll('data-value="method-compare"','data-value="method:method-compare"')
           .replaceAll('data-value="method-guess"','data-value="method:method-guess"') +
         '</div><div class="academicErRecordRow"><small>因而 · 지금 필요한 전달</small>' +
-        controls([['notify-manager','관리자에게 새 통로와 현재 유출을 알리고 변경 기록 확인을 요청해.'],
-          ['close-opening','D가 C의 원인이라고 단정해서 수문 조절을 요구해.']],
+        controls([['notify-manager','現場已有水從未標出的通道流出，因而先通知管理人員並請其核對紀錄。'],
+          ['close-opening','已認定此孔口就是 C 點水弱的全部原因，因而要求立刻封閉並重調水門。']],
           'er-note',d.action || '').replaceAll('data-value="notify-manager"','data-value="action:notify-manager"')
           .replaceAll('data-value="close-opening"','data-value="action:close-opening"') +
         '</div><div class="academicErRecordRow"><small>進而 · 다음 조사 질문 (둘 다 가능한 계획)</small>' +
-        controls([['inquiry-records','나중의 변경·보수 기록을 찾아볼 계획'],
-          ['inquiry-outlet','안전을 확인한 뒤 하류 출구를 살펴볼 계획']],
+        controls([['inquiry-records','先記下孔口位置與水流方向，進而安排查閱後來的修繕紀錄。'],
+          ['inquiry-outlet','先記下孔口位置與水流方向，進而規劃在確認安全後查看下游出口。']],
           'er-note',d.inquiry || '').replaceAll('data-value="inquiry-records"','data-value="inquiry:inquiry-records"')
           .replaceAll('data-value="inquiry-outlet"','data-value="inquiry:inquiry-outlet"') +
         '<p class="academicErHint">두 선택 모두 타당해. 아직 완료한 조사가 아니라 앞으로의 계획이야.</p></div>')) +
+        glossDrawer('er-gloss-t5',[
+          ['對照','ㄉㄨㄟˋ ㄓㄠˋ','대조하다, 비교하다'],
+          ['單憑','ㄉㄢ ㄆㄧㄥˊ','오직 ~만 가지고'],
+          ['核對','ㄏㄜˊ ㄉㄨㄟˋ','대조 확인하다'],
+          ['封閉','ㄈㄥ ㄅㄧˋ','막다, 폐쇄하다'],
+          ['查閱','ㄔㄚˊ ㄩㄝˋ','찾아보다, 열람하다'],
+          ['規劃','ㄍㄨㄟ ㄏㄨㄚˋ','계획하다, 기획하다'],
+          ['下游出口','ㄒㄧㄚˋ ㄧㄡˊ ㄔㄨ ㄎㄡˇ','하류 출구']
+        ]) +
         '<div class="academicErWordHelp">' + wordBtn('從而') + wordBtn('因而') + wordBtn('進而') + '</div>' + verdict(s);
     }
     const evidenceTitle=['현장 관찰','관측 자료','현장 관찰','현장·도면 대조','관측 기록'][s.taskIndex];
