@@ -1,7 +1,7 @@
 # 언어 학습·직독직해 감사 — 진행 상황판 (Progress Log)
 
 - **최종 갱신:** 2026-12-01
-- **기준 커밋:** 학술탑 1·3층 v0.3 공통 뼈대 정렬 반영 완료 (`main` 푸시·iPhone Safari 실기기 확인 대기 · 이전 기준 `fd5ac23`)
+- **기준 커밋:** `4f4888a` (`main` 푸시 · GitHub Pages 배포 · **Step 4 학술탑 1차 개편 완료** · 이전 기준 `fd5ac23`)
 - **기존 저장·해금·`tower-reading-p1-test/`·`tower-reading-v03-pilot/` 상태:** 무변경 보존
 
 ---
@@ -18,8 +18,8 @@
 | **Phase 4** | 핵심 아키텍처 결정표(**ADR-01~07**) 및 4단계 수직 슬라이스 로드맵 **사용자 확정** | **완료** | [04-ARCHITECTURE-DECISIONS.md](04-ARCHITECTURE-DECISIONS.md) |
 | **Step 1 (파일럿)** | `tower-reading-v03-pilot/` (2층 4탭 `固然·雖然·縱然·依然` + 4층 4탭 `顯然·必然·當然·不盡然`) — 미니멀 표지판 SVG(ADR-07), **조정안 A**, 학습/적용 소재 분리, 답 선택 후 도식 공개, 스포일러·불필요 안내문 제거 | **완료 (실기기 방향 합의)** | `9dc9489` → `19b7e1b` → `88d1023` → `350bdbc` → `413a2a9` · [tower-reading-v03-pilot/](../../tower-reading-v03-pilot/index.html) |
 | **Step 2 (단어장·리더)** | 단어장 「혼동 비교」 횡단 도감 (**안 C 확장형 진도 연동** + `연습하러 가기/다시 연습하기` 직행 + 공용 `FlowSigns` SVG + 같은 한자 `然·而·지시` 색인) + `읽기 연습` 하단 `표지어 비교 (N)` 서랍 비침습 연결 | **완료 (실기기 만족 확인)** | `caa4707` → `9502d2d` · [flow-signs.js](../../src/flow-signs.js), [lexicon-confusion-content.js](../../src/lexicon-confusion-content.js), [lexicon-runtime.js](../../src/lexicon-runtime.js), [reader-runtime.js](../../src/reader-runtime.js) |
-| **Step 4 (이번 반영)** | 학술탑 **5개 기능 층 허브 개편·1~5층 진입부 통일** · v0.3 공용 엔진 본편 통합(**1층 `1-1~1-4` + `1-5` 복원 정제 · 2층 `2-1` · 3층 `3-3` 신설 + `3-4 04A` 중국어화 · 4층 `4-1`**) · 1장 조작 마찰 3곳 패치 · 장별 격리 시험판(`playtest.html`) | **구현·자동검증 완료 (실기기 확인 대기)** | `5e1250b` → `dd9dca8` → `fd5ac23` + 1·3층 정렬 · [playtest.html](../../playtest.html), [academic-tower-v03-runtime.js](../../src/academic-tower-v03-runtime.js), [academic-tower-er-04a-runtime.js](../../src/academic-tower-er-04a-runtime.js), [academic-tower-content.js](../../src/academic-tower-content.js) |
-| **Step 3** | **2장 회의소 01 · 끝마을 01** 원문 직접 지목 + `本鎮 / 該鎮` 관점 대조 + B2 후반 서면어 지시(`該·本·其·此·目前·暫時·限制`) 직독직해 개편 | **대기 (Step 4 후속)** | 설계 기준: [02-CHAPTER2-COUNCIL-BORDER-AUDIT.md](02-CHAPTER2-COUNCIL-BORDER-AUDIT.md) |
+| **Step 4 (학술탑 1차 개편)** | 학술탑 **5개 기능 층 허브 개편·1~5층 진입부 통일** · v0.3 공용 엔진 본편 통합(**1층 `1-1~1-4` + `1-5` 복원 정제 · 2층 `2-1` · 3층 `3-3`(`因為·因而·從而·進而`) 신설 + `3-4 04A` 중국어화 · 4층 `4-1`**) · 1장 조작 마찰 3곳 패치 · 장별 격리 시험판(`playtest.html`) | **완료 (실기기 확인 완료)** | `5e1250b` → `dd9dca8` → `fd5ac23` → `cf3c0a8` → `4f4888a` · [playtest.html](../../playtest.html), [academic-tower-v03-runtime.js](../../src/academic-tower-v03-runtime.js), [academic-tower-er-04a-runtime.js](../../src/academic-tower-er-04a-runtime.js), [academic-tower-content.js](../../src/academic-tower-content.js) |
+| **Step 3 (다음 착수)** | **2장 회의소 01 · 끝마을 01** 원문 직접 지목 + `本鎮 / 該鎮` 관점 대조 + B2 후반 서면어 지시(`該·本·其·此·目前·暫時·限制`) 직독직해 개편 | **다음 세션 착수 예정** | 설계 기준: [02-CHAPTER2-COUNCIL-BORDER-AUDIT.md](02-CHAPTER2-COUNCIL-BORDER-AUDIT.md) |
 | **Post-Audit 1** | **2장 완결 (P3 합동 회의 · 대도시 요청서 · 출발)** — `其·此·因此·前者/後者·上述` 서면어 재지칭과 2장 서사 마감 | **예정** | 기준: [CHAPTER2-STORYLINE-v0.1.md](../CHAPTER2-STORYLINE-v0.1.md), [COUNCIL-REFERENCE-EXPRESSIONS-v0.1.md](../COUNCIL-REFERENCE-EXPRESSIONS-v0.1.md) |
 | **Post-Audit 2** | **프롤로그~2장 전체 스토리라인 재점검 · 윤문 · 디테일 업** — 3장(대도시) 진입 전 물길마을 편 전체 대사·연결·어감·연출 마감 패스 | **예정** | 기준: [KOREAN-TITLE-SCENARIO-GUIDE-v0.1.md](../KOREAN-TITLE-SCENARIO-GUIDE-v0.1.md) |
 
@@ -69,17 +69,18 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
   - [01B §6](01B-ACADEMIC-TOWER-BLUEPRINT.md#6-전-층-공통-뼈대-vs-층별-특색-구분-2026-12-01-사용자-확정): 학술탑 전 층 공통 뼈대(`reading-v03` · `FlowSigns` · B2 후반 · 자유 진입)와 층별 특색(`1-5` 복원 cloze, 3층 `04A` 현장 답사 분리 등) 구분 확정.
   - `dd9dca8` · [playtest.html](../../playtest.html) + [src/playtest-runtime.js](../../src/playtest-runtime.js): 기기 본편 저장(`localStorage`)을 전혀 건드리지 않고 메모리 격리 저장소로 **1장 / 북쪽 숲 / 2장 / 학술탑** 진입 지점을 자유롭게 선택할 수 있는 별도 시험판 페이지 추가 (`tests/playtest-launcher.test.cjs` · `tests/smoke_playtest.py` 검증).
   - `fd5ac23` · 학술탑 허브 1~5층 진입부 통일(1안 적용): 1층 전용 `renderFloorOne`(어두운 가로 띠·연결선·별도 요약문·배지 예외)을 제거하고 전 층 동일 `renderFloor` 단일 카드 목록·`themeKo · noteKo` 요약·통일 배지(`이야기 연구`/`자유 연구`/`현장 답사`)로 정비, 3층 `04A` 번호를 `3-4`로 분리해 `3-1` 중복 해소 (`node tools/verify-content.cjs` 434개 단위검사·7개 감사 + Playwright 5종 통과).
-- **2026-12-01 (학술탑 1·3층 v0.3 공통 뼈대 정렬 3단계 완료):**
+- `cf3c0a8` **(2026-12-01 · 학술탑 1·3층 v0.3 공통 뼈대 정렬 3단계 완료):**
   - **1단계 (3층 `3-3` 자유 연구실 신설):** `academic-tower-turn-04b-er-progression`(`因而 · 從而 · 進而`) `reading-v03` 방, 도입·결말 이야기 2종 및 주음(90편·890문자열 감사 통과), 어휘 생애주기, 단어장 「혼동 비교」 3층 직행 연동 추가(큰비 전에도 3층 자유 진입 가능).
   - **2단계 (1층 `1-1~1-5` v0.3 전환 및 `1-5` 정제):** 안정 `stageId`·`STAGES` 순서·`stage.words`·해금·스토리·`04-faner` `ranPrelude`를 100% 보존한 채 `1-1~1-4`를 `reading-v03` B2 후반 복문·표지판 SVG·중국어 조작으로 전환, `1-5`는 구 `tasks` 덮어쓰기를 걷어내고 `connector-cloze`(B2 후반 밀도 · 메타 스포일러 질문 제거 · 확인 후 `FlowSigns` 공개)로 정제.
   - **3단계 (3층 `3-4 04A` 현장 답사 중국어화):** 기존 SVG 관찰 도면 3종·체크포인트 저장(`sideResearchProgress`)·G3 발견 계약을 100% 보존하면서 T2~T5 선택지를 중국어 현장 보고 문장으로 전환, 상시 번역 대신 접이식 어휘 힌트(`<details class="academicErGloss">`) 도입, 확인 후 `FlowSigns` SVG 공개 연동.
+  - 검증: `node tools/verify-content.cjs` 전수 통과 + Playwright 모바일 회귀 12종 전수 통과(`smoke_academic_tower*`, `smoke_tower_unlock_conditions`, `smoke_lexicon_confusion` Chromium·WebKit, `smoke_playtest`, `smoke_ux`, `smoke_journey*`).
+- `4f4888a` **(2026-12-01 · 3층 `3-3` `因為` vs `因而` 자리·방향 대조 추가 · 학술탑 1차 개편 완료):**
+  - `FlowSigns`에 `yinwei`(`因為 · 원인 앞`) 표지판 신설 및 `yiner`(`因而 · 결과 앞`) 짝 정비, 3층 `3-3` 비교 탭을 4탭(`因為·因而·從而·進而`)으로 확장(목표어 `stage.words` 불변), 단어장 「혼동 비교」 `conf-er-family`에도 `因為 vs 因而` 최소 대조쌍 추가 (`node tools/verify-content.cjs` + `smoke_lexicon_confusion.py` + `smoke_playtest.py` 통과 · 사용자 학술탑 1차 개편 완료 확정).
 
 ---
 
-## 4. 현재 대기 지점 & 다음 단계 (Step 4 실기기 확인 → Step 3 → 2장 완결 · 전체 윤문)
+## 4. 다음 세션 시작 지점 (Step 3 → 2장 P3 완결 → 1~2장 전체 윤문)
 
-1. **Step 4 실기기 확인 및 마무리 (대기):**
-   - 완료 항목: `5e1250b`(5층 허브·v0.3 본편 통합·1장 조작 3곳) · `dd9dca8`(장별 격리 `playtest.html`) · `fd5ac23`(1~5층 허브 진입부 통일 · 3층 `04A` `3-4` 분리) · 학술탑 1·3층 v0.3 공통 뼈대 정렬(`3-3` 신설 · `1-1~1-5` 정렬 · `3-4 04A` 중국어화).
-   - **후속 확인:** `playtest.html`을 통한 iPhone Safari 실기기 최종 확인 → 역할이 끝난 `tower-reading-p1-test/`·`tower-reading-v03-pilot/` 사후 청소 여부 결정.
-2. **Step 3 → 2장 P3 완결 (다음 주력 착수):** [02-CHAPTER2-COUNCIL-BORDER-AUDIT.md](02-CHAPTER2-COUNCIL-BORDER-AUDIT.md)를 기준으로 **2장 회의소 01 · 끝마을 01**을 원문 직접 지목 + `本鎮 / 該鎮` 관점 대조 중심으로 개편한 뒤, 흐름을 끊지 않고 **P3 합동 회의 · 대도시 요청서 · 출발**까지 이어 2장을 완결한다.
-3. **1~2장 전체 스토리라인 재점검 · 윤문 · 디테일 업:** 2장이 완결되면 3장(대도시)으로 넘어가기 전 프롤로그~2장(물길마을 편) 전체의 서사 연결·한중 대사 윤문·인물 톤·디테일을 전면 재점검한다. (학술탑 3~5층 빈 슬롯 채우기 및 `읽기 연습` 보강은 실수요에 맞춰 병행, `inn-layer-test/` 자산 경로 분리는 유지보수로 진행.)
+1. **Step 3 → 2장 P3 완결 (다음 주력 착수):** [02-CHAPTER2-COUNCIL-BORDER-AUDIT.md](02-CHAPTER2-COUNCIL-BORDER-AUDIT.md)를 기준으로 **2장 회의소 01 · 끝마을 01**을 원문 직접 지목 + `本鎮 / 該鎮` 관점 대조 중심으로 개편한 뒤, 흐름을 끊지 않고 **P3 합동 회의 · 대도시 요청서 · 출발**까지 이어 2장을 완결한다. (`playtest.html`의 `chapter2-world`로 실기기 즉시 검수 가능.)
+2. **1~2장 전체 스토리라인 재점검 · 윤문 · 디테일 업:** 2장이 완결되면 3장(대도시)으로 넘어가기 전 프롤로그~2장(물길마을 편) 전체의 서사 연결·한중 대사 윤문·인물 톤·디테일을 전면 재점검한다.
+3. **유지보수 · 후속 확장 슬롯 (필요 시 병행):** 역할이 끝난 `tower-reading-p1-test/`·`tower-reading-v03-pilot/` 사후 청소 여부 결정, 학술탑 남은 빈 슬롯(`2-4`, `3-1`, `3-2`, `4-2`, 5층) 채우기 및 `inn-layer-test/` 자산 경로 분리.
