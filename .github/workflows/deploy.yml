@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+      TEST_OUTPUT: /tmp/ux-screenshots
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -103,7 +103,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: failure-screenshots-core-ch1
-          path: ${{ runner.temp }}/ux-screenshots
+          path: /tmp/ux-screenshots
           if-no-files-found: ignore
           retention-days: 7
 
@@ -114,7 +114,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+      TEST_OUTPUT: /tmp/ux-screenshots
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -144,7 +144,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: failure-screenshots-tower
-          path: ${{ runner.temp }}/ux-screenshots
+          path: /tmp/ux-screenshots
           if-no-files-found: ignore
           retention-days: 7
 
@@ -155,7 +155,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+      TEST_OUTPUT: /tmp/ux-screenshots
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -178,7 +178,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: failure-screenshots-layouts
-          path: ${{ runner.temp }}/ux-screenshots
+          path: /tmp/ux-screenshots
           if-no-files-found: ignore
           retention-days: 7
 
@@ -189,7 +189,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TEST_OUTPUT: ${{ runner.temp }}/journey-screenshots
+      TEST_OUTPUT: /tmp/journey-screenshots
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -216,7 +216,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: failure-screenshots-journey
-          path: ${{ runner.temp }}/journey-screenshots
+          path: /tmp/journey-screenshots
           if-no-files-found: ignore
           retention-days: 7
 
@@ -227,7 +227,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+      TEST_OUTPUT: /tmp/ux-screenshots
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -254,7 +254,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: failure-screenshots-safari
-          path: ${{ runner.temp }}/ux-screenshots
+          path: /tmp/ux-screenshots
           if-no-files-found: ignore
           retention-days: 7
 
