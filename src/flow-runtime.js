@@ -143,6 +143,10 @@
   }
   function continueFromNode(id) {
     const finished = P.getNode(id);
+    const chained = finished?.continueToStoryId ? P.getNode('story:' + finished.continueToStoryId) : null;
+    if (chained && P.isAvailable(chained, store.get()) && !P.isComplete(chained, store.get())) {
+      return playNode(chained);
+    }
     const node = P.nextNode(id, store.get());
     if (finished?.type === 'stage' && finished?.returnToRegionHubAfter && node?.type === 'story') return playNode(node);
     if (finished?.returnToRegionHubAfter && showRegionHub(finished.returnToRegionHubAfter)) return true;
@@ -189,12 +193,16 @@
     const normalized = validOptions(options), returnContext = returnContextFor(options, normalized);
     const context = { ...normalized, ...(returnContext ? { returnContext } : {}), nodeId: node.nodeId, type: 'story' };
     active = context; TacticalGame.showView('story');
-    const next = P.nextNode(node.nodeId, { ...progress, seenStories: [...progress.seenStories, id] });
+    const nextProgress = { ...progress, seenStories: [...progress.seenStories, id] };
+    const next = P.nextNode(node.nodeId, nextProgress);
+    const chained = node.continueToStoryId ? P.getNode('story:' + node.continueToStoryId) : null;
+    const hasChained = Boolean(chained && P.isAvailable(chained, nextProgress) && !P.isComplete(chained, nextProgress));
     const stageAfterStory = STAGES.find(stage=>stage.id===options.stageAfterStory && stage.academicTower?.introStory===id);
     const endLabel = stageAfterStory ? '연구 시작' : context.mode === 'replay'
       ? (context.returnTo === 'world' ? '월드맵으로' : context.returnTo === globalThis.AcademicTowerRuntime?.REGION_ID ? '연구실로' : '여정으로')
-      : node.returnToRegionHubAfter === 'inn-lobby' ? '로비로' : node.returnToRegionHubAfter ? '연구실로' : node.returnToWorldAfter ? '월드맵으로'
-        : next?.type === 'stage' ? '스테이지 시작' : next?.type === 'story' ? '이야기 계속' : '월드맵으로';
+      : hasChained ? '이야기 계속'
+        : node.returnToRegionHubAfter === 'inn-lobby' ? '로비로' : node.returnToRegionHubAfter ? '연구실로' : node.returnToWorldAfter ? '월드맵으로'
+          : next?.type === 'stage' ? '스테이지 시작' : next?.type === 'story' ? '이야기 계속' : '월드맵으로';
     StoryRuntime.play(story, { ...context, seen: progress.seenStories.includes(id), beat: options.beat || 0, endLabel,
       onPosition(beat) { if (story.beats[beat]?.councilNotice) store.hearCouncilNotice(); store.locate({ view: 'story', nodeId: node.nodeId, beat }, context.mode); },
       onFinish() {

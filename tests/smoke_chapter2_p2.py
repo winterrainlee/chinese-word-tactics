@@ -123,18 +123,12 @@ def exercise(browser, url, height, order, legacy):
                 assert page.locator('.fieldProgress').inner_text().startswith(f'{i + 2} /')
         assert page.locator('#storyView').is_visible()
         page.locator('#storyNext').tap()
-        page.locator('#storyNext').tap()
-        assert page.locator('#worldView').is_visible()
-        outcome = page.evaluate('id => GameFlow.progress().stageOutcomes[id]', stage)
-        assert outcome['prior'] == bool(index)
-        assert outcome['version'] == 2
-        assert len(outcome['links']) == len(steps)
-        page.evaluate('WorldInn.openLobby()')
-        keeper = page.locator('#innLobbyTargets [data-interaction="keeper"]')
-        keeper.tap()
-        choice = page.get_by_role('button', name='회의 이야기 전하기')
         if region == 'council-town':
-            choice.tap()
+            assert page.locator('#storyNext').inner_text() == '이야기 계속'
+            page.locator('#storyNext').tap()
+            # Automatically continues into the inn report story, then returns to inn lobby.
+            assert page.locator('#storyView').is_visible()
+            assert page.locator('#storyCount').inner_text() == '1 / 3'
             page.locator('#storyNext').tap()
             page.reload()
             page.locator('#landingPrimary').tap()
@@ -143,9 +137,26 @@ def exercise(browser, url, height, order, legacy):
             page.get_by_role('button', name='로비로', exact=True).tap()
             assert page.locator('#innLobbyView').is_visible()
             assert page.evaluate("GameFlow.progress().seenStories.includes('chapter2-council-inn-report')")
+            outcome = page.evaluate('id => GameFlow.progress().stageOutcomes[id]', stage)
+            assert outcome['prior'] == bool(index)
+            assert outcome['version'] == 2
+            assert len(outcome['links']) == len(steps)
+            keeper = page.locator('#innLobbyTargets [data-interaction="keeper"]')
             keeper.tap()
-        assert choice.count() == 0
-        page.evaluate('TacticalGame.closeSheet(); GameFlow.showWorld()')
+            assert page.get_by_role('button', name='회의 이야기 전하기').count() == 0
+            page.evaluate('TacticalGame.closeSheet(); GameFlow.showWorld()')
+        else:
+            page.locator('#storyNext').tap()
+            assert page.locator('#worldView').is_visible()
+            outcome = page.evaluate('id => GameFlow.progress().stageOutcomes[id]', stage)
+            assert outcome['prior'] == bool(index)
+            assert outcome['version'] == 2
+            assert len(outcome['links']) == len(steps)
+            page.evaluate('WorldInn.openLobby()')
+            keeper = page.locator('#innLobbyTargets [data-interaction="keeper"]')
+            keeper.tap()
+            assert page.get_by_role('button', name='회의 이야기 전하기').count() == 0
+            page.evaluate('TacticalGame.closeSheet(); GameFlow.showWorld()')
     assert page.evaluate("['該','本','目前','暫時','限制'].every(w=>LexiconRuntime.snapshot().discovered.includes(w))")
     before = page.evaluate("Object.fromEntries(SaveData.KEY_LIST.map(k=>[k,localStorage.getItem(k)]))")
     region, prefix, stage, steps = order[0]

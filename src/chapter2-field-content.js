@@ -4,6 +4,7 @@
     id: 'council-stage-01-minutes', number: '01', words: ['該','本'],
     region: 'council-town', prefix: 'chapter2-council-first', placeZh: '會議所', placeKo: '회의소',
     title: '누가 무엇을 말했을까', book: '소년의 회의 메모',
+    resultContinueStory: 'chapter2-council-inn-report',
     intro: [
       ["innkeeper", "今天大家要去會議所開會。我得留下來顧客棧。", "오늘 회의소에 사람들이 모인대. 난 여관을 지켜야겠어.", "inn"],
       ["innkeeper", "你願意去聽聽嗎？回來再告訴我大家談了些什麼。", "가서 들어 보고 올래? 돌아오면 다들 무슨 얘길 했는지 들려줘.", "inn"],
@@ -506,6 +507,7 @@
     region: 'council-town', prefix: 'chapter2-council-joint', placeZh: '會議所', placeKo: '회의소',
     title: '우리 힘으로 할 일, 바깥에 청할 일', book: '합동 회의록과 요청서',
     introRequires: ['story:chapter2-council-first-result', 'story:chapter2-border-first-result'],
+    resultContinueStory: 'chapter2-inn-departure-prep',
     intro: [
       ['boy', '我去了邊境村，親眼看過村口的公告。通往外地的部分路段暫時限制重載貨車雙向通行，不過行人還能走，輕型手推車要先確認條件。', '끝마을에 가서 마을 어귀 공고를 직접 보고 왔어요. 외부로 이어지는 일부 구간에서 무거운 짐수레 양방향 통행이 임시 제한되고 있지만, 보행자는 다닐 수 있고 가벼운 손수레는 조건을 먼저 확인해야 한대요.'],
       ['clerk', '謝謝你帶回第一手消息。這樣我們就能把鎮內和鎮外的情況分開討論了。', '직접 확인한 소식을 가져와 줘서 고마워. 덕분에 마을 안 사정과 바깥 사정을 나누어 의논할 수 있게 됐어.'],
@@ -960,6 +962,7 @@
       {type:'stage', id:entry.id, requiresRainPassed:true, requires:['story:'+intro]},
       {
         type:'story', id:result, requiresRainPassed:true, requires:['stage:'+entry.id], returnToWorldAfter:true,
+        ...(entry.resultContinueStory ? {continueToStoryId:entry.resultContinueStory} : {}),
         ...(entry.resultMilestone ? {milestone:entry.resultMilestone} : {})
       }
     ].map(node => ({...node, chooseOnMap:true}));

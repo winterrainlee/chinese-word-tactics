@@ -22,7 +22,9 @@
       if (globalThis.Chapter2Rain?.needsIntro?.()) return WorldInn.openRoom();
       const progress = GameFlow.progress();
       const reportId = Chapter2Fields.reportId, prepId = Chapter2Fields.prepId;
-      const needsReport = progress.seenStories.includes('chapter2-council-first-result') && !progress.seenStories.includes(reportId);
+      const needsReport = progress.seenStories.includes('chapter2-council-first-result') &&
+        !progress.seenStories.includes('chapter2-council-joint-result') &&
+        !progress.seenStories.includes(reportId);
       const needsPrep = Boolean(prepId) && progress.seenStories.includes('chapter2-council-joint-result') && !progress.seenStories.includes(prepId);
       if (needsReport || needsPrep) {
         InnSceneUtils.info('innLobbyScene',{note: needsPrep && !needsReport

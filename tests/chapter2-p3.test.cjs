@@ -97,11 +97,15 @@ test('council 02 requires both 01 results regardless of completion order and aft
 });
 
 test('inn departure prep requires council 02 result, unlocks border 02, and ends with chapter2-complete milestone', () => {
+  const council1Result = P.getNode('story:chapter2-council-first-result');
+  const council2Result = P.getNode('story:chapter2-council-joint-result');
   const prep = P.getNode('story:chapter2-inn-departure-prep');
   const border2Intro = P.getNode('story:chapter2-border-departure-intro');
   const border2Stage = P.getNode('stage:border-stage-02-departure');
   const border2Result = P.getNode('story:chapter2-border-departure-result');
-  assert.ok(prep && border2Intro && border2Stage && border2Result);
+  assert.ok(council1Result && council2Result && prep && border2Intro && border2Stage && border2Result);
+  assert.equal(council1Result.continueToStoryId, 'chapter2-council-inn-report');
+  assert.equal(council2Result.continueToStoryId, 'chapter2-inn-departure-prep');
   assert.equal(prep.chooseOnMap, true);
   assert.equal(prep.returnToWorldAfter, true);
   assert.equal(border2Result.milestone, 'chapter2-complete');

@@ -103,32 +103,20 @@ def exercise_playtest_p3(browser, url, height):
         run_step(page, view, kind, answer, wrong=wrong, expect_signs=expect_signs, check_wrong=True, check_help=(i == 0))
 
     read_story(page, 4)
-    page.locator('#worldView').wait_for(state='visible')
+    # Automatically continues straight into the 5-beat inn farewell & packing story.
+    assert page.locator('#storyView').is_visible()
     assert page.evaluate("GameFlow.progress().seenStories.includes('chapter2-council-joint-result')")
-
-    # Border sheet now guides specifically to the inn before departure.
-    page.locator('.regionCard[data-region-id="border-village"]').tap()
-    assert '떠나기 전에 여관에 들러 인사하고 짐을 챙기자.' in page.locator('#sheet').inner_text()
-    page.locator('#worldPlaceClose').tap()
-
-    # 2. Inn Lobby -> "대도시로 떠날 인사하기" (5 beats) -> returns to World Map.
-    page.evaluate('WorldInn.openLobby()')
-    page.locator('#innLobbyView').wait_for(state='visible')
-    keeper = page.locator('#innLobbyTargets [data-interaction="keeper"]')
-    keeper.tap()
-    prep_btn = page.get_by_role('button', name='대도시로 떠날 인사하기')
-    prep_btn.wait_for(state='visible')
-    box = prep_btn.bounding_box()
-    assert box is not None and box['height'] >= 44, box
-    prep_btn.tap()
     read_story(page, 5)
     page.locator('#worldView').wait_for(state='visible')
     assert page.evaluate("GameFlow.progress().seenStories.includes('chapter2-inn-departure-prep')")
 
-    # Confirm the inn lobby button disappears once completed.
+    # Confirm neither the past report nor the completed farewell button appears in the inn lobby.
     page.evaluate('WorldInn.openLobby()')
+    page.locator('#innLobbyView').wait_for(state='visible')
+    keeper = page.locator('#innLobbyTargets [data-interaction="keeper"]')
     keeper.tap()
     assert page.get_by_role('button', name='대도시로 떠날 인사하기').count() == 0
+    assert page.get_by_role('button', name='회의 이야기 전하기').count() == 0
     page.evaluate('GameFlow.showWorld()')
     page.locator('#worldView').wait_for(state='visible')
 
@@ -176,7 +164,7 @@ def exercise_seeded_resume_and_replay(browser, url):
         'heardCouncilNotice': True,
         'seenStories': [
             'chapter1-room-finale', 'chapter2-rain-opening', 'chapter2-market-first-look',
-            'chapter2-council-first-intro', 'chapter2-council-first-result', 'chapter2-council-inn-report',
+            'chapter2-council-first-intro', 'chapter2-council-first-result',
             'chapter2-border-first-intro', 'chapter2-border-first-result'
         ],
         'completedStages': ['stage-5', 'council-stage-01-minutes', 'border-stage-01-notice'],
@@ -214,13 +202,26 @@ def exercise_seeded_resume_and_replay(browser, url):
         kind, answer, _, expect_signs = COUNCIL_02_STEPS[i]
         run_step(page, view, kind, answer, expect_signs=expect_signs)
     read_story(page, 4)
+    # Auto-chained into Inn Prep; interrupt after 1 beat to verify inn lobby fallback & timeline guard.
+    assert page.locator('#storyView').is_visible()
+    assert page.locator('#storyCount').inner_text() == '1 / 5'
+    page.locator('#storyNext').tap()
+    assert page.locator('#storyCount').inner_text() == '2 / 5'
+    page.evaluate('GameFlow.showWorld()')
     page.locator('#worldView').wait_for(state='visible')
 
-    # Complete Inn Prep + Border 02.
+    # Border sheet guides to the inn, and inn lobby shows ONLY departure farewell (never past 01 report).
+    page.locator('.regionCard[data-region-id="border-village"]').tap()
+    assert '떠나기 전에 여관에 들러 인사하고 짐을 챙기자.' in page.locator('#sheet').inner_text()
+    page.locator('#worldPlaceClose').tap()
+
     page.evaluate('WorldInn.openLobby()')
     page.locator('#innLobbyTargets [data-interaction="keeper"]').tap()
+    assert page.get_by_role('button', name='회의 이야기 전하기').count() == 0
     page.get_by_role('button', name='대도시로 떠날 인사하기').tap()
-    read_story(page, 5)
+    assert page.locator('#storyCount').inner_text() == '2 / 5'
+    for _ in range(4):
+        page.locator('#storyNext').tap()
     page.locator('#worldView').wait_for(state='visible')
 
     page.locator('.regionCard[data-region-id="border-village"]').tap()
