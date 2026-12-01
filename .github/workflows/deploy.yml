@@ -3,6 +3,10 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - '.github/workflows/design-audit.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,11 +19,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # 1단계: 빠른 정적·단위·데이터 감사 (~15초)
+  static-checks:
+    name: Static checks, unit tests & audits
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -29,9 +33,6 @@ jobs:
           for file in src/*.js; do
             node --check "$file"
           done
-          node --check world-grid-test/app.js
-          for file in inn-layer-test/*.js; do node --check "$file"; done
-          for file in tower-reading-v03-pilot/*.js; do node --check "$file"; done
 
       - name: Run unit tests
         run: node --test tests/*.test.cjs
@@ -54,99 +55,81 @@ jobs:
       - name: Run story pronunciation audit
         run: node tools/story-pronunciation-audit.cjs
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+  # 2단계 (병렬 1/5): 공통 UX · 설정 · 장별 진도 시험판 · 1장 길목/여관/자유의뢰/북쪽 숲
+  smoke-core-ch1:
+    name: Smoke · Core UX, Playtest & Ch1/Forest
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Playwright (Chromium)
+        uses: ./.github/actions/setup-playwright
         with:
-          python-version: '3.12'
-
-      - name: Install browser test dependencies
-        run: |
-          python -m pip install --disable-pip-version-check playwright
-          python -m playwright install --with-deps chromium webkit
-
-      - name: Run reader browser smoke
-        run: python tests/smoke_reader.py
+          browsers: chromium
 
       - name: Run mobile UX browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
         run: python tests/smoke_ux.py
 
       - name: Run design action contract browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
         run: |
           python tests/smoke_design_actions.py
           python tests/smoke_design_boundaries.py
 
       - name: Run settings backup browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
         run: python tests/smoke_settings.py
-
-      - name: Run gate tactical browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_gate_tactical.py
-
-      - name: Run inn room browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_inn.py
-
-      - name: Run isolated inn layers mobile smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: |
-          python tests/smoke_inn_layers.py
-          BROWSER=webkit python tests/smoke_inn_layers.py
-
-      - name: Run world spatial grid G1 browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_world_grid.py
-
-      - name: Verify G3 shared world/story/quest context
-        run: python tests/smoke_world_spatial_g3.py
-
-      - name: Run Chapter 2 rain introductory story browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_chapter2_rain.py
-
-      - name: Run Chapter 2 P1 optional first-sighting browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_chapter2_p1.py
-
-      - name: Run C08 first free quest browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_first_free_quest.py
-
-      - name: Run northern forest F2-F8 browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: python tests/smoke_north_forest.py
-
-      - name: Run isolated Academic Tower reading-direction P1 smoke
-        run: python tests/smoke_tower_reading_p1.py
-
-      - name: Run isolated Academic Tower B2+ v0.3 pilot smoke
-        run: python tests/smoke_tower_reading_v03_pilot.py
 
       - name: Run chapter playtest launcher mobile smoke
         run: python tests/smoke_playtest.py
 
+      - name: Run gate tactical browser smoke
+        run: python tests/smoke_gate_tactical.py
+
+      - name: Run inn room browser smoke
+        run: python tests/smoke_inn.py
+
+      - name: Run C08 first free quest browser smoke
+        run: python tests/smoke_first_free_quest.py
+
+      - name: Run northern forest F2-F8 browser smoke
+        run: python tests/smoke_north_forest.py
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots-core-ch1
+          path: ${{ runner.temp }}/ux-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # 2단계 (병렬 2/5): 학술탑 전체 (해금 · 1~5층 · 작업대 · 03A/03B · 04A)
+  smoke-tower:
+    name: Smoke · Academic Tower
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Playwright (Chromium)
+        uses: ./.github/actions/setup-playwright
+        with:
+          browsers: chromium
+
       - name: Run Academic Tower branching/unlock mobile smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
         run: python tests/smoke_tower_unlock_conditions.py
 
       - name: Run Academic Tower Slice A browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
         run: python tests/smoke_academic_tower.py
+
       - name: Academic Tower workbench and optional research
         run: |
           python tests/smoke_academic_tower_mvp.py
@@ -154,13 +137,35 @@ jobs:
           python tests/smoke_academic_tower_ran_village.py
 
       - name: 04A fieldwork mobile and persistence smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
         run: python tests/smoke_academic_tower_er_04a.py
 
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots-tower
+          path: ${{ runner.temp }}/ux-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # 2단계 (병렬 3/5): 전 구역 모바일 화면 잘림(레이아웃) 매트릭스
+  smoke-layouts:
+    name: Smoke · Tactical Layouts (5 Regions)
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Playwright (Chromium)
+        uses: ./.github/actions/setup-playwright
+        with:
+          browsers: chromium
+
       - name: Run tactical layout viewport matrix
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
         run: |
           python tests/smoke_gate_layout.py
           python tests/smoke_workshop_layout.py
@@ -168,38 +173,108 @@ jobs:
           python tests/smoke_north_forest_layout.py
           python tests/smoke_academic_tower_layout.py
 
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots-layouts
+          path: ${{ runner.temp }}/ux-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # 2단계 (병렬 4/5): 2장 큰비 · 단어장 · 복귀 맥락 · 전체 여정 회귀
+  smoke-journey:
+    name: Smoke · Ch2 Rain, Lexicon & Journey
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_OUTPUT: ${{ runner.temp }}/journey-screenshots
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Playwright (Chromium)
+        uses: ./.github/actions/setup-playwright
+        with:
+          browsers: chromium
+
+      - name: Run Chapter 2 rain introductory story browser smoke
+        run: python tests/smoke_chapter2_rain.py
+
       - name: Run mobile lexicon browser smoke
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
-        run: |
-          python tests/smoke_lexicon.py
-          python tests/smoke_lexicon_confusion.py
+        run: python tests/smoke_lexicon.py
 
       - name: Run journey browser regression
-        env:
-          TEST_OUTPUT: ${{ runner.temp }}/journey-screenshots
         run: |
           python tests/smoke_return_context.py
           python tests/smoke_journey_numbering.py
           python tests/smoke_journey.py
 
-      - name: Upload UX screenshots
-        if: always()
+      - name: Upload failure screenshots
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: ux-screenshots
+          name: failure-screenshots-journey
+          path: ${{ runner.temp }}/journey-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # 2단계 (병렬 5/5): Safari(WebKit) 호환 검증 묶음 (읽기 연습 · G3 · 2장 P1 · 혼동 비교)
+  smoke-safari:
+    name: Smoke · Safari/WebKit Matrix
+    needs: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Playwright (Chromium + WebKit)
+        uses: ./.github/actions/setup-playwright
+        with:
+          browsers: chromium webkit
+
+      - name: Run reader browser smoke
+        run: python tests/smoke_reader.py
+
+      - name: Verify G3 shared world/story/quest context
+        run: python tests/smoke_world_spatial_g3.py
+
+      - name: Run Chapter 2 P1 optional first-sighting browser smoke
+        run: python tests/smoke_chapter2_p1.py
+
+      - name: Run lexicon confusion atlas browser smoke
+        run: python tests/smoke_lexicon_confusion.py
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots-safari
           path: ${{ runner.temp }}/ux-screenshots
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Upload journey screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: journey-screenshots
-          path: ${{ runner.temp }}/journey-screenshots
-          if-no-files-found: ignore
-          retention-days: 7
+  # 3단계: GitHub Pages 게시 + 실배포 최종 검증
+  deploy:
+    name: Deploy & Verify Live Pages
+    needs:
+      - smoke-core-ch1
+      - smoke-tower
+      - smoke-layouts
+      - smoke-journey
+      - smoke-safari
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -212,6 +287,11 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Setup Playwright (Chromium + WebKit)
+        uses: ./.github/actions/setup-playwright
+        with:
+          browsers: chromium webkit
 
       - name: Verify published reader on Chromium and WebKit
         env:

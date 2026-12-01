@@ -63,7 +63,7 @@
     if (!scenePromise) scenePromise=(async()=>{
       const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),12000);
       try {
-        const res=await fetch('./inn-layer-test/scene.json',{signal:controller.signal});
+        const res=await fetch('./assets/inn-lobby-c/scene.json',{signal:controller.signal});
         if(!res.ok) throw Error('scene');
         return await res.json();
       } finally {clearTimeout(timer);}
@@ -82,7 +82,7 @@
       for(const o of objects) {
         if(!o.asset) continue;
         const asset=scene.assets[o.asset];
-        const img=InnSceneUtils.image(o.id,'./inn-layer-test/'+asset.src,scene.placements[o.placement],o.z,()=>{
+        const img=InnSceneUtils.image(o.id,'./assets/inn-lobby-c/'+asset.src,scene.placements[o.placement],o.z,()=>{
           status.replaceChildren(document.createTextNode('그림 일부를 불러오지 못했어. '),retryButton());
         },asset.clipPath);
         if(o.interaction)img.dataset.hintFor=o.interaction;

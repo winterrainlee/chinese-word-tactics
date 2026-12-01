@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
-TEST = ROOT / 'inn-layer-test'
+TEST = ROOT / 'assets/inn-lobby-c'
 scene_path = TEST / 'scene.json'
 scene = json.loads(scene_path.read_text())
 original_manifest = json.loads((TEST / 'assets/manifest.json').read_text())

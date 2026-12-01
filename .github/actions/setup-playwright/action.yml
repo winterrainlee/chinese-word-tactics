@@ -1,0 +1,35 @@
+name: Setup Python and cached Playwright
+description: Install Python 3.12, Playwright, and restore cached browser binaries for the requested engines.
+
+inputs:
+  browsers:
+    description: Space-separated Playwright browser engines to install (e.g. 'chromium' or 'chromium webkit')
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install Playwright
+      id: pw
+      shell: bash
+      run: |
+        python -m pip install --disable-pip-version-check playwright
+        PW_VERSION=$(python -c "import importlib.metadata; print(importlib.metadata.version('playwright'))")
+        CACHE_TAG=$(printf '%s' "${{ inputs.browsers }}" | tr ' ' '-')
+        echo "version=${PW_VERSION}" >> "$GITHUB_OUTPUT"
+        echo "cache_tag=${CACHE_TAG}" >> "$GITHUB_OUTPUT"
+
+    - name: Cache Playwright browsers
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-${{ steps.pw.outputs.cache_tag }}
+
+    - name: Install Playwright browsers and OS dependencies
+      shell: bash
+      run: python -m playwright install --with-deps ${{ inputs.browsers }}

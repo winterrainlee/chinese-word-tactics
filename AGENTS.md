@@ -11,8 +11,8 @@
 - 2장·학술탑·단어장·읽기 연습의 개편은 [아키텍처 결정표(ADR-01~07)](docs/learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md)와 [진행 로그](docs/learning-audit-2026-11/05-PROGRESS-LOG.md)를 최우선 기준으로 따른다.
 - **난이도·조작 기준:** 주변 문장은 **B2 후반** 수준(40~90자 복문 중심)으로 유지하고, 한국어 라벨·조사표 우회 대신 중국어 중심 3대 조작(전방 예측 · 최소 대조 · 원문 직접 지목)과 미니멀 표지판 심상 SVG(`src/flow-signs.js`)를 사용한다.
 - **스포일러·메타 문구 금지:** 적용 문항 질문·힌트에 답을 좁히는 스포일러나 기능 설명 메타 문구를 넣지 않는다.
-- **Step 1·2·4 완료, 다음은 Step 3 → 2장 완결 · 전체 윤문:** `tower-reading-v03-pilot/`(Step 1), 단어장 「혼동 비교」 + `읽기 연습` 서랍 연동(Step 2), 학술탑 5개 층 허브 개편 · 1~4층 v0.3 정렬 · 1장 조작 3곳 패치 · 장별 `playtest.html`(Step 4, `4f4888a`)까지 완료. 다음 착수는 **Step 3(2장 회의소 01 · 끝마을 01 개편) → 2장 P3 완결(합동 회의·출발) → 프롤로그~2장 전체 스토리라인 재점검·윤문** 순으로 진행한다.
-- **보존 계약:** `index.html`의 `<meta name="cwt-build" content="2026-11-02-inn-interaction-c-v1">`는 공개 검증(`tests/smoke_inn_public.py`)과 묶여 있으므로 별도 합의 없이 바꾸지 않는다. 수정한 JS/CSS의 `?v=` 쿼리는 반드시 올려 Safari 캐시를 무효화한다. `inn-layer-test/`는 본편 `src/inn-lobby-runtime.js`가 직접 참조하는 자산 경로이므로 함부로 삭제·이동하지 않는다.
+- **Step 1·2·4 완료, 다음은 Step 3 → 2장 완결 · 전체 윤문:** Step 1 파일럿(본편 이식 후 정리), 단어장 「혼동 비교」 + `읽기 연습` 서랍 연동(Step 2), 학술탑 5개 층 허브 개편 · 1~4층 v0.3 정렬 · 1장 조작 3곳 패치 · 장별 `playtest.html`(Step 4, `4f4888a`)까지 완료. 다음 착수는 **Step 3(2장 회의소 01 · 끝마을 01 개편) → 2장 P3 완결(합동 회의·출발) → 프롤로그~2장 전체 스토리라인 재점검·윤문** 순으로 진행한다.
+- **보존 계약:** `index.html`의 `<meta name="cwt-build" content="2026-11-02-inn-interaction-c-v1">`는 공개 검증(`tests/smoke_inn_public.py`)과 묶여 있으므로 별도 합의 없이 바꾸지 않는다. 수정한 JS/CSS의 `?v=` 쿼리는 반드시 올려 Safari 캐시를 무효화한다. `assets/inn-lobby-c/`는 본편 `src/inn-lobby-runtime.js`가 직접 참조하는 자산 경로이므로 함부로 삭제·이동하지 않는다.
 
 ## 월드맵 내부 공간 데이터 계약 (G2)
 
@@ -81,7 +81,7 @@
 - 과거 감사 기록(`docs/archive/DESIGN-AUDIT-v0.1.md`)의 확인 사실·검증 대기·제안을 구분한다. 수집기의 작은 DOM 경계만으로 터치 위반을 단정하지 말고 label·가상 요소·겹침을 확인한다.
 - 신규 지역·스테이지·자유 의뢰는 `docs/REGION-STAGE-DEVELOPMENT-STANDARD-v0.1.md`의 게이트, 사양 템플릿, Definition of Ready/Done을 따른다.
 - 기믹 선택·재사용·공통화 판단은 `docs/REUSABLE-MECHANICS-v0.2.md`를 따른다. C(공용)·R(지역 공통)·S(전용)·P(미구현)를 구별하고 이 상태를 G4/G5/G6 검증 수준과 혼동하지 않는다. `v0.1`은 `docs/archive/`에 보존한다.
-- 학술탑 개편은 `docs/learning-audit-2026-11/01B-ACADEMIC-TOWER-BLUEPRINT.md`, `docs/learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md`, `docs/ACADEMIC-TOWER-READING-DESIGN-v0.1.md`를 함께 따르며, 구 P1 독립 시험판(`tower-reading-p1-test/`, `docs/archive/ACADEMIC-TOWER-READING-P1-TEST-v0.1.md`)과 기존 완료·해금을 임의로 훼손하지 않는다.
+- 학술탑 개편은 `docs/learning-audit-2026-11/01B-ACADEMIC-TOWER-BLUEPRINT.md`, `docs/learning-audit-2026-11/04-ARCHITECTURE-DECISIONS.md`, `docs/ACADEMIC-TOWER-READING-DESIGN-v0.1.md`를 함께 따르며, 기존 완료·해금을 임의로 훼손하지 않는다. (구 P1/v0.3 독립 시험판은 본편 이식 완료 후 2026-12-01 정리됨; 기획 기록은 `docs/archive/ACADEMIC-TOWER-READING-P1-TEST-v0.1.md` 보존)
 - 학술탑 신규 스테이지·연구는 `docs/ACADEMIC-TOWER-UI-GUIDE-v0.1.md`의 원본/작업 영역 위계와 연구실 공간 디자인을 기본 계약으로 재사용한다.
 - 기능을 장기 작업 브랜치에 묵히기보다 `main`에 작게 완결된 단위로 빠르게 반영한다.
 - `main` 반영 → GitHub Pages 배포 → iPhone 13 mini Safari 실기기 확인 → 즉시 수정의 짧은 주기를 우선한다.

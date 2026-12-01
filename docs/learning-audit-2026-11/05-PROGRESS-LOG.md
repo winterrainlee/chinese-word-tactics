@@ -2,7 +2,7 @@
 
 - **최종 갱신:** 2026-12-01
 - **기준 커밋:** `4f4888a` (`main` 푸시 · GitHub Pages 배포 · **Step 4 학술탑 1차 개편 완료** · 이전 기준 `fd5ac23`)
-- **기존 저장·해금·`tower-reading-p1-test/`·`tower-reading-v03-pilot/` 상태:** 무변경 보존
+- **기존 저장·해금 상태:** 무변경 보존 (구 독립 시험판 `tower-reading-p1-test/` · `tower-reading-v03-pilot/` · `inn-layer-test/` 껍데기는 2026-12-01 정리 완료, 여관 로비 자산은 `assets/inn-lobby-c/`로 정식 이전, 현역 시험판은 `playtest.html` 단일 유지)
 
 ---
 
@@ -45,7 +45,7 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
 6. **보존해야 할 기존 계약:**
    - `index.html`의 `<meta name="cwt-build" content="2026-11-02-inn-interaction-c-v1">`는 [tests/smoke_inn_public.py](../../tests/smoke_inn_public.py) 공개 검증과 묶여 있으므로 별도 갱신 합의 없이 변경하지 않음.
    - 수정한 JS/CSS 파일은 `index.html`의 `?v=` 쿼리를 반드시 올려 iPhone Safari 캐시를 무효화.
-   - 기존 저장 키·백업 포맷·`tower-reading-p1-test/`·`tower-reading-v03-pilot/`·`inn-layer-test/`는 별도 청소 합의 전까지 보존.
+   - 기존 저장 키·백업 포맷·`assets/inn-lobby-c/`·`playtest.html`은 별도 합의 전까지 보존.
 
 ---
 
@@ -77,10 +77,15 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
 - `4f4888a` **(2026-12-01 · 3층 `3-3` `因為` vs `因而` 자리·방향 대조 추가 · 학술탑 1차 개편 완료):**
   - `FlowSigns`에 `yinwei`(`因為 · 원인 앞`) 표지판 신설 및 `yiner`(`因而 · 결과 앞`) 짝 정비, 3층 `3-3` 비교 탭을 4탭(`因為·因而·從而·進而`)으로 확장(목표어 `stage.words` 불변), 단어장 「혼동 비교」 `conf-er-family`에도 `因為 vs 因而` 최소 대조쌍 추가 (`node tools/verify-content.cjs` + `smoke_lexicon_confusion.py` + `smoke_playtest.py` 통과 · 사용자 학술탑 1차 개편 완료 확정).
 
+- **2026-12-01 (CI 배포 파이프라인 병렬화·캐시 개편 & 구 시험판·자산 경로 정리):**
+  - `.github/workflows/deploy.yml`을 단일 직렬 잡에서 `static-checks` → 5개 병렬 브라우저 스모크 잡(`smoke-core-ch1` · `smoke-tower` · `smoke-layouts` · `smoke-journey` · `smoke-safari`) → `deploy` 구조로 개편, `docs/**`/`**/*.md` 경로 제외(`paths-ignore`), 실패 시 스크린샷 업로드, 공용 캐시 액션(`.github/actions/setup-playwright/action.yml`) 도입.
+  - 여관 로비 런타임 자산(`scene.json` · `assets/`)을 `assets/inn-lobby-c/`로 정식 이전(`src/inn-lobby-runtime.js` · `index.html` `?v=` · `tools/build-inn-mobile-assets.py` · `tests/inn-layer-model.test.cjs` 갱신).
+  - 역할 종료된 구 독립 시험판(`tower-reading-p1-test/` · `tower-reading-v03-pilot/` · `inn-layer-test/` 껍데기) 및 고아 `inn-integration-test` 테스트·하네스 파일 정리 (`playtest.html` 단일 시험판 유지).
+
 ---
 
 ## 4. 다음 세션 시작 지점 (Step 3 → 2장 P3 완결 → 1~2장 전체 윤문)
 
 1. **Step 3 → 2장 P3 완결 (다음 주력 착수):** [02-CHAPTER2-COUNCIL-BORDER-AUDIT.md](02-CHAPTER2-COUNCIL-BORDER-AUDIT.md)를 기준으로 **2장 회의소 01 · 끝마을 01**을 원문 직접 지목 + `本鎮 / 該鎮` 관점 대조 중심으로 개편한 뒤, 흐름을 끊지 않고 **P3 합동 회의 · 대도시 요청서 · 출발**까지 이어 2장을 완결한다. (`playtest.html`의 `chapter2-world`로 실기기 즉시 검수 가능.)
 2. **1~2장 전체 스토리라인 재점검 · 윤문 · 디테일 업:** 2장이 완결되면 3장(대도시)으로 넘어가기 전 프롤로그~2장(물길마을 편) 전체의 서사 연결·한중 대사 윤문·인물 톤·디테일을 전면 재점검한다.
-3. **유지보수 · 후속 확장 슬롯 (필요 시 병행):** 역할이 끝난 `tower-reading-p1-test/`·`tower-reading-v03-pilot/` 사후 청소 여부 결정, 학술탑 남은 빈 슬롯(`2-4`, `3-1`, `3-2`, `4-2`, 5층) 채우기 및 `inn-layer-test/` 자산 경로 분리.
+3. **유지보수 · 후속 확장 슬롯 (필요 시 병행):** 학술탑 남은 빈 슬롯(`2-4`, `3-1`, `3-2`, `4-2`, 5층) 채우기.
