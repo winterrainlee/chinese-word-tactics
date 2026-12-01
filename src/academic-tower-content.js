@@ -50,7 +50,7 @@
         id: 'floor-2', floor: 2, labelKo: '2층',
         nameKo: '옛 지도·연혁실', nameZh: '舊圖沿革層',
         themeKo: '갈림과 유지',
-        noteKo: '삼계진 옛 지도와 옛길·새길 기록을 대조하는 층.',
+        noteKo: '물길마을 옛 지도와 옛길·새길 기록을 대조하는 층.',
         plannedSlots: [
           { code: '2-4', titleKo: '예외와 필수 조건', expressions: ['除非', '一旦'] }
         ]

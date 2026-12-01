@@ -9,7 +9,10 @@
 
   const SIGN_CAPTIONS = Object.freeze({
     ben: { term: '本', desc: '이 문서를 작성하는 자기 쪽(바로 이곳·우리)' },
-    gai: { term: '該', desc: '앞 문장에서 이미 말한 바로 그 대상' }
+    gai: { term: '該', desc: '앞 문장에서 이미 말한 바로 그 대상' },
+    xianzhi: { term: '限制', desc: '전부 막는 것이 아니라 정해진 구간·대상만 제한' },
+    muqian: { term: '目前', desc: '앞으로 바뀔 수 있는 지금 이 시점 기준' },
+    zanshi: { term: '暫時', desc: '영구가 아니라 끝이 정해지지 않은 임시 기간' }
   });
 
   function renderHighlightedText(text, focusTerms = [], evidenceQuotes = []) {

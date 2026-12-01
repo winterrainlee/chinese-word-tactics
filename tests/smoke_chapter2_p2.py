@@ -8,17 +8,17 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNCIL = ('council-town', 'chapter2-council-first', 'council-stage-01-minutes', [
-    ('tab', 'border', None),
-    ('choice', 'incoming', 'old'),
-    ('choice', 'accurate', 'wrong-wheel'),
-    ('choice', 'target-town', 'writer-border'),
+    ('tab', 'border', None, 2),
+    ('choice', 'incoming', 'old', 1),
+    ('choice', 'accurate', 'wrong-wheel', 1),
+    ('choice', 'target-town', 'writer-border', 2),
 ])
 BORDER = ('border-village', 'chapter2-border-first', 'border-stage-01-notice', [
-    ('choice', 'part', 'when'),
-    ('choice', 'pass', 'limit'),
-    ('choice', 'check', 'pass'),
-    ('choice', 'limit', 'check'),
-    ('choice', 'unknown-end', 'known-walker'),
+    ('choice', 'part', 'when', 1),
+    ('choice', 'pass', 'limit', 0),
+    ('choice', 'check', 'pass', 0),
+    ('choice', 'limit', 'check', 0),
+    ('choice', 'unknown-end', 'known-walker', 2),
 ])
 KEY = 'chinese-word-tactics-journey-v1'
 
@@ -36,7 +36,7 @@ def assert_mobile_layout(page, view):
         assert box['height'] >= 44 and box['width'] >= 44, f'touch target too small: {box} ({el.inner_text()})'
 
 
-def run_step(page, view, kind, answer, wrong=None, check_wrong=False, check_help=False):
+def run_step(page, view, kind, answer, wrong=None, expect_signs=0, check_wrong=False, check_help=False):
     if check_help:
         assert not page.locator('#fieldHelp').evaluate('el => el.open')
         page.locator('#fieldHelp summary').tap()
@@ -46,7 +46,7 @@ def run_step(page, view, kind, answer, wrong=None, check_wrong=False, check_help
     assert_mobile_layout(page, view)
     if kind == 'tab':
         page.locator(f'[data-tab="{answer}"]').tap()
-        assert view.locator('.fieldSignCard svg').count() >= 2
+        assert view.locator('.fieldSignCard svg').count() == expect_signs
         assert_mobile_layout(page, view)
         page.locator('#fieldNext').tap()
         return
@@ -54,9 +54,11 @@ def run_step(page, view, kind, answer, wrong=None, check_wrong=False, check_help
         page.locator(f'[data-choice="{wrong}"]').tap()
         assert view.locator('.fieldFeedback.wrong').is_visible()
         assert view.locator('.fieldEvidenceHit').count() >= 1
+        assert view.locator('.fieldSignReveal').count() == 0
         assert page.locator('#fieldNext').count() == 0
     page.locator(f'[data-choice="{answer}"]').tap()
     assert view.locator('.fieldFeedback.good').is_visible()
+    assert view.locator('.fieldSignReveal svg').count() == expect_signs
     assert_mobile_layout(page, view)
     page.locator('#fieldNext').tap()
 
@@ -107,8 +109,8 @@ def exercise(browser, url, height, order, legacy):
             page.locator('#storyNext').tap()
         view = page.locator('#fieldView')
         assert view.is_visible()
-        for i, (kind, answer, wrong) in enumerate(steps):
-            run_step(page, view, kind, answer, wrong=wrong, check_wrong=True, check_help=(i == 0))
+        for i, (kind, answer, wrong, expect_signs) in enumerate(steps):
+            run_step(page, view, kind, answer, wrong=wrong, expect_signs=expect_signs, check_wrong=True, check_help=(i == 0))
             if i == 1:
                 assert page.evaluate('''() => {
                     const backup=SaveData.createBackup(localStorage);
@@ -151,8 +153,8 @@ def exercise(browser, url, height, order, legacy):
     page.locator(f'.journeyNode[data-node-id="stage:{stage}"]').tap()
     view = page.locator('#fieldView')
     assert view.is_visible()
-    for kind, answer, _ in steps:
-        run_step(page, view, kind, answer, check_wrong=False, check_help=False)
+    for kind, answer, _, expect_signs in steps:
+        run_step(page, view, kind, answer, expect_signs=expect_signs, check_wrong=False, check_help=False)
     assert page.locator('#journeyView').is_visible()
     assert before == page.evaluate("Object.fromEntries(SaveData.KEY_LIST.map(k=>[k,localStorage.getItem(k)]))")
     assert not errors, errors

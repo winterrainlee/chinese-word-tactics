@@ -447,6 +447,53 @@
           <text x="224" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b656b">${pending ? '안 → 밖 ?' : '안 → 밖'}</text>
         </g>
       </svg>`;
+    },
+
+    /* ── 9. 시점 · 임시 · 제한 (目前 · 暫時 · 限制) ── */
+    xianzhi(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모든 길을 막지 않고 정해진 대상과 구간만 차단선으로 제한하는 도식">
+        <path d="M30 32 H278" fill="none" stroke="#296548" stroke-width="4" stroke-linecap="round"/>
+        <path d="M270 24 L285 32 L270 40" fill="none" stroke="#296548" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="156" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#296548">허용 대상 통과</text>
+        <g${pOp(pending)}>
+          <line${drawCls(pending)} x1="30" y1="74" x2="176" y2="74" stroke="#25557a" stroke-width="4.2" stroke-linecap="round"${pDash(pending)}/>
+          <line x1="184" y1="54" x2="184" y2="94" stroke="#b35a2b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="194" y1="74" x2="282" y2="74" stroke="#c8c0b2" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <text x="104" y="63" text-anchor="middle" font-size="10.5" font-weight="700" fill="#25557a">지정 대상</text>
+          <text x="238" y="63" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b35a2b">${pending ? '제한 ?' : '구간·조건 제한'}</text>
+        </g>
+      </svg>`;
+    },
+
+    muqian(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="시간선 위에서 앞으로 바뀔 수 있는 지금 이 시점을 짚는 도식">
+        <line x1="28" y1="62" x2="146" y2="62" stroke="#9d9586" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="174" y1="62" x2="286" y2="62" stroke="#b8afa0" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+        <path d="M278 55 L290 62 L278 69" fill="none" stroke="#b8afa0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="72" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#787166">이전</text>
+        <text x="242" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#787166">이후 (변동 가능)</text>
+        <g${pOp(pending)}>
+          <circle cx="160" cy="62" r="22" fill="#e3eef6" stroke="#25557a" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle${popCls(pending)} cx="160" cy="62" r="10" fill="#25557a"/>
+          <line x1="160" y1="28" x2="160" y2="40" stroke="#25557a" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="160" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#25557a">${pending ? '지금 ?' : '지금 이 시점'}</text>
+        </g>
+      </svg>`;
+    },
+
+    zanshi(cls, pending) {
+      return `<svg class="${cls}" viewBox="0 0 320 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="시작되었으나 해제 시점이 열려 있는 임시 구간을 보여 주는 도식">
+        <line x1="26" y1="62" x2="294" y2="62" stroke="#c8c0b2" stroke-width="2.5" stroke-linecap="round"/>
+        <g${pOp(pending)}>
+          <rect x="86" y="42" width="138" height="40" rx="8" fill="#f8ece4" stroke="#b35a2b" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="86" y1="34" x2="86" y2="88" stroke="#25557a" stroke-width="4" stroke-linecap="round"/>
+          <circle${popCls(pending)} cx="224" cy="62" r="13" fill="#b35a2b"/>
+          <text x="224" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">?</text>
+          <text x="86" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#25557a">적용 시작</text>
+          <text x="154" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b35a2b">${pending ? '임시 ?' : '임시 구간'}</text>
+          <text x="224" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b35a2b">해제 시점 미상</text>
+        </g>
+      </svg>`;
     }
   };
 

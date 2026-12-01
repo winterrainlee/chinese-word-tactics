@@ -82,12 +82,13 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
   - 여관 로비 런타임 자산(`scene.json` · `assets/`)을 `assets/inn-lobby-c/`로 정식 이전(`src/inn-lobby-runtime.js` · `index.html` `?v=` · `tools/build-inn-mobile-assets.py` · `tests/inn-layer-model.test.cjs` 갱신).
   - 역할 종료된 구 독립 시험판(`tower-reading-p1-test/` · `tower-reading-v03-pilot/` · `inn-layer-test/` 껍데기) 및 고아 `inn-integration-test` 테스트·하네스 파일 정리 (`playtest.html` 단일 시험판 유지).
 
-- **2026-12-01 (Step 3 구현·자동검증 완료 — 2장 회의소 01 · 끝마을 01 직독직해 개편):**
+- **2026-12-01 (Step 3 구현·자동검증·1차 실기기 피드백 반영 — 2장 회의소 01 · 끝마을 01 직독직해 개편):**
   - 사용자 방향 확정: Step 3 먼저 완성·실기기 검수 → P3는 **회의소 02(합동 회의·요청서) → 여관 방 → 끝마을 02(대도시 출발 관문)** 후반 2판 구조로 확정. 2장 P2 문장 밀도는 **B2 초중반(30~50자)** + 접이식 무료 어휘·주음·해석 서랍으로 시작해 P3에서 B2 후반으로 올리는 계단식 구성 채택.
-  - **회의소 01(`council-stage-01-minutes`, `該·本`, 4스텝):** ① 삼계진 회의록 ↔ 끝마을 회신 작성자 시점 대조 탭(`FlowSigns` `ben`/`gai`) → ② 연속 발언+회의록 원문 위 `該批貨` 선행사(`新一批貨`) 직접 탭 → ③ 장인골·물가 주민 발언 vs 회의록 대조(오답 시 원문 근거 하이라이트) → ④ `邊境村來信` 외부 시점 `該鎮` 판정.
-  - **끝마을 01(`border-stage-01-notice`, `目前·暫時·限制`, 5스텝):** ① 행상 소문 vs 현장 공고 제한 구간(`通往外地的部分路段`) 원문 직접 탭 → ②~④ 현장 도착 여행자·수레 사례 3건(보행자/경량 손수레/대형 짐수레) 공고 기준 판정 + 상단 공고 원문 근거 하이라이트 → ⑤ 공고만으로 단정할 수 없는 내용(`目前·暫時`) 판별.
-  - **보존·호환:** 기존 `STAGES`(49개)·목표어 5개·도입/결과/여관보고 스토리·`prior` 선방문 대사·단어장 「혼동 비교」 직행·`cwt-build` 메타 100% 보존, `validDraft`/`upgradeDraft`로 구형 P2 진행 중 저장·백업과 신형 v2 draft 양방향 호환 구현, `index.html` 4개 자산 `?v=20261201-step3` 갱신.
-  - **검증:** `node tools/verify-content.cjs`(420개 단위검사·7개 감사 전수 통과), `node tools/vocabulary-lifecycle-audit.cjs`(97어휘·137배치 통과), `tests/smoke_chapter2_p2.py`(Chromium·WebKit 양순서·legacy·중단/백업복원·오답 하이라이트·여관보고·재플레이 불변·44px 터치타겟·가로 스크롤 0 전수 통과) 및 `smoke_playtest.py`·`smoke_lexicon_confusion.py`·`smoke_ux.py` 교차 회귀 확인 완료 — `playtest.html?playtest=chapter2-world`로 iPhone Safari 실기기 검수 대기.
+  - **회의소 01(`council-stage-01-minutes`, `該·本`, 4스텝):** ① 물길마을 회의록 ↔ 끝마을 회신 작성자 시점 대조 탭(`FlowSigns` `ben`/`gai`) → ② 연속 발언+회의록 원문 위 `該批貨` 선행사(`新一批貨`) 직접 탭 → ③ 장인골·물가 주민 발언 vs 회의록 대조(오답 시 원문 근거 하이라이트) → ④ `邊境村來信` 외부 시점 `該鎮` 판정.
+  - **끝마을 01(`border-stage-01-notice`, `目前·暫時·限制`, 5스텝):** ① 행상 소문 vs 현장 공고 제한 구간(`通往外地的部分路段`) 원문 직접 탭 + 확인 후 `限制` 표지판(`FlowSigns` `xianzhi`) 공개 → ②~④ 현장 도착 여행자·수레 사례 3건(보행자/경량 손수레/대형 짐수레) 공고 기준 판정 + 상단 공고 원문 근거 하이라이트 → ⑤ 공고만으로 단정할 수 없는 내용 판별 + 확인 후 `目前 · 暫時` 표지판(`muqian`·`zanshi`) 나란히 공개.
+  - **실기기 1차 피드백 반영:** 1장과 맞춰 한국어 지명 표기를 모두 `물길마을`로 통일(중국어 원문 `三溪鎮` 유지, 학술탑 2층 안내 문구 1곳 포함) + 공용 `FlowSigns`에 `xianzhi · muqian · zanshi` 3종 도로표지판 SVG 신설 및 끝마을 01 핵심 순간 공개(안 A) 적용.
+  - **보존·호환:** 기존 `STAGES`(49개)·목표어 5개·도입/결과/여관보고 스토리·`prior` 선방문 대사·단어장 「혼동 비교」 직행·`cwt-build` 메타 100% 보존, `validDraft`/`upgradeDraft`로 구형 P2 진행 중 저장·백업과 신형 v2 draft 양방향 호환 구현, `index.html` `?v=20261201-step3b` 갱신.
+  - **검증:** `node tools/verify-content.cjs`(420개 단위검사·7개 감사 전수 통과), `node tools/vocabulary-lifecycle-audit.cjs`(97어휘·137배치 통과), `tests/smoke_chapter2_p2.py`(Chromium·WebKit 양순서·legacy·중단/백업복원·오답 하이라이트·표지판 SVG 공개·여관보고·재플레이 불변·44px 터치타겟·가로 스크롤 0 전수 통과).
 
 ---
 

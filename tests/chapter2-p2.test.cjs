@@ -141,9 +141,11 @@ test('both v2 drafts and legacy P2 drafts pass validDraft, upgradeDraft migrates
   }
 });
 
-test('step prompts contain no answer spoilers or meta instructions',()=>{
+test('step prompts contain no answer spoilers or meta instructions and Korean copy uses 물길마을',()=>{
   const metaRe = /(정답은|버튼을 누르면|자동 저장|시스템|클릭하면|튜토리얼)/;
   for (const entry of ctx.Chapter2Fields.entries) {
+    assert.equal(JSON.stringify(entry.sources).includes('삼계진'), false, `${entry.id} sources should use 물길마을`);
+    assert.equal(JSON.stringify(entry.steps).includes('삼계진'), false, `${entry.id} steps should use 물길마을`);
     for (const step of entry.steps) {
       assert.equal(metaRe.test(step.prompt), false, `${entry.id}.${step.id} prompt has meta wording: ${step.prompt}`);
       if (step.kind === 'in-text-tap') {
