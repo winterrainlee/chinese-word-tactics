@@ -434,6 +434,7 @@
     $('flowTitle').onclick = showLanding;
     const currentId = ({ readerView: 'flowReader', landingView: 'flowTitle', worldView: 'flowWorld', journeyView: 'flowJourney', wordsView: 'flowWords', settingsView: 'flowSettings' })[origin?.viewId];
     if (currentId) $(currentId)?.setAttribute('aria-current', 'page');
+    globalThis.PlaytestMode?.decorateMenu?.($('sheet'));
     $('flowMenuClose').onclick = () => { TacticalGame.closeSheet(); if (origin) restoreDomContext(origin); };
     requestAnimationFrame(() => $('flowResume')?.focus());
   }

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8">
+<title>시험판 구간 선택 · 따라온 단어들</title>
+<style>
+  :root {
+    --bg: #f5f1e8;
+    --paper: #fffdf7;
+    --ink: #1e2c36;
+    --muted: #5b656b;
+    --line: #d4cdc0;
+    --accent: #b35a2b;
+    --accent-soft: #f8ece4;
+    --flow: #25557a;
+    --flow-soft: #e3eef6;
+    --ok: #296548;
+    --ok-soft: #e5f2eb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Apple SD Gothic Neo", sans-serif;
+  }
+  body {
+    min-height: 100svh;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+  }
+  .shell {
+    width: min(100%, 430px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .header {
+    display: grid;
+    gap: 4px;
+    padding: 4px 2px 0;
+  }
+  .kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .notice {
+    margin: 0;
+    padding: 11px 13px;
+    border: 1px solid #d9b89c;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5a341c;
+  }
+  .notice strong { color: #8c3f19; }
+  .group {
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 3px 10px rgba(43, 36, 24, 0.05);
+    display: grid;
+    gap: 9px;
+  }
+  .groupHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .groupHead h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .groupHead span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .groupDesc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .actions {
+    display: grid;
+    gap: 7px;
+  }
+  .entryLink {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 12px;
+    border: 1px solid #c9bfb0;
+    border-radius: 13px;
+    background: #faf6ee;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+  .entryLink:active {
+    background: #efe7d8;
+  }
+  .entryLink.primary {
+    border-color: #96b3c9;
+    background: var(--flow-soft);
+  }
+  .entryLink.primary strong {
+    color: var(--flow);
+  }
+  .entryLink.tower {
+    border-color: #b7d0be;
+    background: var(--ok-soft);
+  }
+  .entryLink.tower strong {
+    color: var(--ok);
+  }
+  .entryText {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .entryText strong {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .entryText small {
+    font-size: 12px;
+    line-height: 1.38;
+    color: var(--muted);
+  }
+  .arrow {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .footer {
+    padding-top: 2px;
+    display: flex;
+    justify-content: center;
+  }
+  .mainLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <span class="kicker">실기기 검수용 · PLAYTEST</span>
+    <h1>따라온 단어들 · 구간 선택</h1>
+  </header>
+
+  <p class="notice">
+    <strong>이 기기의 본편 저장 기록은 건드리지 않아.</strong><br>
+    진도와 상관없이 원하는 장으로 바로 들어가 확인할 수 있고, 상단 <strong>☰ 메뉴</strong>나 브라우저 뒤로가기로 다시 이 화면으로 돌아올 수 있어.
+  </p>
+
+  <section class="group" aria-labelledby="g-ch1">
+    <div class="groupHead">
+      <h2 id="g-ch1">1장 · 세 갈래 길</h2>
+      <span lang="zh-Hant">三溪鎮</span>
+    </div>
+    <p class="groupDesc">길목·장인골·장터 전술 스테이지와 여관 로비·소년의 방 검수.</p>
+    <div class="actions">
+      <a class="entryLink primary" href="./index.html?playtest=chapter1-world" data-playtest-link="chapter1-world">
+        <span class="entryText">
+          <strong>1장 월드맵 바로 열기</strong>
+          <small>튜토리얼 완료 직후 · 길목·장인골·장터 자유 진입</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entryLink" href="./index.html?playtest=chapter1-all" data-playtest-link="chapter1-all">
+        <span class="entryText">
+          <strong>1장 전체 여정 열람 (재플레이)</strong>
+          <small>길목 G1~G7 · 장인골 W1~W7 · 장터 M1~M8 · 여관 전체 해금</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entryLink" href="./index.html?playtest=prologue" data-playtest-link="prologue">
+        <span class="entryText">
+          <strong>프롤로그 · 튜토리얼 처음부터</strong>
+          <small>본편 저장 유지한 채 첫 장면부터 확인</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-forest">
+    <div class="groupHead">
+      <h2 id="g-forest">북쪽 숲</h2>
+      <span lang="zh-Hant">北邊森林</span>
+    </div>
+    <p class="groupDesc">여관 의뢰 게시판과 북쪽 숲 자유 의뢰(F1~F8) 검수.</p>
+    <div class="actions">
+      <a class="entryLink primary" href="./index.html?playtest=north-forest" data-playtest-link="north-forest">
+        <span class="entryText">
+          <strong>북쪽 숲 · 의뢰 진입</strong>
+          <small>의뢰 게시판 개방 상태 · 여관과 북쪽 숲 바로 진입</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entryLink" href="./index.html?playtest=north-forest-all" data-playtest-link="north-forest-all">
+        <span class="entryText">
+          <strong>북쪽 숲 F1~F8 전체 열람</strong>
+          <small>모든 숲 스테이지와 이야기를 여정에서 바로 선택</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-ch2">
+    <div class="groupHead">
+      <h2 id="g-ch2">2장 · 큰비 이후</h2>
+      <span lang="zh-Hant">會議所 · 邊境村</span>
+    </div>
+    <p class="groupDesc">큰비 도입, 세 갈래 첫 풍경, 회의소 01 · 끝마을 01 검수.</p>
+    <div class="actions">
+      <a class="entryLink primary" href="./index.html?playtest=chapter2-world" data-playtest-link="chapter2-world">
+        <span class="entryText">
+          <strong>2장 월드맵 (회의소 · 끝마을 · 첫 풍경)</strong>
+          <small>큰비 통과 + 회의 소식 확인 완료 · 모든 2장 지점 바로 진입</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entryLink" href="./index.html?playtest=chapter2-rain" data-playtest-link="chapter2-rain">
+        <span class="entryText">
+          <strong>큰비 도입부터 체험</strong>
+          <small>1장 결말 직후 여관 방 · 방을 나서면 큰비 이야기 시작</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-tower">
+    <div class="groupHead">
+      <h2 id="g-tower">학술탑 · 5개 기능 층</h2>
+      <span lang="zh-Hant">學術塔</span>
+    </div>
+    <p class="groupDesc">1~5층 허브, v0.3 공용 연구실(2-1·4-1), 3층 04A 현장 답사, 단어장 혼동 비교 검수.</p>
+    <div class="actions">
+      <a class="entryLink tower" href="./index.html?playtest=academic-tower" data-playtest-link="academic-tower">
+        <span class="entryText">
+          <strong>학술탑 5층 허브 (모든 방 바로 열기)</strong>
+          <small>1층 1-1~1-5 · 2층 2-1~2-3 · 3층 04A · 4층 4-1 즉시 진입</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entryLink" href="./index.html?playtest=academic-tower-fresh" data-playtest-link="academic-tower-fresh">
+        <span class="entryText">
+          <strong>학술탑 첫 입장 이야기부터</strong>
+          <small>문 앞 도착(地下密庫·整理層) → 5층 허브 개방 흐름 확인</small>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a class="mainLink" href="./index.html">← 본편 첫 화면으로 (실제 저장 사용)</a>
+  </footer>
+</main>
+</body>
+</html>

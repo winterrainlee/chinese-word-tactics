@@ -135,6 +135,9 @@ jobs:
       - name: Run isolated Academic Tower B2+ v0.3 pilot smoke
         run: python tests/smoke_tower_reading_v03_pilot.py
 
+      - name: Run chapter playtest launcher mobile smoke
+        run: python tests/smoke_playtest.py
+
       - name: Run Academic Tower branching/unlock mobile smoke
         env:
           TEST_OUTPUT: ${{ runner.temp }}/ux-screenshots
