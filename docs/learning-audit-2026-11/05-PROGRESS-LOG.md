@@ -65,9 +65,10 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
   - v0.3 공용 엔진 본편 통합(`src/academic-tower-v03-runtime.js`, `src/academic-tower-v03.css`, `FlowSigns` `{ pending }` 확장) + 신규 자유 진입 2개 방(`2-1 academic-tower-turn-03d-concession`, `4-1 academic-tower-turn-03c-epistemic`, 정사 손질 `一場豪雨`·`河岸舊圖`) + 신규 도입/결말 스토리 4종 및 주음 + TBCL/어휘 생애주기(97어휘)/단어장 「혼동 비교」 2층·4층 직행 연동
   - 1장 조작 마찰 3곳 패치(G5 활성 주체 링·스윙 CSS 특이성 수정, 하단 `#undoBtn` 우측 열 고정, 비통과 인접 대상 1탭 실행)
   - 검증: `node tools/verify-content.cjs` **430개 단위검사·7개 감사 전수 통과**, Playwright 브라우저 스모크 21종 통과 (`smoke_academic_tower*`, `smoke_tower_unlock_conditions`, `smoke_lexicon_confusion` Chromium+WebKit, `smoke_journey*`, `smoke_ux`, `smoke_return_context`, `smoke_reader`, `smoke_gate_*`, `smoke_north_forest*`, `smoke_first_free_quest`, `smoke_tower_reading_*`) — `main` 푸시·GitHub Pages 배포 완료, 사용자 iPhone Safari 실기기 피드백 대기.
-- **2026-12-01 (실기기 검수용 장별 시험판 추가 · 합의 문서화):**
+- **2026-12-01 (실기기 검수용 장별 시험판 추가 · 합의 문서화 · 학술탑 허브 1~5층 진입부 통일):**
   - [01B §6](01B-ACADEMIC-TOWER-BLUEPRINT.md#6-전-층-공통-뼈대-vs-층별-특색-구분-2026-12-01-사용자-확정): 학술탑 전 층 공통 뼈대(`reading-v03` · `FlowSigns` · B2 후반 · 자유 진입)와 층별 특색(`1-5` 복원 cloze, 3층 `04A` 현장 답사 분리 등) 구분 확정.
-  - [playtest.html](../../playtest.html) + [src/playtest-runtime.js](../../src/playtest-runtime.js): 기기 본편 저장(`localStorage`)을 전혀 건드리지 않고 메모리 격리 저장소로 **1장 / 북쪽 숲 / 2장 / 학술탑** 진입 지점을 자유롭게 선택할 수 있는 별도 시험판 페이지 추가 (`tests/playtest-launcher.test.cjs` · `tests/smoke_playtest.py` 검증).
+  - `dd9dca8` · [playtest.html](../../playtest.html) + [src/playtest-runtime.js](../../src/playtest-runtime.js): 기기 본편 저장(`localStorage`)을 전혀 건드리지 않고 메모리 격리 저장소로 **1장 / 북쪽 숲 / 2장 / 학술탑** 진입 지점을 자유롭게 선택할 수 있는 별도 시험판 페이지 추가 (`tests/playtest-launcher.test.cjs` · `tests/smoke_playtest.py` 검증).
+  - 학술탑 허브 1~5층 진입부 통일(1안 적용): 1층 전용 `renderFloorOne`(어두운 가로 띠·연결선·별도 요약문·배지 예외)을 제거하고 전 층 동일 `renderFloor` 단일 카드 목록·`themeKo · noteKo` 요약·통일 배지(`이야기 연구`/`자유 연구`/`현장 답사`)로 정비, 3층 `04A` 번호를 `3-4`로 분리해 `3-1` 중복 해소.
 
 ---
 

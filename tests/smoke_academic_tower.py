@@ -112,7 +112,8 @@ try:
         assert "메모에 남길 것" in page.locator("#storyTitle").inner_text()
         finish_story(page)
         page.locator("#academicTowerView").wait_for(state="visible")
-        assert "연구 1/5" in page.locator("#academicTowerSummary").inner_text()
+        assert page.locator('.academicFloorTab[data-floor="1"] small').inner_text() == "1/5"
+        assert "기대와 전환" in page.locator("#academicTowerSummary").inner_text()
         assert page.locator('[data-room-id="academic-tower-turn-01-que"]').get_attribute("data-state") == "complete"
         assert page.locator('[data-room-id="academic-tower-turn-02-raner"]').get_attribute("data-state") == "available"
         assert page.locator('[data-room-id="academic-tower-turn-03-expectation"]').get_attribute("data-state") == "available"
@@ -125,7 +126,7 @@ try:
         page.screenshot(path=str(OUT / "academic-tower-03-complete-375x812.png"), full_page=True)
         page.locator("#flowNext").click()
         page.locator("#academicTowerView").wait_for(state="visible")
-        assert "연구 2/5" in page.locator("#academicTowerSummary").inner_text()
+        assert page.locator('.academicFloorTab[data-floor="1"] small').inner_text() == "2/5"
         assert page.locator('[data-room-id="academic-tower-turn-02-raner"]').get_attribute("data-state") == "available"
 
         page.locator('[data-room-id="academic-tower-turn-02-raner"]').click()
@@ -137,7 +138,7 @@ try:
         assert "다르다는 것과 대신 생긴 것" in page.locator("#storyTitle").inner_text()
         finish_story(page)
         page.locator("#academicTowerView").wait_for(state="visible")
-        assert "연구 3/5" in page.locator("#academicTowerSummary").inner_text()
+        assert page.locator('.academicFloorTab[data-floor="1"] small').inner_text() == "3/5"
         assert page.locator('[data-room-id="academic-tower-turn-04-faner"]').get_attribute("data-state") == "available"
 
         page.locator('[data-room-id="academic-tower-turn-04-faner"]').click()
@@ -166,7 +167,7 @@ try:
         assert "흩어진 세 장" in page.locator("#storyTitle").inner_text()
         finish_story(page)
         page.locator("#academicTowerView").wait_for(state="visible")
-        assert "연구 4/5" in page.locator("#academicTowerSummary").inner_text()
+        assert page.locator('.academicFloorTab[data-floor="1"] small').inner_text() == "4/5"
         assert page.locator('[data-room-id="academic-tower-turn-05-synthesis"]').get_attribute("data-state") == "available"
 
         page.locator('[data-room-id="academic-tower-turn-05-synthesis"]').click()
@@ -192,9 +193,10 @@ try:
         assert "첫 번째 가설" in page.locator("#storyTitle").inner_text()
         finish_story(page)
         page.locator("#academicTowerView").wait_for(state="visible")
-        assert "연구 완료" in page.locator("#academicTowerSummary").inner_text()
-        assert "첫 관찰 메모를 보관했어" in page.locator("#academicTowerSummary").inner_text()
-        assert page.locator('.academicHubGroup h3').all_text_contents() == ['첫 기록', '두 갈래 연구', '기록 종합']
+        assert page.locator('.academicFloorTab[data-floor="1"] small').inner_text() == "✓"
+        assert "기대와 전환" in page.locator("#academicTowerSummary").inner_text()
+        assert page.locator('.academicHubGroup h3').count() == 0
+        assert page.locator('.academicHubGroup[data-group="floor-rooms"] .academicRoomBadge').count() == 5
         assert page.locator('.academicFloorTab').count() == 5
 
         # Switch to Floor 2: 2-1 free v0.3 study + 2-2 03A (no internal 03A code shown)
@@ -298,7 +300,8 @@ try:
         page.wait_for_function("!!window.GameFlow && !!window.AcademicTowerRuntime")
         assert page.evaluate("GameFlow.resume()")
         page.locator("#academicTowerView").wait_for(state="visible")
-        assert "연구 완료" in page.locator("#academicTowerSummary").inner_text()
+        assert page.locator('.academicFloorTab[data-floor="1"] small').inner_text() == "✓"
+        assert "기대와 전환" in page.locator("#academicTowerSummary").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         assert not missing, missing

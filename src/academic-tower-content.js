@@ -967,7 +967,7 @@
       rule:'단순한 시간 순서가 아니라 앞 단계의 확인에서 다음 조사로 나아가는 이유가 중요해.' }
   });
   bundle.rooms.push({
-    id:'academic-tower-turn-04a-er-family', number:'04A', floor:3, floorCode:'3-1', roomKind:'fieldwork',
+    id:'academic-tower-turn-04a-er-family', number:'04A', floor:3, floorCode:'3-4', roomKind:'fieldwork',
     titleKo:'비가 그친 물길', titleZh:'雨後的水道',
     expressions:[], implemented:true, optional:true, sideGroup:'synthesis',
     sideParentId:'academic-tower-turn-04-faner',

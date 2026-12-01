@@ -239,8 +239,9 @@ test('Academic Tower 5-floor hub preserves perforated header, merlons, floor tab
   assert.match(hub, /hasRainPassed/);
   assert.match(hub, /academic-tower-ran-village-intro/);
   assert.match(hub, /academicFloorTab/);
-  assert.match(hub, /title: '두 갈래 연구'/);
-  assert.match(hub, /title: '기록 종합'/);
+  assert.match(hub, /function renderFloor\(/);
+  assert.doesNotMatch(hub, /function renderFloorOne\(/);
+  assert.match(hub, /summary\.textContent = `\$\{floor\.themeKo\} · \$\{floor\.noteKo\}`/);
 });
 
 test('Academic Tower sky stays outside the warm tower shell and outside other views', () => {

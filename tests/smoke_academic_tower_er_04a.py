@@ -96,7 +96,7 @@ try:
             assert '비가 그친 물길' in room.inner_text()
             assert '현장 답사' in room.inner_text()
             assert '04A' not in room.inner_text()
-            assert room.locator('.academicTowerRoomNumber').inner_text() == '3-1'
+            assert room.locator('.academicTowerRoomNumber').inner_text() == '3-4'
             if width == 375 and height == 640:
                 page.screenshot(path=str(OUT / "04a-floor3-fieldwork-375x640.png"))
             room.click()

@@ -88,7 +88,7 @@
   function roleBadgeFor(room) {
     if (room.roomKind === 'reading-v03') return { kind: 'reading-v03', label: '자유 연구' };
     if (room.roomKind === 'fieldwork') return { kind: 'fieldwork', label: '현장 답사' };
-    if (room.roomKind === 'story' && (room.floor || 1) !== 1) return { kind: 'story', label: '이야기 연구' };
+    if (room.roomKind === 'story') return { kind: 'story', label: '이야기 연구' };
     return null;
   }
 
@@ -250,36 +250,7 @@
     }
   }
 
-  function renderFloorOne(list, floorRooms, progress) {
-    const groups = [
-      {
-        key: 'first',
-        title: '첫 기록',
-        rooms: floorRooms.filter(room => room.number === '01')
-      },
-      {
-        key: 'branch',
-        title: '두 갈래 연구',
-        note: '어느 쪽부터 살펴봐도 좋아.',
-        rooms: floorRooms.filter(room => room.number === '02' || room.number === '03')
-      },
-      {
-        key: 'synthesis',
-        title: '기록 종합',
-        rooms: floorRooms.filter(room => room.number === '04' || room.number === '05')
-      }
-    ];
-    for (const config of groups) {
-      if (!config.rooms.length) continue;
-      const group = makeGroup(config.title, config.key, config.note || '');
-      for (const room of config.rooms) {
-        group.append(makeRoomButton(room, progress));
-      }
-      list.append(group);
-    }
-  }
-
-  function renderUpperFloor(list, floor, floorRooms, progress) {
+  function renderFloor(list, floor, floorRooms, progress) {
     if (floorRooms.length) {
       const group = makeGroup('', 'floor-rooms');
       for (const room of floorRooms) {
@@ -315,31 +286,17 @@
 
     renderFloorTabs(floors, progress);
 
-    const completed = progress.completedStages || [];
-    const milestones = progress.completedMilestones || [];
     const floorRooms = roomsForFloor(floor.floor, progress);
 
     if (titleEl) {
       titleEl.textContent = `${floor.labelKo} · ${floor.nameKo}`;
     }
 
-    if (floor.floor === 1) {
-      const completeCount = floorRooms.filter(room => completed.includes(room.id)).length;
-      const foundation = milestones.includes('academic-tower-turn-foundation');
-      summary.textContent = foundation
-        ? '1층 연구 완료 · 첫 관찰 메모를 보관했어.'
-        : `${floor.themeKo} · 연구 ${completeCount}/${floorRooms.length} · ${completeCount === floorRooms.length ? '마지막 이야기를 확인해 보자.' : '기록을 살펴보고 연구를 이어가자.'}`;
-    } else {
-      summary.textContent = `${floor.themeKo} · ${floor.noteKo}`;
-    }
+    summary.textContent = `${floor.themeKo} · ${floor.noteKo}`;
 
     list.replaceChildren();
     list.dataset.floor = String(floor.floor);
-    if (floor.floor === 1) {
-      renderFloorOne(list, floorRooms, progress);
-    } else {
-      renderUpperFloor(list, floor, floorRooms, progress);
-    }
+    renderFloor(list, floor, floorRooms, progress);
 
     list.scrollTop = 0;
     return true;
