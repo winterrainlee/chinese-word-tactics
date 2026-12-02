@@ -21,7 +21,8 @@ test('reviewed Korean copy uses the approved workshop and sign terms', () => {
     'src/workshop-late-content.js',
     'src/workshop-late-journey-content.js',
     'src/world-reward-runtime.js',
-    'src/gate-reward-story-content.js'
+    'src/gate-reward-story-content.js',
+    'src/chapter1-finale-content.js'
   ].map(read).join('\n');
   assert.doesNotMatch(currentCopy, /권양기|수선패|W4에서는|작은 푯말 기호/);
   assert.match(currentCopy, /오른쪽 빈 도르래/);

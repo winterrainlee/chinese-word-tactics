@@ -139,7 +139,7 @@ try:
         assert page.locator('.forest-bush-thread-mark').count() == 0
         cell(page, 2, 4).click()
         page.locator('#sheet').wait_for(state='visible')
-        assert '판단할 기준' in page.locator('#sheet').inner_text()
+        assert '비교할 수 있어' in page.locator('#sheet').inner_text()
         page.locator('#sheet .sheetactions button').click()
         move(page, [(4, 3), (3, 3)]); action(page)
         assert page.evaluate("!('nearbyCompared' in state)")

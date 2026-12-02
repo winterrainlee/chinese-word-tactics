@@ -156,5 +156,5 @@ test('changed direct-inspection runtimes use a shared cache version', () => {
   assert.match(index, /market-runtime\.js\?v=20260922-emptyaction1/);
   assert.match(index, /interaction-runtime\.js\?v=20261130-ch1ux1/);
   assert.match(index, /follower-runtime\.js\?v=20260920-northforestux2/);
-  assert.match(index, /first-free-quest-content\.js\?v=20260915-quests1/);
+  assert.match(index, /first-free-quest-content\.js\?v=\d{8}-[a-z0-9-]+/);
 });

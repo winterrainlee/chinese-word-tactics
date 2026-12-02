@@ -31,7 +31,7 @@
     '留下': { p: 'ㄌㄧㄡˊ ㄒㄧㄚˋ', k: '남기다, 남겨 두다', ex: '包裹在枝上留下了藍色的線。', rule: '지나간 꾸러미가 뒤에 실 조각을 남긴 관계를 보여 줘.' },
     '情況': { p: 'ㄑㄧㄥˊ ㄎㄨㄤˋ', k: '상황, 상태', ex: '先確認每條路現在的情況。', rule: '마름·젖음·폭·장애물을 한데 묶어 현재 길 상태를 읽는 말이야.' },
     '安全': { p: 'ㄢ ㄑㄩㄢˊ', k: '안전하다', ex: '乾而且寬的路對貨車比較安全。', rule: '현재 작은 수레가 실제로 무리 없이 지날 수 있는 상태야.' },
-    '危險': { p: 'ㄨㄟˊ ㄒㄧㄢˇ', k: '위험하다', ex: '又濕又窄的路對貨車太危險。', rule: '대상과 현재 상황 때문에 이 선택을 확정하기 부적절한 상태야.' }
+    '危險': { p: 'ㄨㄟˊ ㄒㄧㄢˇ', k: '위험하다', ex: '又濕又窄的路對貨車太危險。', rule: '대상과 현재 길 상태 때문에 그대로 지나가기 어려운 상태야.' }
   });
 
   const action = (target, label, operation, extra = {}) => ({
@@ -43,7 +43,7 @@
     {
       id: 'north-forest-stage-2', title: '標記・方向・確認', subtitle: '잎에 가려진 표식', kicker: '자유 의뢰 · 북쪽 숲 F2',
       grid: ['######', '#..A.#', '#....#', '#B.S.#', '#...C#', '##E###'],
-      goal: '確認三個標記的方向。', rule: '표식을 직접 눌러 외형을 보고, 가까이에서 방향을 확인해.',
+      goal: '確認三個標記的方向。', rule: '표식을 눌러 모양을 살피고, 가까이 다가가 방향을 확인해.',
       words: ['標記', '方向', '確認'], win: ['north_forest'],
       northForest: {
         kind: 'markers', initialState: {
@@ -60,7 +60,7 @@
       contextActions: [
         action('A', '方向 확인하기', 'set-flags', { sets: ['markerAObserved', 'markerAConfirmed'], unless: 'markerAConfirmed', message: '這個標記的方向是右。方向確認了。 오른쪽을 가리키는 표식으로 확인했어.' }),
         action('B', '方向 확인하기', 'set-flags', { sets: ['markerBObserved', 'markerBConfirmed'], unless: 'markerBConfirmed', message: '這個標記的方向是上。方向確認了。 위쪽을 가리키는 표식으로 확인했어.' }),
-        action('C', '잎 젖히기', 'set-flags', { sets: ['markerCRevealed'], unless: 'markerCRevealed', priority: 100, message: '把葉子撥開後，標記的形狀看清楚了。 잎을 젖히자 표지판 몸체가 드러났어.' }),
+        action('C', '잎 젖히기', 'set-flags', { sets: ['markerCRevealed'], unless: 'markerCRevealed', priority: 100, message: '把葉子撥開後，標記的形狀看清楚了。 잎을 젖히자 표식 모양이 또렷해졌어.' }),
         action('C', '方向 확인하기', 'set-flags', { sets: ['markerCObserved', 'markerCConfirmed'], requires: 'markerCRevealed', unless: 'markerCConfirmed', message: '這個標記的方向是左。方向確認了。 왼쪽을 가리키는 표식으로 확인했어.' })
       ],
       story: '三個標記的方向都確認了。 세 표식의 방향을 모두 확인했다.'
@@ -68,7 +68,7 @@
     {
       id: 'north-forest-stage-3', title: '正確・指示', subtitle: '돌아간 표지판', kicker: '자유 의뢰 · 북쪽 숲 F3',
       grid: ['######', '#..R.#', '#....#', '#..S.#', '#....#', '###B##'],
-      goal: '觀察通往市集的路，把轉歪的標記調回正確方向。', rule: '정상 표식은 없어. 실제 장터 길이 어느 쪽으로 이어지는지 보고 팻말을 한 방향씩 돌려봐.',
+      goal: '觀察通往市集的路，把轉歪的標記調回正確方向。', rule: '실제 장터 길이 어느 쪽으로 이어지는지 보고, 돌아간 표지판을 한 방향씩 돌려 맞춰 봐.',
       words: ['正確', '指示'], win: ['north_forest'],
       northForest: {
         kind: 'discrete', initialState: { markerDirection: '左' },
@@ -141,7 +141,7 @@
           action(target, '재료 다시 놓기', 'return-material', { objectId: id, requires: held, priority: 110 })
         ];
       }),
-      story: '適合的材料有兩根，數量足夠了。 조건에 맞는 덩굴 두 개를 챙겼다.'
+      story: '適合的材料有兩根，數量足夠了。 조건에 맞는 덩굴 두 줄기를 챙겼다.'
     },
     {
       id: 'north-forest-stage-6', title: '遺失・尋找・痕跡', subtitle: '사라진 꾸러미', kicker: '자유 의뢰 · 북쪽 숲 F6',
@@ -168,8 +168,8 @@
         action('L', '마지막 위치 確認', 'set-flags', { sets: ['lastSeenConfirmed'], unless: 'lastSeenConfirmed', message: '最後看到包裹的位置確認了。周圍的地面和枝上有三種痕跡。 주변 바닥과 가지의 발자국·바퀴 자국·파란 실을 비교해 방향을 찾자.' }),
         action('W', '발자국 확인하기', 'set-flags', { sets: ['alternativeTraceChecked'], requires: 'lastSeenConfirmed', message: '這是動物留下的痕跡，和包裹沒有關係。 동물 발자국이라 꾸러미와는 관계없어.' }),
         action('V', '바퀴 자국 확인하기', 'set-flags', { sets: ['alternativeTraceChecked'], requires: 'lastSeenConfirmed', message: '有車輪痕跡，可是這條路常有車經過。 이것만으로는 방향을 확인할 수 없어.' }),
-        action('T', '파란 실 확인하기', 'set-flags', { sets: ['blueThreadConfirmed'], requires: ['lastSeenConfirmed', 'alternativeTraceChecked'], unless: 'blueThreadConfirmed', message: '枝上留下了一小段藍色的線。 다른 흔적과 달리 꾸러미의 파란 끈과 이어질 가능성이 있어.' }),
-        action('Q', '후속 흔적 확인하기', 'set-flags', { sets: ['relatedTraceConfirmed'], requires: 'blueThreadConfirmed', unless: 'relatedTraceConfirmed', message: '藍色線旁邊還有拖過的痕跡。 올바른 방향이 빈터 쪽으로 이어져.' })
+        action('T', '파란 실 확인하기', 'set-flags', { sets: ['blueThreadConfirmed'], requires: ['lastSeenConfirmed', 'alternativeTraceChecked'], unless: 'blueThreadConfirmed', message: '枝上留下了一小段藍色的線。 다른 흔적과 달리 꾸러미의 파란 끈에서 떨어졌을지도 몰라.' }),
+        action('Q', '후속 흔적 확인하기', 'set-flags', { sets: ['relatedTraceConfirmed'], requires: 'blueThreadConfirmed', unless: 'relatedTraceConfirmed', message: '藍色線旁邊還有拖過的痕跡。 흔적이 빈터 쪽으로 이어져.' })
       ],
       story: '痕跡把尋找的方向帶到小空地，包裹還沒找到。 다음 수색 지점에 도착했지만 꾸러미는 아직 찾지 못했다.'
     },
@@ -188,7 +188,7 @@
           observable('last-trace', 'L', '最後的痕跡', '마지막 파란 실 흔적', { variant: 'trace-blue-thread' }),
           observable('low-bush', 'C', '矮樹叢', '낮은 덤불', {
             variant: 'bush-low', pendingHintUntil: 'finalTraceConfirmed',
-            pendingHint: '先確認最後的痕跡，才知道要比較哪一種留下的線。 먼저 마지막 흔적을 확인해야 어떤 남겨진 실과 이어지는지 판단할 기준이 생겨.'
+            pendingHint: '先確認最後的痕跡，才知道要比較哪一種留下的線。 먼저 마지막 흔적을 확인해야 어떤 실과 이어지는지 비교할 수 있어.'
           }),
           observable('small-stream', 'D', '小水溝', '작은 물길', { variant: 'small-stream', blocking: false })
         ],
@@ -197,8 +197,8 @@
       contextActions: [
         action('L', '마지막 痕跡 확인', 'set-flags', { sets: ['finalTraceConfirmed'], unless: 'finalTraceConfirmed', message: '最後的痕跡是低枝上的藍色線。 이 지점의 附近부터 살펴보자.' }),
         action('A', '큰 나무 살펴보기', 'nearby-note', { requires: 'finalTraceConfirmed', message: '離最後的痕跡有點遠。先看看附近吧。 마지막 흔적에서 조금 멀어.' }),
-        action('B', '둥근 바위 살펴보기', 'nearby-note', { requires: 'finalTraceConfirmed', message: '圓石附近沒有新留下的痕跡。 바위 근처와 비교해 다른 가까운 곳을 살펴보자.' }),
-        action('D', '작은 물길 살펴보기', 'nearby-note', { requires: 'finalTraceConfirmed', message: '小水溝附近沒有藍色的線。 물길 쪽과 비교해 다른 가까운 곳을 살펴보자.' }),
+        action('B', '둥근 바위 살펴보기', 'nearby-note', { requires: 'finalTraceConfirmed', message: '圓石附近沒有新留下的痕跡。 바위 근처에는 새로 남은 흔적이 없어. 가까운 다른 곳을 살펴보자.' }),
+        action('D', '작은 물길 살펴보기', 'nearby-note', { requires: 'finalTraceConfirmed', message: '小水溝附近沒有藍色的線。 작은 물길 근처에는 파란 실이 없어. 가까운 다른 곳을 살펴보자.' }),
         action('C', '덤불 살펴보기', 'set-flags', { sets: ['bundleThreadFound'], requires: 'finalTraceConfirmed', unless: 'bundleThreadFound', message: '矮樹叢的枝上又留下了新的藍色線頭。 마지막 흔적과 같은 파란 실이 덤불 아래로 이어져.' }),
         action('C', '덤불 아래 살펴보기', 'set-flags', { sets: ['bundleDiscovered'], requires: 'bundleThreadFound', unless: 'bundleDiscovered', priority: 100, message: '在矮樹叢下面發現了遺失的包裹。 파란 끈 꾸러미를 발견했어.' }),
         action('C', '꾸러미 챙기기', 'set-flags', { sets: ['bundleCollected'], requires: 'bundleDiscovered', unless: 'bundleCollected', priority: 110, message: '把包裹收好了。 이제 채집인이 기다리는 숲길 입구로 돌아가자.' })
@@ -252,7 +252,7 @@
         { target: 'O', label: '가지 치우기', action: 'g7-clear-obstacle', priority: 100, requires: 'g7ObstacleIdentified', unless: 'g7ObstacleCleared' },
         { target: 'O', label: '서쪽 길로 계속 안내', action: 'follower-guide-route', routeId: 'westToMarket', requires: ['westSituationConfirmed', 'middleSituationConfirmed', 'eastSituationConfirmed', 'g7ObstacleCleared'], priority: 120 }
       ],
-      story: '少年帶著小貨車安全回到市集。 소년은 수레보다 앞에서 길을 확인하며 장터로 돌아왔다.'
+      story: '少年帶著小貨車安全回到市集。 소년은 수레 앞에서 길을 살피며 장터까지 무사히 돌아왔다.'
     }
   ];
 
@@ -264,26 +264,26 @@
       background: 'inn', placeZh: '客棧', placeKo: '여관 게시판', beats: [
         { speaker: 'innkeeper', zh: '這是常來市集的採集人留下的。他想請人去北邊森林外圍，確認三個標記現在指的方向。', ko: '장터에 자주 오는 채집인이 남긴 메모야. 북쪽 숲 바깥쪽의 표식 세 개가 지금 어느 방향을 가리키는지 확인해 줄 사람을 찾는대.' },
         { speaker: 'boy', zh: '我上次找月白菇的地方，也在那附近嗎？', ko: '지난번 월백버섯 찾던 곳도 그 근처예요?' },
-        { speaker: 'innkeeper', zh: '差不多。你去過一次，應該認得入口。採集人還坐在客棧窗邊，你願意接的話，先去跟他問清楚吧。', ko: '대충 그쪽이야. 한번 다녀왔으니 입구 정도는 알아보겠지. 채집인이 아직 여관 창가에 있으니, 맡아 볼 거면 먼저 가서 자세히 물어봐.' },
+        { speaker: 'innkeeper', zh: '差不多。你去過一次，應該認得入口。採集人還坐在客棧窗邊，你願意接的話，先去跟他問清楚吧。', ko: '비슷한 쪽이야. 한 번 다녀왔으니 입구 정도는 알아보겠지. 채집인이 아직 여관 창가에 앉아 있으니, 맡아 볼 거면 먼저 가서 자세히 물어봐.' },
         { speaker: 'narrator', zh: '少年走到客棧窗邊，向正在整理籃子的採集人打了招呼。', ko: '소년은 여관 창가로 가서 바구니를 정리하던 채집인에게 말을 걸었다.' },
-        { speaker: 'collector', zh: '你就是願意接下委託的孩子？不用走遠，幫我看看外圍三個標記就行。', ko: '부탁을 맡아 주겠다는 아이구나? 멀리 갈 필요 없어. 바깥쪽 표식 세 개만 봐 줘.' },
+        { speaker: 'collector', zh: '你就是願意接下委託的孩子？不用走遠，幫我看看外圍三個標記就行。', ko: '부탁을 맡아 주겠다는 아이구나? 멀리 갈 필요 없어. 바깥쪽 표식 세 개만 봐 주면 돼.' },
         { speaker: 'boy', zh: '好。我到了森林以後，要確認什麼？', ko: '좋아요. 숲에 가면 무엇을 확인하면 되나요?' },
-        { speaker: 'collector', zh: '我想知道它們現在指的方向。你先確認，不用急著動。', ko: '지금 어느 방향을 가리키는지만 알고 싶어. 먼저 확인해. 바로 손댈 필요는 없어.' }
+        { speaker: 'collector', zh: '我想知道它們現在指的方向。你先確認，不用急著動。', ko: '지금 어느 방향을 가리키는지만 알고 싶어. 먼저 확인만 해 둬. 바로 손댈 필요는 없어.' }
       ]
     },
     'north-forest-after-f2': {
       id: 'north-forest-after-f2', chapterId: 'waterway-side-quests', titleKo: '하나만 다른 방향',
       background: 'forest', placeZh: '北邊森林外圍', placeKo: '북쪽 숲 바깥쪽', beats: [
         { speaker: 'boy', zh: '三個標記裡，有一個方向不一樣。', ko: '세 표식 중 하나만 방향이 달랐어요.' },
-        { speaker: 'collector', zh: '那塊可能轉了。風吹久了，木樁會慢慢鬆。', ko: '그건 돌아갔을 수도 있겠네. 바람을 오래 맞으면 나무 축이 조금씩 느슨해지거든.' },
-        { speaker: 'collector', zh: '旁邊的路沒變。看看通往市集的路往哪裡延伸，就能自己判斷正確方向。', ko: '옆의 길 자체는 그대로야. 장터로 가는 길이 어느 쪽으로 이어지는지 보면 올바른 방향을 직접 판단할 수 있어.' }
+        { speaker: 'collector', zh: '那塊可能轉了。風吹久了，木樁會慢慢鬆。', ko: '그건 돌아갔을지도 모르겠네. 바람을 오래 맞으면 나무 기둥이 조금씩 헐거워지거든.' },
+        { speaker: 'collector', zh: '旁邊的路沒變。看看通往市集的路往哪裡延伸，就能自己判斷正確方向。', ko: '옆에 난 길은 그대로야. 장터로 가는 길이 어느 쪽으로 이어지는지 보면 올바른 방향을 직접 가늠할 수 있을 거야.' }
       ]
     },
     'north-forest-signs-report': {
       id: 'north-forest-signs-report', chapterId: 'waterway-side-quests', titleKo: '장터로 이어지는 표식',
       background: 'forest', placeZh: '北邊森林外圍', placeKo: '북쪽 숲 바깥쪽', beats: [
         { speaker: 'collector', zh: '好，這樣從市集那邊過來的人就不會走錯了。', ko: '좋아. 이제 장터 쪽에서 오는 사람들도 길을 잘못 들진 않겠네.' },
-        { speaker: 'boy', zh: '原來這些標記不是只給採集的人看的。', ko: '이 표식은 채집하는 사람들만 보는 게 아니군요.' }
+        { speaker: 'boy', zh: '原來這些標記不是只給採集的人看的。', ko: '이 표식은 채집하러 다니는 사람들만 보는 게 아니었군요.' }
       ]
     },
     'north-forest-material-request': {
@@ -292,7 +292,7 @@
         { speaker: 'artisan', zh: '最近常去北邊森林？', ko: '요즘 북쪽 숲에 자주 간다며?' },
         { speaker: 'boy', zh: '去了幾次。還是有很多地方不熟。', ko: '몇 번 가긴 했어요. 아직 모르는 곳이 많지만요.' },
         { speaker: 'artisan', zh: '不用熟整座森林。我需要的是外圍就能找到的東西。', ko: '숲 전체를 알 필요는 없어. 내가 필요한 건 바깥쪽에서도 구할 수 있으니까.' },
-        { speaker: 'artisan', zh: '像這種。可是那裡長得相似的很多，只看顏色容易拿錯。', ko: '이런 거야. 그런데 거기 비슷하게 생긴 게 많아서 색만 보고 고르면 틀리기 쉬워.' },
+        { speaker: 'artisan', zh: '像這種。可是那裡長得相似的很多，只看顏色容易拿錯。', ko: '이런 거야. 그런데 거긴 비슷하게 생긴 게 많아서, 색만 보고 고르면 헷갈리기 쉬워.' },
         { speaker: 'boy', zh: '深綠色，葉子長，前面是尖的……', ko: '진한 초록이고, 잎이 길고, 끝이 뾰족하고……' },
         { speaker: 'artisan', zh: '對。顏色只是特徵之一。形狀也要一起看。', ko: '그래. 색은 특징 중 하나일 뿐이야. 모양도 같이 봐야 해.' }
       ]
@@ -301,13 +301,13 @@
       id: 'north-forest-after-f4', chapterId: 'waterway-side-quests', titleKo: '구별한 뒤의 조건',
       background: 'workshop', placeZh: '工坊谷', placeKo: '장인골', beats: [
         { speaker: 'artisan', zh: '你分辨得出來，也把樣本帶回來了。可是做材料，還要再看別的條件。', ko: '잘 구별해서 식물도 챙겨 왔구나. 하지만 재료로 쓰려면 다른 조건도 더 봐야 해.' },
-        { speaker: 'artisan', zh: '這次不給你看另一個樣本。記住：要長、細，而且生長在水邊。帶兩根回來。', ko: '이번에는 다른 견본을 보여 주지 않을게. 길고, 가늘고, 물가에서 자라는 것. 두 줄기만 가져와.' }
+        { speaker: 'artisan', zh: '這次不給你看另一個樣本。記住：要長、細，而且生長在水邊。帶兩根回來。', ko: '이번에는 따로 견본을 보여 주지 않을게. 길고, 가늘고, 물가에서 자라는 걸로 두 줄기만 가져와.' }
       ]
     },
     'north-forest-material-report': {
       id: 'north-forest-material-report', chapterId: 'waterway-side-quests', titleKo: '필요한 만큼의 재료',
       background: 'workshop', placeZh: '工坊谷', placeKo: '장인골', beats: [
-        { speaker: 'artisan', zh: '這些就夠了。你沒有看到像的就全部帶回來，這樣很好。', ko: '이 정도면 충분해. 비슷해 보인다고 전부 가져오지 않은 게 잘했어.' },
+        { speaker: 'artisan', zh: '這些就夠了。你沒有看到像的就全部帶回來，這樣很好。', ko: '이 정도면 충분해. 비슷해 보인다고 닥치는 대로 다 가져오지 않았구나. 잘했어.' },
         { speaker: 'boy', zh: '以前只覺得森林裡都是樹和草，現在看起來好像都不太一樣了。', ko: '전에는 숲에 나무랑 풀만 가득하다고 생각했는데, 이제 보니 다 조금씩 다르네요.' }
       ]
     },
@@ -315,16 +315,16 @@
       id: 'north-forest-bundle-request', chapterId: 'waterway-side-quests', titleKo: '사라진 작은 꾸러미',
       background: 'market', placeZh: '市集', placeKo: '장터', beats: [
         { speaker: 'collector', zh: '奇怪，少了一包。', ko: '이상하네. 꾸러미 하나가 없어.' },
-        { speaker: 'boy', zh: '是在森林裡掉的嗎？', ko: '숲에서 떨어뜨린 걸까요?' },
-        { speaker: 'collector', zh: '不知道。離開森林以前我還看過一次，到了市集才發現不見了。', ko: '모르겠어. 숲을 나오기 전에는 한번 봤는데, 장터에 와서야 없어진 걸 알았어.' },
-        { speaker: 'collector', zh: '包裹用藍色的布繩綁著。別從整座森林亂找，先從我最後看到它的地方開始吧。', ko: '꾸러미는 파란 천끈으로 묶었어. 숲 전체를 무작정 찾지는 마. 마지막으로 봤던 곳부터 시작해.' }
+        { speaker: 'boy', zh: '是在森林裡掉的嗎？', ko: '숲에서 떨어뜨리신 걸까요?' },
+        { speaker: 'collector', zh: '不知道。離開森林以前我還看過一次，到了市集才發現不見了。', ko: '글쎄. 숲을 나오기 전엔 분명 한 번 봤는데, 장터에 와서야 없어진 걸 알았어.' },
+        { speaker: 'collector', zh: '包裹用藍色的布繩綁著。別從整座森林亂找，先從我最後看到它的地方開始吧。', ko: '꾸러미는 파란 천끈으로 묶어 뒀어. 숲 전체를 무작정 뒤지진 말고, 내가 마지막으로 봤던 자리부터 찾아보자.' }
       ]
     },
     'north-forest-after-f6': {
       id: 'north-forest-after-f6', chapterId: 'waterway-side-quests', titleKo: '흔적이 옅어진 빈터',
       background: 'forest', placeZh: '北邊森林空地', placeKo: '북쪽 숲 빈터', beats: [
         { speaker: 'boy', zh: '痕跡到這裡還看得到，可是包裹還沒看到。再往前，痕跡就不明顯了。', ko: '흔적은 여기까지 보이지만 꾸러미는 아직 안 보여요. 그 앞부터는 흔적도 흐려져요.' },
-        { speaker: 'collector', zh: '最後看到痕跡的地方很重要。東西可能就在附近。', ko: '마지막으로 흔적을 본 곳이 중요해. 물건은 근처에 있을 수도 있어.' }
+        { speaker: 'collector', zh: '最後看到痕跡的地方很重要。東西可能就在附近。', ko: '마지막으로 흔적을 본 자리가 중요해. 꾸러미도 그 근처에 있을지 몰라.' }
       ]
     },
     'north-forest-bundle-report': {
@@ -332,16 +332,16 @@
       background: 'market', placeZh: '市集', placeKo: '장터', beats: [
         { speaker: 'collector', zh: '就是這個。原來離路沒有多遠。', ko: '이거야. 생각보다 길에서 멀지 않았네.' },
         { speaker: 'marketkeeper', zh: '你最近真的常往那邊跑啊。', ko: '요즘 정말 그쪽을 자주 다니는구나.' },
-        { speaker: 'boy', zh: '只是去過幾次，開始認得幾個地方了。', ko: '몇 번 가다 보니 몇 군데는 알아보게 된 정도예요.' }
+        { speaker: 'boy', zh: '只是去過幾次，開始認得幾個地方了。', ko: '몇 번 다니다 보니 몇 군데쯤 알아보게 된 거예요.' }
       ]
     },
     'north-forest-road-request': {
       id: 'north-forest-road-request', chapterId: 'waterway-side-quests', titleKo: '오늘 달라진 숲길',
       background: 'forest', placeZh: '北邊森林外圍', placeKo: '북쪽 숲 바깥쪽', beats: [
-        { speaker: 'collector', zh: '今天要把這些送到市集。不過剛才有人說，外圍有一段路變得不好走。', ko: '오늘 이걸 장터로 가져가야 하는데, 아까 누가 그러더라. 바깥쪽 길 한 군데가 걷기 안 좋아졌대.' },
+        { speaker: 'collector', zh: '今天要把這些送到市集。不過剛才有人說，外圍有一段路變得不好走。', ko: '오늘 이걸 장터로 가져가야 하는데, 아까 누가 그러더라. 바깥쪽 길 한 구간이 지나가기 안 좋아졌대.' },
         { speaker: 'boy', zh: '是哪一條？', ko: '어느 길인데요?' },
-        { speaker: 'collector', zh: '我也還沒確認。你最近走過那幾條路，要不要一起看看？', ko: '나도 아직 확인 못 했어. 너 요즘 그 길들을 다녀봤으니 같이 한번 볼래?' },
-        { speaker: 'collector', zh: '先看每條路現在的情況。能安全過去就好，不一定要走最近的。', ko: '각 길의 지금 상태부터 보자. 안전하게 지나갈 수 있으면 돼. 꼭 가장 가까운 길일 필요는 없어.' }
+        { speaker: 'collector', zh: '我也還沒確認。你最近走過那幾條路，要不要一起看看？', ko: '나도 아직 못 봤어. 너 요즘 그 길들을 자주 다녀 봤으니 같이 한 번 살펴볼래?' },
+        { speaker: 'collector', zh: '先看每條路現在的情況。能安全過去就好，不一定要走最近的。', ko: '길마다 지금 상태부터 보자. 안전하게 지나갈 수 있으면 돼. 꼭 가장 가까운 길일 필요는 없으니까.' }
       ]
     },
     'north-forest-road-arrival': {
