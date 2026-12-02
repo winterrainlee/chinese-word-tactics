@@ -72,12 +72,18 @@ try:
         # 2. North Forest entry
         page.locator('[data-playtest-link="north-forest"]').click()
         page.locator("#worldView").wait_for(state="visible")
+        page.locator(".worldInnMarker").wait_for(state="visible")
         assert page.evaluate("NorthForestWorld.hasNewBoardQuest() === true")
         assert page.evaluate("k => localStorage.getItem(k)", SENTINEL_KEY) == SENTINEL_VAL
 
-        # 3. Chapter 2 world entry (Council 01 & Border 01 both immediately enterable)
+        # 3. Chapter 2 world entry (Council 01 & Border 01 both immediately enterable, Inn marker visible & 1-tap)
         page.goto(BASE + "playtest.html")
         page.locator('[data-playtest-link="chapter2-world"]').click()
+        page.locator("#worldView").wait_for(state="visible")
+        page.locator(".worldInnMarker").wait_for(state="visible")
+        page.locator(".worldInnMarker").click()
+        page.locator("#innLobbyView").wait_for(state="visible")
+        page.locator("#innLobbyBack").click()
         page.locator("#worldView").wait_for(state="visible")
         page.locator('.regionCard[data-region-id="council-town"]').click()
         assert page.locator("#worldPlaceGo").is_enabled()

@@ -117,6 +117,16 @@ test('every link in playtest.html targets an existing preset and all seeded stag
     for (const stid of preset.journey.seenStories) {
       assert.ok(storyIds.has(stid), `Preset ${presetId} references unknown story: ${stid}`);
     }
+    if (preset.journey.innVisited || preset.journey.completedStages.includes('market-stage-4')) {
+      assert.ok(
+        preset.journey.completedMilestones.includes('inn-unlocked'),
+        `Preset ${presetId} must include inn-unlocked in journey.completedMilestones`
+      );
+      assert.ok(
+        preset.world.completedMilestones.includes('inn-unlocked'),
+        `Preset ${presetId} must include inn-unlocked in world.completedMilestones`
+      );
+    }
     if (preset.entry.startsWith('story:')) {
       const target = preset.entry.slice('story:'.length);
       assert.ok(storyIds.has(target), `Preset ${presetId} entry story missing: ${target}`);

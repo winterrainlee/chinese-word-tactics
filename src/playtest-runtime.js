@@ -118,13 +118,13 @@
         innVisited: true,
         seenStories: CHAPTER1_STORIES,
         completedStages: CHAPTER1_STAGES,
-        completedMilestones: ['gate-core', 'workshop-core', 'market-core', 'chapter1-complete'],
+        completedMilestones: ['gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete'],
         acknowledgedNodes: ['story:chapter1-room-finale'],
         lastLocation: { view: 'world' }
       }),
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town'],
-        completedMilestones: ['gate-core', 'workshop-core', 'market-core', 'chapter1-complete']
+        completedMilestones: ['gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete']
       },
       entry: 'journey'
     }),
@@ -152,7 +152,7 @@
         seenStories: [...CHAPTER1_STORIES, 'chapter2-rain-opening', ...FIRST_QUEST_STORIES],
         completedStages: [...CHAPTER1_STAGES, 'first-free-quest-forest'],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete',
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete',
           'chapter2-rain-passed', 'first-free-quest-completed', 'quest-board-unlocked'
         ],
         acknowledgedNodes: ['story:chapter1-room-finale'],
@@ -161,7 +161,7 @@
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town'],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete',
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete',
           'chapter2-rain-passed', 'first-free-quest-completed', 'quest-board-unlocked'
         ]
       },
@@ -177,7 +177,7 @@
         seenStories: [...CHAPTER1_STORIES, 'chapter2-rain-opening', ...NORTH_FOREST_STORIES],
         completedStages: [...CHAPTER1_STAGES, ...NORTH_FOREST_STAGES],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete',
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete',
           'chapter2-rain-passed', 'first-free-quest-completed', 'quest-board-unlocked',
           'north-forest-familiar'
         ],
@@ -187,7 +187,7 @@
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town'],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete',
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete',
           'chapter2-rain-passed', 'first-free-quest-completed', 'quest-board-unlocked',
           'north-forest-familiar'
         ]
@@ -205,7 +205,7 @@
         seenStories: [...CHAPTER1_STORIES, 'chapter2-rain-opening'],
         completedStages: CHAPTER1_STAGES,
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
         ],
         acknowledgedNodes: ['story:chapter1-room-finale'],
         lastLocation: { view: 'world' }
@@ -213,7 +213,7 @@
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town'],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
         ]
       },
       entry: 'world'
@@ -242,7 +242,7 @@
           'border-stage-01-notice'
         ],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
         ],
         acknowledgedNodes: ['story:chapter1-room-finale'],
         lastLocation: { view: 'world' }
@@ -250,7 +250,7 @@
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town'],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
         ]
       },
       entry: 'world'
@@ -264,13 +264,13 @@
         innVisited: true,
         seenStories: CHAPTER1_STORIES,
         completedStages: CHAPTER1_STAGES,
-        completedMilestones: ['gate-core', 'workshop-core', 'market-core', 'chapter1-complete'],
+        completedMilestones: ['gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete'],
         acknowledgedNodes: ['story:chapter1-room-finale'],
         lastLocation: { view: 'world' }
       }),
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town'],
-        completedMilestones: ['gate-core', 'workshop-core', 'market-core', 'chapter1-complete']
+        completedMilestones: ['gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete']
       },
       entry: 'inn-room'
     }),
@@ -278,14 +278,14 @@
       id: 'academic-tower',
       group: 'academic-tower',
       labelKo: '학술탑 · 5층 허브 (모든 방 열람)',
-      noteKo: '1~5층 탭 바로 이동. 1층 1-1~1-5, 2층 2-1~2-3, 3층 04A(큰비 후), 4층 4-1 모두 잠금 없이 즉시 확인.',
+      noteKo: '1~5층 탭 바로 이동. 1층 1-1~1-5, 2층 2-1~2-3, 3층 3-1·3-2(큰비 후), 4층 4-1 모두 잠금 없이 즉시 확인.',
       journey: makeJourney({
         innVisited: true,
         heardCouncilNotice: true,
         seenStories: [...CHAPTER1_STORIES, 'chapter2-rain-opening', ...TOWER_CORE_STORIES],
         completedStages: [...CHAPTER1_STAGES, ...TOWER_CORE_STAGES],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete',
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete',
           'chapter2-rain-passed', 'academic-tower-entered', 'academic-tower-turn-foundation'
         ],
         acknowledgedNodes: ['story:chapter1-room-finale'],
@@ -294,7 +294,7 @@
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town', 'academic-tower'],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete',
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete',
           'chapter2-rain-passed', 'academic-tower-entered', 'academic-tower-turn-foundation'
         ]
       },
@@ -310,7 +310,7 @@
         seenStories: [...CHAPTER1_STORIES, 'chapter2-rain-opening'],
         completedStages: CHAPTER1_STAGES,
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
         ],
         acknowledgedNodes: ['story:chapter1-room-finale'],
         lastLocation: { view: 'world' }
@@ -318,7 +318,7 @@
       world: {
         visited: ['gate-town', 'workshop-town', 'market-town'],
         completedMilestones: [
-          'gate-core', 'workshop-core', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
+          'gate-core', 'workshop-core', 'inn-unlocked', 'market-core', 'chapter1-complete', 'chapter2-rain-passed'
         ]
       },
       entry: 'story:academic-tower-arrival'
