@@ -17,7 +17,7 @@ function loadAtlas() {
 test('FlowSigns covers every sign and glyphSign in LexiconConfusion with accessible SVG', () => {
   const { FlowSigns, LexiconConfusion } = loadAtlas();
   assert.ok(FlowSigns && LexiconConfusion);
-  assert.ok(LexiconConfusion.SETS.length >= 8);
+  assert.equal(LexiconConfusion.SETS.length, 10);
 
   const ids = new Set();
   for (const set of LexiconConfusion.SETS) {
@@ -73,6 +73,30 @@ test('ReaderMatcher detected discourse markers resolve into LexiconConfusion com
   }
 });
 
+test('chapter 2 words open their own signs and practice stages directly', () => {
+  const { ReaderMatcher, LexiconConfusion: atlas } = loadAtlas();
+  const sample = '因此，活動延期。此外，報名期限也延長了。';
+  const markers = ReaderMatcher.detect(sample).map(s => sample.slice(s.start, s.end));
+  assert.deepEqual([...markers], ['因此', '此外']);
+  assert.ok(atlas.CHARACTER_INDEX.find(entry => entry.char === '지시').groups.some(group => group.words.includes('因此')));
+  for (const [setId, stageId, signs] of [
+    ['conf-reference', 'council-stage-02-joint', { 因此: 'yinci' }],
+    ['conf-notice-limit', 'border-stage-01-notice', { 目前: 'muqian', 暫時: 'zanshi', 限制: 'xianzhi' }],
+    ['conf-order-addition', 'border-stage-02-departure', { 前者: 'qianzhe', 後者: 'houzhe', 此外: 'ciwai' }]
+  ]) {
+    const set = atlas.setById(setId);
+    const stage = set.practiceStages.find(entry => entry.stageId === stageId);
+    for (const [word, sign] of Object.entries(signs)) {
+      assert.deepEqual({ ...atlas.findPrimaryMatch(word) }, { setId, word, exact: true });
+      assert.ok(!Object.hasOwn(atlas.setById('conf-er-family').aliases, word));
+      assert.ok(stage.words.includes(word));
+      const item = set.items.find(entry => entry.word === word);
+      assert.equal(item.sign, sign);
+      assert.ok(item.exampleZh.length >= 40 && item.exampleZh.length <= 90, word);
+    }
+  }
+});
+
 test('every practiceStages entry maps to a real main STAGES id and valid item words', () => {
   const ctx = vm.createContext({});
   for (const rel of [
@@ -100,6 +124,12 @@ test('every practiceStages entry maps to a real main STAGES id and valid item wo
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8'), ctx);
   }
   const stageIds = new Set(vm.runInContext('STAGES.map(s => s.id)', ctx));
+  const words = vm.runInContext('WORDS', ctx);
+  for (const word of ['因此', '目前', '暫時', '限制', '前者', '後者', '此外']) {
+    const { setId } = ctx.LexiconConfusion.findPrimaryMatch(word);
+    const item = ctx.LexiconConfusion.setById(setId).items.find(entry => entry.word === word);
+    assert.equal(item.pron, words[word].p.replaceAll(' ', ''), word);
+  }
   const towerCodeById = new Map(
     vm.runInContext('AcademicTowerContent.bundle.rooms.map(r => [r.id, r.floorCode])', ctx)
   );

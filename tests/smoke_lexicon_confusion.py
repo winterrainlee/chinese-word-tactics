@@ -45,6 +45,7 @@ URL = f'http://127.0.0.1:{server.server_port}/chinese-word-tactics/'
 SAMPLE_ARTICLE = (
     '這項路線調整雖然短期內增加了轉乘時間，然而尖峰時段的瓶頸反而明顯改善。\n'
     '此外，承辦單位須於週五前完成標示更新，否則現場仍可能出現混亂；其中北側出口最為關鍵。'
+    '因此，工作人員將優先更新北側的標示。'
 )
 
 try:
@@ -98,6 +99,14 @@ try:
                 assert page.locator('#readerToggle').is_checked()
                 assert page.locator('#readerBody').text_content() == SAMPLE_ARTICLE
 
+                for word, title in [('此外', '전자 · 후자 · 추가'), ('因此', '서면어 지시와 관점')]:
+                    if not drawer.evaluate('el => el.open'):
+                        page.click('#readerMarkerSummary')
+                    page.locator('#readerMarkerChips button', has_text=word).click()
+                    assert page.locator('#wordsTitle').inner_text() == title
+                    assert page.locator('.lexiconConfTab[aria-pressed="true"]').inner_text() == word
+                    page.click('#wordsBackBtn')
+
                 # 2. Seed realistic partial campaign progress (completed through gate-stage-1 + Academic Tower 01 completed, 02 unlocked)
                 page.evaluate('''() => {
                     const progress = JourneyProgress.normalize({
@@ -116,24 +125,38 @@ try:
                 page.locator('#wordsModeBar [data-lexicon-mode="confusion"]').click()
                 assert page.locator('#wordsChapterBar').is_hidden()
 
-                # Option C: only the 2 encountered sets (경로와 경계, 역접과 역전) show by default; 6 upcoming behind toggle!
+                # Option C: only the 2 encountered sets show by default.
                 assert page.locator('.lexiconConfRow').count() == 2
                 toggle = page.locator('[data-lexicon-conf-toggle]')
                 assert toggle.is_visible()
-                assert '6' in toggle.inner_text()
+                assert '8' in toggle.inner_text()
                 assert toggle.get_attribute('aria-expanded') == 'false'
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert_touch_targets(page, '.lexiconConfRow:visible, [data-lexicon-conf-toggle]:visible, .lexiconCharChip:visible')
                 if browser_name == 'webkit' and width == 375:
                     page.screenshot(path=str(OUT / '01-conf-home-progress-webkit-375.png'), full_page=True)
 
-                # Expand upcoming sets -> all 8 sets + full character index visible
+                # Expand upcoming sets -> all 10 sets + full character index visible
                 toggle.click()
                 assert toggle.get_attribute('aria-expanded') == 'true'
-                assert page.locator('.lexiconConfRow').count() == 8
+                assert page.locator('.lexiconConfRow').count() == 10
                 assert page.locator('.lexiconCharChip').count() >= 20
                 if browser_name == 'webkit' and width == 375:
                     page.screenshot(path=str(OUT / '02-conf-home-expanded-webkit-375.png'), full_page=True)
+
+                chapter2 = [
+                    ('conf-notice-limit', 'border-stage-01-notice', ['目前', '暫時', '限制']),
+                    ('conf-order-addition', 'border-stage-02-departure', ['前者', '後者', '此外']),
+                ]
+                for set_id, _, words in chapter2:
+                    page.locator(f'.lexiconConfRow[data-lexicon-conf-set="{set_id}"]').click()
+                    assert page.locator('.lexiconConfTab').all_inner_texts() == words
+                    assert page.locator('.lexiconConfPair').count() >= 2
+                    for word in words:
+                        page.locator(f'.lexiconConfTab[data-lexicon-conf-tab="{word}"]').click()
+                        assert word in page.locator('.lexiconConfExZh').inner_text()
+                        assert page.locator('.lexiconConfStage svg').is_visible()
+                    page.click('#wordsBackBtn')
 
                 # Open 역접과 역전 -> 卻 shows 다시 연습하기 (completed), 然而 shows 연습하러 가기 (unlocked!)
                 page.locator('.lexiconConfRow', has_text='역접과 역전').click()
@@ -196,6 +219,30 @@ try:
                 assert page.locator('#wordsTitle').inner_text() == '경로와 경계'
                 page.click('#wordsBackBtn')
                 assert page.locator('#wordsTitle').inner_text() == '通過'
+
+                # Each completed stage reveals its own set and replay destination.
+                for set_id, stage_id, words in chapter2 + [
+                    ('conf-reference', 'council-stage-02-joint', ['因此']),
+                ]:
+                    page.evaluate('''stage => {
+                        const progress = GameFlow.progress();
+                        progress.completedStages.push(stage);
+                        localStorage.setItem(JourneyProgress.KEY, JSON.stringify(progress));
+                    }''', stage_id)
+                    page.reload()
+                    page.wait_for_function('!!window.GameFlow && !!window.LexiconRuntime')
+                    page.evaluate('GameFlow.showWords()')
+                    page.locator('#wordsModeBar [data-lexicon-mode="confusion"]').click()
+                    row = page.locator(f'.lexiconConfRow[data-lexicon-conf-set="{set_id}"]')
+                    expected = '3/5' if set_id == 'conf-reference' else '3/3'
+                    assert row.locator('.lexiconConfCount').inner_text() == expected
+                    if stage_id == 'border-stage-01-notice':
+                        assert page.locator('.lexiconConfRow[data-lexicon-conf-set="conf-order-addition"]').count() == 0
+                    row.click()
+                    for word in words:
+                        page.locator(f'.lexiconConfTab[data-lexicon-conf-tab="{word}"]').click()
+                        assert practice_btn.get_attribute('data-lexicon-practice-stage') == stage_id
+                        assert '다시 연습하기' in practice_btn.inner_text()
 
                 assert not errors, f'{browser_name} {width}x{height} pageerrors: {errors}'
                 assert not missing, f'{browser_name} {width}x{height} 404s: {missing}'

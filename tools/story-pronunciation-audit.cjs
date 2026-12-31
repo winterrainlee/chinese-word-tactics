@@ -55,16 +55,24 @@ const addBeats = (id, beats, source) => {
   });
 };
 
+// The runtime binds button handlers on load. Only the pure scene resolver runs here.
+context.document = { getElementById: () => ({}) };
+load('src/story-runtime.js');
+
 for (const id of storyIds) {
   const story = stories[id];
   add(id, story.placeZh, `story:${id}:place`);
+  story.beats.forEach((beat, index) => {
+    if (!beat.scene) return;
+    const { placeZh } = context.StoryRuntime.resolveScene(story, beat);
+    add(id, placeZh, `story:${id}:${index}:scene:${beat.scene}:place`);
+  });
   addBeats(id, story.beats, `story:${id}`);
 }
 
 for (const field of context.Chapter2Fields.entries) {
   if (field.prior) addBeats(field.prefix+'-intro',[context.Chapter2Fields.beat(field.prior)],'field-prior');
 }
-add('chapter2-council-first-intro','客棧','inn scene');
 add('chapter2-market-first-look',context.CouncilNoticePast.zh,'past meeting');
  // 03B keeps two story-screen interludes inside one stage, without adding
 // Journey nodes. Audit their exact speaker/place/beat pronunciation too.

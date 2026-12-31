@@ -4,10 +4,19 @@
 .storyTopbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;flex:none;min-height:44px}
 .storyTopbar h1{font-size:18px;text-align:center;margin:0;line-height:1.35}
 .storyScene{flex:none;min-height:94px;height:22%;max-height:165px;border:1px solid var(--line);border-radius:20px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.storyScene[data-place="forest"]{background:#e0e6db}
-.storyScene[data-place="roadside"]{background:#eee3cb}
+#storyScene[data-place="origin"]{background:#e2ebee}
+#storyScene[data-place="forest"]{background:#dce8d6}
+#storyScene[data-place="roadside"]{background:#e9e9d3}
+#storyScene[data-place="gate"]{background:#dce1e2}
+#storyScene[data-place="workshop"]{background:#e6dfd4}
+#storyScene[data-place="market"]{background:#f5e5b9}
+#storyScene[data-place="inn"]{background:#f4e1cf}
+#storyScene[data-place="inn-room"]{background:#ebe1e8}
+#storyScene[data-place="academic-tower"]{background:#dfe5f0}
+#storyScene[data-place="council-town"]{background:#e0e9e4}
+#storyScene[data-place="border-village"]{background:#e5dace}
 .storyBackdrop{width:105px;height:105px;max-height:80%;object-fit:contain}
-.storyPlace{position:absolute;bottom:8px;right:12px;font-size:12px;color:var(--muted);background:var(--paper);border-radius:8px;padding:3px 7px}
+.storyPlace{position:absolute;bottom:8px;right:12px;font-size:12px;color:#51493e;background:var(--paper);border-radius:8px;padding:3px 7px}
 .storyReading{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
 .storySpeakerRow{display:flex;align-items:center;gap:9px;min-height:36px;margin-bottom:10px}
 .storyPortrait{width:40px;height:40px}

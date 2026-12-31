@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <g stroke="#352e27" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 29 5 21 11 17H21L27 21 29 29Z" fill="#404958"/>
+    <path d="M10 16 4 19 7 25 13 20ZM22 16 28 19 25 25 19 20Z" fill="#647580"/>
+    <path d="M8 9 9 15 12 19H20L23 15 24 9Z" fill="#c7936c"/>
+    <path d="M8 10 10 11 12 16 16 17 20 16 22 11 24 10 22 17 19 20H13L10 17Z" fill="#564441"/>
+    <path d="M7 9 8 3 16 1 24 3 25 9Z" fill="#384451"/>
+    <path d="M6 7H26V10H6Z" fill="#6d7e83"/>
+    <path d="M11 11 14 12M18 12 21 11" stroke-width="1.4"/>
+    <path d="M13 13V14M19 13V14M14 16H18"/>
+    <!-- Shared Academic Tower emblem -->
+    <path d="M13 24 16 21 19 24H18V27H19V28H13V27H14V24Z" fill="#e9c780" stroke-width="0.7"/>
+    <path d="M16 24.5V27" stroke-width="0.8"/>
+  </g>
+</svg>

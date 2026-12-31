@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <g stroke="#352e27" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 29Q6 20 12 17H20Q26 20 27 29Z" fill="#567979"/>
+    <path d="M10 18 13 20 10 29H7ZM22 18 19 20 22 29H25Z" fill="#d8bd87"/>
+    <circle cx="21" cy="5" r="3.5" fill="#4a3936"/>
+    <path d="M8 10Q8 2 16 2T24 10L23 17H9Z" fill="#4a3936"/>
+    <path d="M9 10 15 6Q18 9 23 10L22 15Q20 19 16 19T10 15Z" fill="#e6bd93"/>
+    <path d="M10 11Q8 17 10 18L12 15ZM22 10 20 15 22 18Z" fill="#584443"/>
+    <path d="M13 12V13M19 12V13M14.5 16Q16 17 17.5 16"/>
+    <circle cx="13" cy="12.5" r="3" stroke="#71532d"/>
+    <circle cx="19" cy="12.5" r="3" stroke="#71532d"/>
+    <path d="M25 20 29 21 27 30 23 29Z" fill="#ecd8ae"/>
+    <ellipse cx="27" cy="20.5" rx="2.1" ry="1.2" fill="#c7a069"/>
+    <path d="M24 25 28 26" stroke="#9d5439" stroke-width="1.5"/>
+    <!-- Shared Academic Tower emblem -->
+    <path d="M13 24 16 21 19 24H18V27H19V28H13V27H14V24Z" fill="#e9c780" stroke-width="0.7"/>
+    <path d="M16 24.5V27" stroke-width="0.8"/>
+  </g>
+</svg>

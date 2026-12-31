@@ -248,7 +248,9 @@ try:
                   const text = story.beats[beat].zh;
                   const expected = [...text].filter(character => /\p{Script=Han}/u.test(character)).length;
                   const actual = document.querySelectorAll('#storyZh ruby').length;
-                  const placeText = story.beats[beat].scene === 'inn' ? '客棧' : story.placeZh;
+                  const { placeZh: placeText, placeKo } = StoryRuntime.resolveScene(story, story.beats[beat]);
+                  const placeLabel = document.querySelector('#storyPlace').getAttribute('aria-label');
+                  if (placeLabel !== `${placeText} · ${placeKo}`) failures.push(`${label}:${beat}: place label ${placeLabel}`);
                   const placeExpected = [...placeText].filter(character => /\p{Script=Han}/u.test(character)).length;
                   const placeActual = document.querySelectorAll('#storyPlace ruby').length;
                   const speakerExpected = [...document.querySelector('#storySpeaker').getAttribute('aria-label').split(' · ')[0]]

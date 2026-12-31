@@ -1,4 +1,4 @@
-"""Browser regression suite. Requires Python Playwright and a Chromium installation.
+"""Browser regression suite. Requires Python Playwright and the selected browser.
 Run: python tests/smoke_journey.py
 Optional: CHROMIUM_PATH=/path/to/chromium; TEST_OUTPUT=/path/to/screenshots
 BROWSER_TEST_MODE=memory renders without navigation using a test-only storage fixture.
@@ -122,7 +122,7 @@ def memory_document(seed):
         assert path.is_file(), path
         return '<script>' + path.read_text() + '</script>'
     html = re.sub(r'<script src="([^"]+)"></script>', script, html)
-    html = re.sub(r'src="\./(icons/[^\"]+)"', lambda match: 'src="' + assets[match.group(1)] + '"', html)
+    html = re.sub(r'src="\./(icons/[^\"]+)"', lambda match: 'src="' + assets[match.group(1).split('?', 1)[0]] + '"', html)
     fixture = r"""<base href="https://example.invalid/chinese-word-tactics/"><script>
     (()=>{
       const data = new Map(Object.entries(SEED));
@@ -133,7 +133,7 @@ def memory_document(seed):
       }});
       const assets=ASSETS, src=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
       Object.defineProperty(HTMLImageElement.prototype,'src',{...src,set(value){
-        const key=String(value).replace(/^.*?icons\//,'icons/');
+        const key=String(value).replace(/^.*?icons\//,'icons/').split('?')[0];
         src.set.call(this,assets[key]||value);
       }});
     })();</script>""".replace('SEED',json.dumps(seed)).replace('ASSETS',json.dumps(assets))
@@ -161,7 +161,8 @@ try:
         launch = {'args': ['--no-sandbox']}
         if executable:
             launch['executable_path'] = executable
-        browser = pw.chromium.launch(**launch)
+        engine = os.environ.get('PLAYWRIGHT_BROWSER', 'chromium')
+        browser = getattr(pw, engine).launch(**(launch if engine == 'chromium' else {}))
         context = browser.new_context(viewport={'width':375,'height':812}, device_scale_factor=1, is_mobile=True, has_touch=True)
         page = context.new_page(); errors=[]; missing=[]
         page.on('pageerror', lambda error: errors.append(str(error)))

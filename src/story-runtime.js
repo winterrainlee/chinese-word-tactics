@@ -2,11 +2,12 @@
   const $ = id => document.getElementById(id);
   const speakers = { clerk:['書記','서기'], narrator: ['旁白', '이야기'], boy: ['少年', '소년'], merchant: ['行商阿姨', '행상 아주머니'], marketkeeper: ['市集管理人', '장터지기'], innkeeper: ['客棧主人', '여관 주인'], gatekeeper: ['守門人', '길지기'], towerGatekeeper: ['學術塔守門人', '학술탑 문지기'], towerResearcher: ['水道記錄研究員', '수로 기록 연구원'], driver: ['車夫', '수레꾼'], artisan: ['工匠', '장인'], collector: ['採集人', '채집인'], resident: ['居民', '주민'], unknown: ['遠處的聲音', '멀리서 들리는 목소리'] };
   const portraits = Object.freeze({
-    boy: './icons/world/world-hero.svg',
+    boy: './icons/characters/character-boy.svg',
+    clerk: './icons/characters/character-clerk.svg',
     merchant: './icons/characters/character-merchant.svg',
     gatekeeper: './icons/characters/character-gatekeeper.svg',
-    towerGatekeeper: './icons/characters/character-gatekeeper.svg',
-    towerResearcher: './icons/characters/character-artisan.svg',
+    towerGatekeeper: './icons/characters/character-tower-gatekeeper.svg',
+    towerResearcher: './icons/characters/character-tower-researcher.svg',
     artisan: './icons/characters/character-artisan.svg',
     marketkeeper: './icons/characters/character-marketkeeper.svg',
     innkeeper: './icons/characters/character-innkeeper.svg',
@@ -14,7 +15,28 @@
     collector: './icons/characters/character-collector.svg',
     resident: './icons/characters/character-resident.svg'
   });
-  const backgrounds = { 'council-town':'region-council-town', 'border-village':'region-border-village', origin: 'region-origin', forest: 'region-origin', roadside: 'region-gate-town', gate: 'region-gate-town', workshop: 'region-workshop-town', market: 'region-market-town', inn: 'subplace-inn', 'academic-tower': 'region-research-city' };
+  const backgrounds = {
+    origin: 'region-origin', forest: 'subplace-north-forest',
+    roadside: 'region-gate-town', gate: 'region-gate-town',
+    workshop: 'region-workshop-town', market: 'region-market-town',
+    inn: 'subplace-inn', 'inn-room': 'subplace-inn',
+    'academic-tower': 'region-research-city',
+    'council-town': 'region-council-town', 'border-village': 'region-border-village'
+  };
+  const sceneOverrides = {
+    inn: { background: 'inn', placeZh: '客棧', placeKo: '여관', spatialStoryId: 'chapter2-council-inn-request' },
+    'inn-room': { background: 'inn-room', placeZh: '房間', placeKo: '내 방' }
+  };
+  function resolveScene(story, beat) {
+    const scene = sceneOverrides[beat.scene] || story;
+    const { placeZh, placeKo } = scene;
+    const background = scene.background === 'inn' && placeZh === '房間' ? 'inn-room' : scene.background;
+    return Object.freeze({
+      placeZh, placeKo, background,
+      spatialStoryId: scene.spatialStoryId || story.id,
+      backdrop: `./icons/world/regions/${backgrounds[background] || 'region-origin'}.svg`
+    });
+  }
   const isHan = character => /\p{Script=Han}/u.test(character);
   let session = null;
   function pronunciationEnabled() { return globalThis.SettingsRuntime?.showPronunciation?.() === true; }
@@ -52,19 +74,18 @@
     if (!session) return;
     const { story, index, options } = session, beat = story.beats[index];
     $('storyTitle').textContent = story.titleKo;
-    const inInn = beat.scene === 'inn';
-    const placeZh = inInn ? '客棧' : story.placeZh, placeKo = inInn ? '여관' : story.placeKo;
-    const background = inInn ? 'inn' : story.background;
+    const scene = resolveScene(story, beat);
+    const { placeZh, placeKo, background } = scene;
     renderChinese($('storyPlace'), placeZh, story.id, `${placeZh} · ${placeKo}`);
     $('storyPlace').append(document.createTextNode(` · ${placeKo}`));
-    $('storyBackdrop').src = `./icons/world/regions/${backgrounds[background] || 'region-origin'}.svg`;
+    $('storyBackdrop').src = scene.backdrop;
     $('storyScene').dataset.place = background;
     // Explicit story-ID binding, not a place inferred from the backdrop artwork.
-    void globalThis.WorldSpatialContext?.annotateStory?.($('storyScene'), inInn ? 'chapter2-council-inn-request' : story.id);
+    void globalThis.WorldSpatialContext?.annotateStory?.($('storyScene'), scene.spatialStoryId);
     const portraitEl = $('storyPortrait'), portrait = portraits[beat.speaker];
     portraitEl.hidden = !portrait;
     if (portrait) {
-      portraitEl.src = portrait;
+      portraitEl.src = `${portrait}?v=20261231-r2s4`;
       portraitEl.dataset.speaker = beat.speaker;
     } else {
       portraitEl.removeAttribute('data-speaker');
@@ -104,6 +125,7 @@
   $('storySkip').onclick = () => { if (session?.options.seen) finish(); };
   $('storyMenu').onclick = () => GameFlow.showMenu();
   globalThis.StoryRuntime = Object.freeze({
+    resolveScene,
     play(story, options) {
       if (!story?.beats?.length) return false;
       session = { story, options, index: Math.min(Math.max(0, options.beat || 0), story.beats.length - 1) };
