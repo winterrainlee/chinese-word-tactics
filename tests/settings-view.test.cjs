@@ -31,7 +31,7 @@ test('settings exposes export, validated restore preview, reset, and build infor
 
 test('pronunciation display is an opt-in local preference outside the progress backup', () => {
   assert.match(html, /id="settingsPronunciation"[^>]*role="switch"/);
-  assert.match(html, /프롤로그와 장터 이야기의 한자 위에 주음부호 표시/);
+  assert.match(html, /모든 이야기와 여관 대사의 한자 위에 주음부호 표시/);
   assert.match(runtime, /chinese-word-tactics-preferences-v1/);
   assert.match(runtime, /showPronunciation: false/);
   assert.match(runtime, /settingsPronunciation.*addEventListener\('change'/);

@@ -32,6 +32,53 @@ function mechanics() {
   return context.AcademicTowerMechanic;
 }
 
+test('room 2-2 displays its target words and 高負荷 uses fourth tone', () => {
+  const context = contentContext();
+  const room = context.AcademicTowerContent.bundle.rooms.find(room => room.number === '2-2');
+  const stages = vm.runInContext('STAGES', context);
+  assert.deepEqual(plain(room.expressions), ['既然', '不然']);
+  assert.deepEqual(room.expressions, stages.find(stage => stage.id === room.id).words);
+  const glosses = stages.flatMap(stage => stage.academicTower?.tasks || [])
+    .flatMap(task => task.glosses || []).filter(gloss => gloss.word === '高負荷');
+  assert.ok(glosses.length);
+  for (const gloss of glosses) assert.equal(gloss.pron, 'ㄍㄠ ㄈㄨˋ ㄏㄜˋ');
+});
+
+test('reading-v03 distinguishes real examples from village records at every step', () => {
+  const stages = vm.runInContext('STAGES', contentContext());
+  const engine = require('../src/academic-tower-v03-runtime.js');
+  for (const stage of stages.filter(stage => stage.academicTower?.kind === 'reading-v03')) {
+    const config = stage.academicTower;
+    config.tasks.forEach((task, index) => {
+      const html = engine.renderWorkbench(stage, config, { ...engine.createState(config), index });
+      const expectedSource = task.kind === 'contrast-lab' ? 'real' : 'village';
+      const label = expectedSource === 'real' ? '현실 예문' : '물길마을 기록';
+      assert.ok(html.includes(`class="v03SourceLabel">${label}</span>`), task.id);
+      if (expectedSource === 'real') {
+        for (const variant of task.variants) {
+          assert.doesNotMatch(variant.sentence, /三溪鎮|工坊|水車|水道/, task.id);
+        }
+      }
+    });
+  }
+});
+
+test('reading-v03 explicit source overrides the task kind default', () => {
+  const stages = vm.runInContext('STAGES', contentContext());
+  const stage = stages.find(stage => stage.academicTower?.kind === 'reading-v03');
+  const config = stage.academicTower;
+  const engine = require('../src/academic-tower-v03-runtime.js');
+  for (const [kind, source, label] of [
+    ['contrast-lab', 'village', '물길마을 기록'],
+    ['reading', 'real', '현실 예문']
+  ]) {
+    const index = config.tasks.findIndex(task => task.kind === kind);
+    config.tasks[index].source = source;
+    const html = engine.renderWorkbench(stage, config, { ...engine.createState(config), index });
+    assert.ok(html.includes(`class="v03SourceLabel">${label}</span>`));
+  }
+});
+
 test('Academic Tower result story explicitly awards the observation card', () => {
   const source = read('src/academic-tower-journey-content.js');
   assert.match(source, /這張觀察卡你帶著/);

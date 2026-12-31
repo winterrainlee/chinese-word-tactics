@@ -72,7 +72,7 @@ try:
                     result.push({
                       character: base.textContent, left: rounded(baseRect.left), top: rounded(baseRect.top),
                       width: rounded(baseRect.width), rubyWidth: rounded(rubyRect.width),
-                      rtHeight: rounded(rtRect.height), annotationGap: rounded(baseCellRect.top - rtRect.bottom)
+                      rtLeft: rtRect.left, rtRight: rtRect.right, rtHeight: rounded(rtRect.height), annotationGap: rounded(baseCellRect.top - rtRect.bottom)
                     });
                     continue;
                   }
@@ -116,7 +116,7 @@ try:
               const off = characterRects(document.querySelector('#storyZh'));
               const offUi = stableUi();
 
-              const fixturePairs = [['一', 'ㄧ'], ['的', 'ㄉㄜ˙'], ['天', 'ㄊㄧㄢ'], ['亮', 'ㄌㄧㄤˋ'], ['小', 'ㄒㄧㄠˇ'], ['站', 'ㄓㄢˋ'], ['村', 'ㄘㄨㄣ']];
+              const fixturePairs = [['一', 'ㄧ'], ['的', 'ㄉㄜ˙'], ['天', 'ㄊㄧㄢ'], ['亮', 'ㄌㄧㄤˋ'], ['小', 'ㄒㄧㄠˇ'], ['小', 'ㄒㄧㄠˇ'], ['村', 'ㄘㄨㄣ']];
               const fixtureOn = document.createElement('p');
               fixtureOn.className = 'storyZh';
               fixtureOn.dataset.pronunciation = 'true';
@@ -129,6 +129,7 @@ try:
                 base.textContent = baseText;
                 readingTextNode.className = 'storyPronunciation';
                 readingTextNode.textContent = readingText;
+                readingTextNode.dataset.length = readingText.length;
                 reading.append(readingTextNode);
                 ruby.append(base, reading);
                 fixtureOn.append(ruby);
@@ -139,11 +140,30 @@ try:
               fixtureOff.textContent = fixturePairs.map(pair => pair[0]).join('');
               document.body.append(fixtureOn, fixtureOff);
               const fixtureOnRects = characterRects(fixtureOn);
+              const readingSize = parseFloat(getComputedStyle(fixtureOn.querySelector('rt')).fontSize);
+              const baseSize = parseFloat(getComputedStyle(fixtureOn).fontSize);
               const fixtureOffRects = characterRects(fixtureOff);
               fixtureOn.remove();
               fixtureOff.remove();
 
               const failures = [];
+              if (Math.abs(readingSize / baseSize - .38) > .01) failures.push('unexpected Zhuyin size');
+              const horizontalGaps = [];
+              for (const rects of [on, fixtureOnRects]) {
+                for (let i = 1; i < rects.length; i++) {
+                  const previous = rects[i - 1], current = rects[i];
+                  if (previous.rtRight != null && current.rtLeft != null && previous.top === current.top) {
+                    horizontalGaps.push(current.rtLeft - previous.rtRight);
+                  }
+                }
+              }
+              const minHorizontalGap = Math.min(...horizontalGaps);
+              if (!horizontalGaps.length || minHorizontalGap < 0) failures.push(`adjacent Zhuyin gap ${minHorizontalGap}px`);
+              if (rowOverlap(fixtureOnRects, baseSize)) failures.push('Zhuyin overlaps the previous row');
+              function rowOverlap(rects, size) {
+                return rects.some((item, index) => index && item.top > rects[index - 1].top &&
+                  item.top - rects[index - 1].top < size + item.rtHeight);
+              }
               if (on.map(item => item.character).join('') !== text) failures.push('ON character mapping changed');
               if (off.map(item => item.character).join('') !== text) failures.push('OFF character mapping changed');
               if (on.length !== off.length) failures.push(`character count ${on.length}/${off.length}`);
@@ -186,7 +206,7 @@ try:
               if (Math.abs(onUi.readingHeight - offUi.readingHeight) > .5) failures.push('reading card height changed');
               if (Math.abs(onUi.nextTop - offUi.nextTop) > .5) failures.push('action row moved');
               setPronunciation(true);
-              return { failures, maxXDelta, fixtureMaxXDelta: rounded(fixtureMaxXDelta), expanded: expanded.map(item => ({
+              return { failures, minHorizontalGap, maxXDelta, fixtureMaxXDelta: rounded(fixtureMaxXDelta), expanded: expanded.map(item => ({
                 character: item.character, base: item.width, ruby: item.rubyWidth
               })), onLines, offLines, onUi, offUi, baseWidthSpread, rtHeightSpread,
                 annotationGapSpread, rowGaps, rowGapSpread };
@@ -238,6 +258,16 @@ try:
                   const scene = document.querySelector('#storyScene').getBoundingClientRect();
                   const place = document.querySelector('#storyPlace').getBoundingClientRect();
                   const reading = document.querySelector('#storyReading');
+                  for (const selector of ['#storyZh', '#storySpeaker', '#storyPlace']) {
+                    let previous;
+                    for (const span of document.querySelectorAll(selector + ' .storyPronunciation')) {
+                      const current = span.getBoundingClientRect();
+                      if (previous && current.top === previous.top && current.left < previous.right) {
+                        failures.push(`${label}:${beat}: ${selector} overlap ${previous.right - current.left}px`);
+                      }
+                      previous = current;
+                    }
+                  }
                   if (actual !== expected) failures.push(`${label}:${beat}: ruby ${actual}/${expected}`);
                   if (placeActual !== placeExpected) failures.push(`${label}:${beat}: place ruby ${placeActual}/${placeExpected}`);
                   if (speakerActual !== speakerExpected) failures.push(`${label}:${beat}: speaker ruby ${speakerActual}/${speakerExpected}`);

@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import threading
+from itertools import combinations
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,6 +198,7 @@ try:
         ch2_progress = {
             'innVisited': True,
             'seenStories': [
+                'gate-after-route', 'gate-after-convoy', 'workshop-finale',
                 'chapter1-room-finale', 'chapter2-rain-opening', 'first-free-quest-accepted',
                 'first-free-quest-report', 'quest-board-installed',
                 'academic-tower-turn-result', 'chapter2-council-first-result',
@@ -209,7 +211,7 @@ try:
                 'first-free-quest-complete', 'quest-board-unlocked', 'chapter2-complete'
             ],
             'acknowledgedNodes': [],
-            'stageOutcomes': {},
+            'stageOutcomes': {'gate-stage-3': {'viaIds': ['west-post', 'east-post']}},
             'lastLocation': {'view': 'world'}
         }
         ch2_context = browser.new_context(viewport={'width': 375, 'height': 812}, device_scale_factor=1, is_mobile=True, has_touch=True)
@@ -234,6 +236,8 @@ try:
         assert ch2_page.locator('#innLobbyTargets [data-interaction="keeper"] .innKeeperNotice').count() == 0
 
         # Lobby object Zhuyin
+        ch2_page.locator('#innLobbyMenu[data-flow-menu]').click()
+        ch2_page.locator('#flowMenuClose').click()
         ch2_page.locator('#innLobbyTargets [data-interaction="table"]').click()
         assert ch2_page.locator('#innLobbyView .innWord').inner_text() == '餐桌'
         assert ch2_page.locator('#innLobbyView .innPronunciation').inner_text() == 'ㄘㄢ ㄓㄨㄛ'
@@ -256,8 +260,19 @@ try:
         obs = ch2_page.locator('[data-keepsake-id="observation-card"]')
         receipt.wait_for(state='visible')
         obs.wait_for(state='visible')
-        rbox, obox = receipt.bounding_box(), obs.bounding_box()
-        assert rbox['x'] + rbox['width'] <= obox['x'] + 1 or obox['x'] + obox['width'] <= rbox['x'] + 1, (rbox, obox)
+        for width, height in [(360, 640), (375, 640), (375, 812)]:
+            ch2_page.set_viewport_size({'width': width, 'height': height})
+            items = ch2_page.locator('#innRoomView [data-keepsake-id]:visible').all()
+            assert len(items) == 6
+            boxes = [item.bounding_box() for item in items]
+            for box in boxes:
+                assert min(box['width'], box['height']) >= 44, box
+            for a, b in combinations(boxes, 2):
+                gap = max(abs(a[axis] - b[axis]) - 44 for axis in ('x', 'y'))
+                assert gap >= 8, (width, height, a, b)
+            ch2_page.locator('#hotspot-desk').click()
+            action = ch2_page.locator('#innDeskReader').bounding_box()
+            assert action['y'] + action['height'] <= height, (width, height, action)
         receipt.click()
         receipt_text = ch2_page.locator('#innRoomView .innInfo').inner_text()
         assert '路程回執' in receipt_text and 'ㄌㄨˋ ㄔㄥˊ ㄏㄨㄟˊ ㄓˊ' in receipt_text and '여정 확인증' in receipt_text

@@ -29,12 +29,16 @@
 #innRoomView .innDeskKeepsake.journey-receipt .innDeskKeepsakeMark::after{content:"";position:absolute;right:2px;bottom:2px;width:5px;height:5px;border-radius:1px;background:#b64c3a;opacity:.82}
 #innRoomView .innDeskKeepsake.journey-receipt::after{display:none}
 #innRoomView .innDeskKeepsake.west-pass{left:13%;top:64%}
-#innRoomView .innDeskKeepsake.east-pass{left:27%;top:65%}
+#innRoomView .innDeskKeepsake.east-pass{left:max(27%,calc(13% + 52px));top:65%}
 #innRoomView .innDeskKeepsake.pass-single{left:21%;top:64%}
 #innRoomView .innDeskKeepsake.guide-plaque{left:33%;top:17%}
-#innRoomView .innDeskKeepsake.repair-plaque{left:48%;top:17%}
+#innRoomView .innDeskKeepsake.repair-plaque{left:max(48%,calc(33% + 52px));top:17%}
 #innRoomView .innDeskKeepsake.observation-card{left:85.5%;top:29%}
-#innRoomView .innDeskKeepsake.journey-receipt{left:72.5%;top:28%}
+#innRoomView .innDeskKeepsake.journey-receipt{left:min(72.5%,calc(85.5% - 52px));top:28%}
+@media(max-height:700px){
+  #innRoomScene[data-c-room]{max-width:clamp(288px,50dvh,350px)}
+  #innRoomView .innSceneFooter{min-height:0;padding-block:8px}
+}
 .innRoomAssetStatus{position:absolute;bottom:8px;left:8px;right:8px;background:#fff8e9ec;z-index:300;padding:8px;font-size:13px;border-radius:6px}
 .innRoomAssetStatus button{min-height:44px;min-width:44px}
 .innSceneTarget:focus-visible span{display:block}

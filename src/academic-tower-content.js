@@ -520,7 +520,7 @@
           glosses: [
             v03Gloss('水尺', 'ㄕㄨㄟˇ ㄔˇ', '수위 자, 수량 눈금자', '물의 높이와 양을 재는 눈금'),
             v03Gloss('復原', 'ㄈㄨˋ ㄩㄢˊ', '원상태로 회복되다', '고장이나 손상에서 완전히 되돌아옴'),
-            v03Gloss('高負荷', 'ㄍㄠ ㄈㄨˋ ㄏㄜˊ', '높은 부하, 과중한 부담', '두 공방 수문을 동시에 열어 장치에 걸리는 큰 힘'),
+            v03Gloss('高負荷', 'ㄍㄠ ㄈㄨˋ ㄏㄜˋ', '높은 부하, 과중한 부담', '두 공방 수문을 동시에 열어 장치에 걸리는 큰 힘'),
             v03Gloss('局部', 'ㄐㄩˊ ㄅㄨˋ', '부분적인, 국부적인', '전체(全面)와 대비되는 일부 범위')
           ]
         }
@@ -816,7 +816,7 @@
     '既然': { p: 'ㄐㄧˋ ㄖㄢˊ', k: '이미 그러한 이상; 확인된 상황을 뒤 판단의 전제로 삼다', ex: '既然已經確認齒輪損壞，就先修復它。', rule: '아직 모르는 조건이 아니라 이미 성립한 사실에서 다음 판단을 시작해.' },
     '不然': { p: 'ㄅㄨˋ ㄖㄢˊ', k: '그렇지 않으면; 앞 행동을 하지 않을 경우의 귀결을 잇다', ex: '先把記錄綁好，不然紙張會散開。', rule: '앞 행동 다음에 일어난다는 순서가 아니라, 그렇게 하지 않을 경우를 읽어.' }
   });
-  bundle.rooms.push({ id: 'academic-tower-turn-03a-ran-family', number: '2-2', floor: 2, floorCode: '2-2', roomKind: 'story', titleKo: '색인 옆의 메모', titleZh: '索引旁的筆記', expressions: [], implemented: true, optional: true, sideGroup: 'branch', requires: ['academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation'] });
+  bundle.rooms.push({ id: 'academic-tower-turn-03a-ran-family', number: '2-2', floor: 2, floorCode: '2-2', roomKind: 'story', titleKo: '색인 옆의 메모', titleZh: '索引旁的筆記', expressions: ['既然', '不然'], implemented: true, optional: true, sideGroup: 'branch', requires: ['academic-tower-turn-02-raner', 'academic-tower-turn-03-expectation'] });
   STAGES.push({
     id: 'academic-tower-turn-03a-ran-family', title: '색인 옆의 메모', subtitle: '색인 옆의 메모', kicker: '학술탑 · 2층 옛 지도·연혁실 2-2',
     grid: ['S'], goal: '比較字形和句子的關係。', rule: '같은 글자가 보여도 문장 속 역할은 따로 읽어.', words: ['既然', '不然'], win: [],

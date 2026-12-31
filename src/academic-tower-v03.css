@@ -29,8 +29,25 @@
 }
 
 .v03Progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0 2px 8px;
   font-variant-numeric: tabular-nums;
+}
+
+.v03SourceLabel {
+  padding: 2px 8px;
+  border-radius: 1em;
+  background: var(--v03-flow-soft);
+  color: var(--v03-flow);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+[data-v03-kind="contrast-lab"] .v03SourceLabel {
+  background: var(--v03-stage);
+  color: var(--v03-muted);
 }
 
 /* Contrast Lab equal-width tabs */

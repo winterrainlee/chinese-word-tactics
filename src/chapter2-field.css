@@ -69,10 +69,17 @@
 
 .fieldPlace {
   display: flex;
+  margin-right: auto;
   align-items: center;
   gap: 8px;
   min-width: 0;
   font-size: .95rem;
+}
+
+#fieldView #fieldMenu {
+  width: 44px;
+  height: 44px;
+  font-size: 0;
 }
 
 .fieldProgress {

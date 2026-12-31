@@ -15,6 +15,26 @@ test('the pronunciation corpus covers every implemented story and outcome', () =
   assert.match(output, /95 stories/);
 });
 
+test('early stories match the pronunciation corpus before world migration', () => {
+  const context = vm.createContext({});
+  for (const file of ['content', 'journey-content', 'story-pronunciation-content']) {
+    vm.runInContext(read(`src/${file}.js`), context);
+  }
+  const stories = context.JourneyContent.STORIES;
+  const ids = ['prologue-departure', 'prologue-forest-edge', 'chapter1-roadside-merchant', 'gate-arrival'];
+  assert.equal(stories['prologue-departure'].placeZh, '小村');
+  assert.equal(stories['chapter1-roadside-merchant'].beats.length, 18);
+  assert.match(stories['gate-arrival'].beats[0].ko, /행상 아주머니가/);
+  for (const id of ids) {
+    for (const beat of stories[id].beats) {
+      assert.ok(context.StoryPronunciation.readingFor(id, beat.zh), beat.zh);
+    }
+  }
+  const before = JSON.stringify(ids.map(id => stories[id]));
+  vm.runInContext(read('src/world-v06-content.js'), context);
+  assert.equal(JSON.stringify(ids.map(id => stories[id])), before);
+});
+
 test('pronunciation lookup is scoped to the exact story context', () => {
   const context = vm.createContext({});
   vm.runInContext(read('src/story-pronunciation-content.js'), context);

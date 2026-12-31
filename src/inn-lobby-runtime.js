@@ -104,8 +104,8 @@
       const needsPrep = Boolean(prepId) && progress.seenStories.includes('chapter2-council-joint-result') && !progress.seenStories.includes(prepId);
       if (needsReport || needsPrep) {
         InnSceneUtils.info('innLobbyScene',{note: needsPrep && !needsReport
-          ? '대도시로 떠나기 전, 여관주인에게 인사할 수 있어.'
-          : '여관주인이 회의 소식을 기다리고 있어.'});
+          ? '대도시로 떠나기 전, 여관 주인에게 인사할 수 있어.'
+          : '여관 주인이 회의 소식을 기다리고 있어.'});
         const panel = $('innLobbyInfo').querySelector('.innInfo');
         const choice = (label,open) => {
           const button=document.createElement('button'); button.type='button'; button.className='innTranslation';
@@ -136,7 +136,7 @@
     if ($('innLobbyView')) return;
     const view = document.createElement('main');
     view.id='innLobbyView'; view.className='innRoomShell appView'; view.hidden=true;
-    view.innerHTML=`<header class="innRoomTopbar globalNavHeader"><button id="innLobbyBack" class="iconbtn" aria-label="물길마을 지도로 돌아가기">←</button><div class="innRoomHeading"><div class="stagekicker">여관 · 客棧</div><h1>1층 로비</h1></div><button id="innLobbyMenu" class="iconbtn" aria-label="여행 메뉴">☰</button></header><section id="innLobbyScene" class="innLayerScene" aria-label="여관 로비"><div id="innLobbyLayers"></div><div id="innLobbyTargets"></div></section><div id="innLobbyStatus" class="innSceneStatus" role="status"></div><div id="innLobbyInfo"></div>`;
+    view.innerHTML=`<header class="innRoomTopbar globalNavHeader"><button id="innLobbyBack" class="iconbtn" aria-label="물길마을 지도로 돌아가기">←</button><div class="innRoomHeading"><div class="stagekicker">여관 · 客棧</div><h1>1층 로비</h1></div><button id="innLobbyMenu" class="iconbtn" type="button" data-flow-menu aria-label="여행 메뉴">☰</button></header><section id="innLobbyScene" class="innLayerScene" aria-label="여관 로비"><div id="innLobbyLayers"></div><div id="innLobbyTargets"></div></section><div id="innLobbyStatus" class="innSceneStatus" role="status"></div><div id="innLobbyInfo"></div>`;
     $('app').append(view);
     $('innLobbyBack').onclick=()=>GameFlow.showWorld();
     $('innLobbyMenu').onclick=()=>GameFlow.showMenu();

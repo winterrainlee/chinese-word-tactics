@@ -628,8 +628,11 @@
     else if (task.kind === 'forward-clause') body = renderForwardClause(task, s);
     else if (task.kind === 'in-text-scope') body = renderInTextScope(task, s);
     else if (task.kind === 'reading') body = renderReading(task, s);
+    const source = task.source ?? (task.kind === 'contrast-lab' ? 'real' : 'village');
+    const sourceLabel = source === 'real' ? '현실 예문' : '물길마을 기록';
     return '<div class="v03Workbench" data-v03-kind="' + esc(task.kind) + '">' +
-      '<div class="academicCaseProgress v03Progress">' + (s.index + 1) + ' / ' + tasks.length + '</div>' +
+      '<div class="academicCaseProgress v03Progress">' + (s.index + 1) + ' / ' + tasks.length +
+        '<span class="v03SourceLabel">' + sourceLabel + '</span></div>' +
       body +
     '</div>';
   }

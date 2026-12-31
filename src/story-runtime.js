@@ -40,6 +40,7 @@
       base.textContent = character;
       readingText.className = 'storyPronunciation';
       readingText.textContent = syllables[readingIndex++] || '';
+      readingText.dataset.length = readingText.textContent.length;
       reading.setAttribute('aria-hidden', 'true');
       reading.append(readingText);
       ruby.append(base, reading);

@@ -36,7 +36,7 @@ def assert_mobile_layout(page, view):
         assert box['height'] >= 44 and box['width'] >= 44, f'touch target too small: {box} ({el.inner_text()})'
 
 
-def run_step(page, view, kind, answer, wrong=None, expect_signs=0, check_wrong=False, check_help=False):
+def run_step(page, view, kind, answer, wrong=None, expect_signs=0, check_wrong=False, check_help=False, check_world=False):
     if check_help:
         assert not page.locator('#fieldHelp').evaluate('el => el.open')
         page.locator('#fieldHelp summary').tap()
@@ -56,6 +56,20 @@ def run_step(page, view, kind, answer, wrong=None, expect_signs=0, check_wrong=F
         assert view.locator('.fieldEvidenceHit').count() >= 1
         assert view.locator('.fieldSignReveal').count() == 0
         assert page.locator('#fieldNext').count() == 0
+        if check_world:
+            page.locator('#fieldHelp summary').tap()
+            step = view.get_attribute('data-step')
+            progress = page.evaluate('GameFlow.progress()')
+            view.locator('[data-flow-menu]').tap()
+            page.locator('#flowWorld').tap()
+            assert page.locator('#worldView').is_visible()
+            page.locator('#worldBack').tap()
+            assert view.is_visible() and view.get_attribute('data-step') == step
+            assert view.locator('#fieldHelp[open]').is_visible()
+            assert view.locator(f'[data-choice="{wrong}"].wrong-pick').is_visible()
+            assert view.locator('.fieldFeedback.wrong').is_visible()
+            assert page.evaluate('GameFlow.progress()') == progress
+            page.locator('#fieldHelp summary').tap()
     page.locator(f'[data-choice="{answer}"]').tap()
     assert view.locator('.fieldFeedback.good').is_visible()
     assert view.locator('.fieldSignReveal svg').count() == expect_signs
@@ -109,8 +123,17 @@ def exercise(browser, url, height, order, legacy):
             page.locator('#storyNext').tap()
         view = page.locator('#fieldView')
         assert view.is_visible()
+        menu = view.locator('[data-flow-menu]')
+        box = menu.bounding_box()
+        assert min(box['width'], box['height']) >= 44
+        step = view.get_attribute('data-step')
+        for destination, back in [('Words', 'wordsBackBtn'), ('Journey', 'journeyBack'), ('Settings', 'settingsBack')]:
+            menu.tap()
+            page.locator(f'#flow{destination}').tap()
+            page.locator(f'#{back}').tap()
+            assert view.is_visible() and view.get_attribute('data-step') == step
         for i, (kind, answer, wrong, expect_signs) in enumerate(steps):
-            run_step(page, view, kind, answer, wrong=wrong, expect_signs=expect_signs, check_wrong=True, check_help=(i == 0))
+            run_step(page, view, kind, answer, wrong=wrong, expect_signs=expect_signs, check_wrong=True, check_help=(i == 0), check_world=(i == 1))
             if i == 1:
                 assert page.evaluate('''() => {
                     const backup=SaveData.createBackup(localStorage);

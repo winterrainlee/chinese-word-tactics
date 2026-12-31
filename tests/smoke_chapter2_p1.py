@@ -4,7 +4,7 @@ import json
 import os
 import threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path(os.environ.get('TEST_OUTPUT','/tmp/chinese-word-tactics-ux'))
@@ -78,7 +78,9 @@ try:
                 order=['market-town','workshop-town','gate-town']
                 for index,region in enumerate(order):
                     storyId=IDS[region]
-                    assert page.locator(f'.regionCard[data-region-id="{region}"] .regionBadge.news').count()==1
+                    card=page.locator(f'.regionCard[data-region-id="{region}"]')
+                    news=card.locator('.regionBadge.news')
+                    expect(news).to_have_count(1)
                     button=place_sheet(page,region)
                     assert button.count()==1
                     assert '달라진 풍경 살펴보기' in button.inner_text()
@@ -99,8 +101,10 @@ try:
                     assert page.locator('#storyKo').is_visible()
                     for _ in range(beats): page.locator('#storyNext').click()
                     page.locator('#worldView').wait_for(state='visible')
-                    assert page.locator(f'.regionCard[data-region-id="{region}"] .regionBadge.news').count()==0
                     progress=page.evaluate('GameFlow.progress()')
+                    if region=='market-town':
+                        assert progress['heardCouncilNotice']
+                    expect(news).to_have_count(0)
                     assert storyId in progress['seenStories']
                     assert set(progress['completedStages'])==set(before['completedStages'])
                     assert set(progress['completedMilestones'])==set(before['completedMilestones'])

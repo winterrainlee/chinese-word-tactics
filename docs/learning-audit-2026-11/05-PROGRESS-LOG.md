@@ -1,10 +1,14 @@
 # 언어 학습·직독직해 감사 — 진행 상황판 (Progress Log)
 
-- **최종 갱신:** 2026-12-02
-- **기준 커밋:** `2815310` (`main` 푸시 · GitHub Pages 배포 완료 `#46803413138` · **게임 2.0 릴리즈 마감(Post-Audit 2) Stage 1~3 완료 · Stage 4~6 다음 세션 착수** · 이전 기준 `33c1e3f`)
+- **최종 갱신:** 2026-12-31
+- **직전 배포 기준:** `2815310` (`main` 푸시 · GitHub Pages 배포 완료 `#46803413138` · **게임 2.0 릴리즈 마감(Post-Audit 2) Stage 1~3 완료 · Stage 4~6 예정** · 이전 기준 `33c1e3f`)
 - **기존 저장·해금 상태:** 무변경 보존 (구 독립 시험판 `tower-reading-p1-test/` · `tower-reading-v03-pilot/` · `inn-layer-test/` 껍데기는 2026-12-01 정리 완료, 여관 로비 자산은 `assets/inn-lobby-c/`로 정식 이전, 현역 시험판은 `playtest.html` 단일 유지)
 
 ---
+
+**2026-12-31 · [종합 진단과 확정 원칙](../GAME-REVIEW-2026-12.md)** — 현실 예문 유지·소재 라벨 구분, 복습 추천 없는 완전 자율과 문맥 속 재사용, 1장·북쪽 숲 동결 및 본편 핵심 표현과 실전 읽기 연습의 지속 확장, 이야기·여관 전체 주음과 장문 낯선 말 주음·선택형 대만 중국어 듣기를 기준으로 삼는다.
+
+**A-1/A-2 + 문서화 패치(로컬)** — 초반 4편 원본 통합·관문 호칭 복원, 高負荷 주음·2-2 배지·학술탑 소재 라벨, 2장 여행 메뉴·여관 아이콘과 기념품 간격·짧은 화면·주음 가독성, 설정·단어장·여관·시험판 문구를 정비했다. 다음 Stage 4 단위는 **12인 초상화 리디자인·장면 배경과 장소 전환·혼동 비교 7어 추가**다.
 
 ## 1. 단계별 현재 진행 현황
 
@@ -22,7 +26,7 @@
 | **Step 3 (2장 P2 개편)** | **2장 회의소 01 · 끝마을 01** 현장 직독직해 개편 — 회의소 4스텝(`本/該` 작성자 시점 대조 탭 · `該批貨` 원문 직접 지목 · 발언↔회의록 대조 · `邊境村來信` 외부 관점 판정) + 끝마을 5스텝(소문 vs 공고 제한 구간 직접 지목 · `限制` 표지판 · 보행/손수레/짐수레 현장 사례 3건 · `目前·暫時` 미확정 검수 및 표지판), B2 초중반(30~50자) + 접이식 무료 힌트 + 구형 P2 저장 호환 + 지명 `물길마을` 통일 | **완료 (실기기 확인 완료)** | `13e14a7` → `d979f21` · [chapter2-field-content.js](../../src/chapter2-field-content.js), [chapter2-field-runtime.js](../../src/chapter2-field-runtime.js), [flow-signs.js](../../src/flow-signs.js), [smoke_chapter2_p2.py](../../tests/smoke_chapter2_p2.py) |
 | **Post-Audit 1 (2장 완결 P3)** | **회의소 02(합동 회의 · 대도시 요청서, `其·此·因此`) → 여관 방(짐 추스르기) → 끝마을 02(대도시 출발 관문, `前者·後者·此外`)** — B2 후반 복문 · 신규 표지판 SVG 4종(`yinci·qianzhe·houzhe·ciwai`) · 회의소 01·02 완료 직후 여관 이야기 자동 연결 · `chapter2-complete` 마일스톤 · `playtest.html` `chapter2-p3` 프리셋 | **완료 (Pages 배포 · 실기기 1차 확인 + 자동연결 반영)** | `dd31ca6` → `33c1e3f` · [chapter2-field-content.js](../../src/chapter2-field-content.js), [flow-runtime.js](../../src/flow-runtime.js), [flow-signs.js](../../src/flow-signs.js), [chapter2-p3.test.cjs](../../tests/chapter2-p3.test.cjs), [smoke_chapter2_p3.py](../../tests/smoke_chapter2_p3.py) |
 | **Post-Audit 2 · Stage 1~3 (2.0 전반 마감)** | **Stage 1:** 2.0 릴리즈 명세 확정 · **Stage 2:** 월드맵 1탭 진입/마커↔패 분리/2장 세계 반응/여관 Lv.2/학술탑 시리얼번호 통일 + 시험판 여관 마커 복구 · **Stage 3:** 프롤로그~2장 95편 전체 통독·윤문·주음부호 100% 동기화 | **완료 (Pages 배포 · Stage 2 본편 실기기 확인, Stage 3 검토 대기)** | `291b0ef` → `1f8e3a2` → `2815310` · [RELEASE-2.0-SPEC-v0.1.md](../RELEASE-2.0-SPEC-v0.1.md) |
-| **Post-Audit 2 · Stage 4~6 (다음 착수)** | **Stage 4:** 12인 초상화 개성 정비(안 A · 학술탑 공통 기호) · 장면 연출 · UI 구버전 문구/혼동 비교 마감 → **Stage 5:** 릴리즈 QA(P3 CI·2장 핸드오프 편입·구저장 호환·실기기 완주) → **Stage 6:** 2.0 정식 선언 & 문서 현행화 | **다음 세션 주력 착수 (단계별 검토 방식)** | 기준: [RELEASE-2.0-SPEC-v0.1.md](../RELEASE-2.0-SPEC-v0.1.md) |
+| **Post-Audit 2 · Stage 4~6 (Stage 4 진행 중)** | **Stage 4:** 12인 초상화 개성 정비(안 A · 학술탑 공통 기호) · 장면 연출 · 혼동 비교 7어 추가 → **Stage 5:** 릴리즈 QA(P3 CI·2장 핸드오프 편입·구저장 호환·실기기 완주) → **Stage 6:** 2.0 정식 선언 & 문서 현행화 | **UI 문구 정비 완료(로컬) · 남은 Stage 4 항목부터 진행** | 기준: [RELEASE-2.0-SPEC-v0.1.md](../RELEASE-2.0-SPEC-v0.1.md) |
 
 ---
 
@@ -124,7 +128,7 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
 ### 시작 시 먼저 확인할 것
 - 직전 배포된 **Stage 3(전체 윤문, `2815310`)** 및 시험판 여관 마커 복구(`1f8e3a2`)에 대한 사용자 실기기 검토 피드백이 있으면 먼저 반영하고 Stage 4로 진입.
 
-### Stage 4 · 비주얼 · 연출 · UI/도감 마감 (다음 주력 작업)
+### Stage 4 · 비주얼 · 연출 · 도감 마감 (다음 주력 작업)
 1. **12인 초상화 개성 정비 (안 A · 깔끔한 벡터 아이콘 통일, 인물당 기본 1종, 표정 분기 없음):**
    - **신규 전용 4종:** `소년`(전용 상반신), `서기`(2장 회의소 누락 해소), `수로 기록 연구원`(장인 중복 해소), `학술탑 문지기`(길지기 중복 해소).
    - **학술탑 소속 표시:** `수로 기록 연구원`과 `학술탑 문지기`는 **가슴 중간에 공통의 학술탑 기호**를 표시하고, 얼굴·머리·인상·소품으로 개성을 뚜렷하게 구분.
@@ -132,12 +136,11 @@ Step 4 실기기 피드백 반영 및 Step 3 이후 작업을 진행할 때 반�
 2. **스토리 장면 연출 보강:**
    - 스토리 상단 배경색을 지역별 분위기에 맞게 구분 + 미연결된 `subplace-north-forest.svg` 연결.
    - 한 이야기 안의 장소 전환(`beat.scene`, 예: `떠나기 전, 방에서`의 `여관` → `내 방`)을 일반화.
-3. **구버전 UI 문구 & 단어장 「혼동 비교」 마감:**
-   - 게임 정보 버전 표기 `1.0 준비 중` → `2.0`(또는 `2.0 · 물길마을 편`), 설정 주음 안내(`프롤로그와 장터 이야기` → 전체 이야기 기준), 단어장 회의소/끝마을 설명(01·02 포괄), `playtest.html` 안내 문구, `src/inn-lobby-runtime.js` 107~108행 `여관주인`→`여관 주인` 띄어쓰기 2건 함께 정리.
+3. **단어장 「혼동 비교」 7어 추가:**
    - 단어장 「혼동 비교」에 끝마을 어휘(`目前·暫時·限制`, `前者·後者·此外`)와 `因此` 비교·스테이지 직행 보강.
 
 ### Stage 5 · 릴리즈 QA & 안전망 보강 (Stage 4 검토 후)
-- `.github/workflows/deploy.yml` 및 `tools/verify-content.cjs --browser`에 `tests/smoke_chapter2_p3.py` 등 최신 스모크 편입, `tools/story-handoff-audit.cjs`에 `src/chapter2-field-content.js` 포함.
+- `.github/workflows/deploy.yml` 및 `tools/verify-content.cjs --browser`에 `tests/smoke_chapter2_p3.py` 등 최신 스모크 편입, `tools/story-handoff-audit.cjs`에 `src/chapter2-field-content.js` 포함, 주음 자동 감사에 학술탑 어휘 힌트·2장 문서·혼동 도감 편입.
 - 구버전(1장 완료 · 2장 중간) 저장 호환성 점검 및 iPhone Safari 실기기 최종 완주 검수.
 
 ### Stage 6 · 2.0 정식 런칭 & 문서 현행화 (Stage 5 검토 후)

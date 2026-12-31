@@ -59,7 +59,7 @@ try:
         )
         page = context.new_page()
         page.set_default_timeout(6000)
-        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
         page.on("response", lambda response: missing.append(response.url)
                 if response.status >= 400 and "favicon" not in response.url else None)
         seeded_progress = {

@@ -29,8 +29,8 @@
   ];
 
   const REGIONS = [
-    {"id": "council-town", "chapterId": "chapter-2-after-rain", "nameKo": "회의소", "nameZh": "會議所", "axisKo": "회의록 초안", "descriptionKo": "누가 무엇을 말했을까", "stagePrefixes": ["council-stage-"]},
-    {"id": "border-village", "chapterId": "chapter-2-after-rain", "nameKo": "끝마을", "nameZh": "邊境村", "axisKo": "통행 조사표", "descriptionKo": "막힌 것은 어느 길일까", "stagePrefixes": ["border-stage-"]},
+    {"id": "council-town", "chapterId": "chapter-2-after-rain", "nameKo": "회의소", "nameZh": "會議所", "axisKo": "회의록 초안", "descriptionKo": "주민들의 발언을 정리하고 합동 회의에서 바깥에 청할 일을 가린다.", "stagePrefixes": ["council-stage-"]},
+    {"id": "border-village", "chapterId": "chapter-2-after-rain", "nameKo": "끝마을", "nameZh": "邊境村", "axisKo": "통행 조사표", "descriptionKo": "막힌 길을 조사하고 대도시로 떠날 조건을 확인한다.", "stagePrefixes": ["border-stage-"]},
     {
       id: 'forest-road', chapterId: 'journey-start', nameKo: '숲길', nameZh: '森林路',
       axisKo: '거리 · 길 · 도착', descriptionKo: '마을을 떠나 처음 길을 읽으며 만난 말.',

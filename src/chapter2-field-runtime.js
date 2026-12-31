@@ -290,6 +290,7 @@
             <span class="fieldProgress">${current + 1} / ${total}</span>
           </div>
           <button type="button" id="fieldLeave">월드맵</button>
+          <button type="button" id="fieldMenu" class="iconbtn" data-flow-menu aria-label="여행 메뉴">☰</button>
         </header>
         ${renderStepNav()}
         <h1>${esc(entry.title)}</h1>
@@ -299,6 +300,7 @@
       root.dataset.step = step.id;
 
       $('fieldLeave').onclick = callbacks.leave;
+      $('fieldMenu').onclick = () => GameFlow.showMenu();
 
       root.querySelectorAll('[data-step]').forEach(btn => {
         btn.onclick = () => {
