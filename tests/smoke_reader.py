@@ -33,6 +33,8 @@ with sync_playwright() as p:
   page.click('#landingReader')
   assert page.locator('#readerHeading').text_content()=='읽기 연습'
   assert page.locator('#readerView').is_visible()
+  menu_style=page.locator('#readerView [data-flow-menu]').evaluate('el => ({fontSize: getComputedStyle(el).fontSize, width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height})')
+  assert menu_style['fontSize']=='0px' and menu_style['width']>=44 and menu_style['height']>=44,menu_style
   # Check before clicking reader controls: Playwright auto-scroll can mask a blank viewport.
   for width,height in [(375,667),(390,844),(1024,768)]:
    page.set_viewport_size({'width':width,'height':height})

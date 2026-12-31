@@ -6,6 +6,7 @@
 .readerTop{display:flex;align-items:center;gap:8px;margin-bottom:22px}
 .readerTop h1{font-size:18px;flex:1;margin:0;overflow-wrap:anywhere}
 #readerView button{min-width:44px;min-height:44px;border:1px solid #dce2e6;border-radius:10px;background:#fff;color:#24364a;padding:8px 12px;font-size:15px}
+#readerView [data-flow-menu]{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:0}
 #readerView button:disabled{opacity:.45}
 #readerView button:focus-visible,#readerView input:focus-visible,#readerView textarea:focus-visible,#readerView summary:focus-visible{outline:2px solid #526f88;outline-offset:2px}
 #readerView label{display:block;margin:14px 0 8px;font-size:15px}
